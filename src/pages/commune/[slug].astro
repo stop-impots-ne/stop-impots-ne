@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TaxApp from '../../components/TaxApp.tsx';
+import communesRaw from '../../data/communes-ne.json';
+import type { CommuneEntry } from '../../lib/taxEngine';
+
+export function getStaticPaths() {
+  const communes = communesRaw as CommuneEntry[];
+  return communes.map((commune) => ({
+    params: { slug: commune.slug },
+    props: { commune },
+  }));
+}
+
+interface Props {
+  commune: CommuneEntry;
+}
+
+const { commune } = Astro.props;
+const isLatena = commune.slug === 'latena';
+const title = `Stop Impôts NE — Impôts à ${commune.name} (${commune.coeff} %) | stop-impots-ne.ch`;
+const description = isLatena
+  ? `Calculateur fiscal 2026 pour Laténa (NE, commune fusionnée au 01.01.2025, coefficient communal ${commune.coeff} %, ${commune.region}) : impôt direct, comparaison intercantonale et ticket MCH2.`
+  : `Calculateur fiscal 2026 pour ${commune.name} (NE, coefficient communal ${commune.coeff} %, ${commune.region}) : charge fiscale estimée, comparaison intercantonale et répartition MCH2.`;
+---
+
+<BaseLayout title={title} description={description} canonicalPath={`/commune/${commune.slug}`}>
+  <div class="mx-auto max-w-5xl px-4 pt-3 sm:px-6 sm:pt-4">
+    <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-ne-border bg-ne-surface px-3 py-1 text-[11px] text-ne-muted">
+      <span class="font-semibold text-ne-green">{commune.name}</span>
+      <span>·</span>
+      <span class="font-mono tabular-nums">Coeff. communal {commune.coeff} %</span>
+      <span>·</span>
+      <span>Canton {commune.cantonCoeff} %</span>
+      <span>·</span>
+      <span>{commune.region}</span>
+      {isLatena && (
+        <>
+          <span>·</span>
+          <span class="text-ne-text">Fusion au 01.01.2025 (Enges, Hauterive, La Tène, Saint-Blaise)</span>
+        </>
+      )}
+    </div>
+  </div>
+  <TaxApp client:load initialCommuneSlug={commune.slug} />
+</BaseLayout>

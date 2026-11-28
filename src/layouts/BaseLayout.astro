@@ -1,0 +1,186 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+}
+
+const { title, description, canonicalPath = '/' } = Astro.props;
+const siteBase = Astro.site ?? new URL('https://stop-impots-ne.ch');
+const canonicalUrl = new URL(canonicalPath, siteBase).toString();
+const ogImageUrl = new URL('/og-default.png', siteBase).toString();
+---
+
+<!doctype html>
+<html lang="fr-CH">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_CH" />
+    <meta property="og:site_name" content="Stop Impôts NE" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+  </head>
+  <body class="flex min-h-screen flex-col overflow-x-hidden bg-ne-bg font-sans text-ne-text antialiased">
+    <div class="ne-tricolor-stripe shrink-0" aria-hidden="true"></div>
+
+    <header class="border-b border-ne-border bg-ne-bg/95">
+      <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
+        <a
+          href="/"
+          class="inline-flex items-baseline font-display text-base font-bold tracking-tight sm:text-lg"
+        >
+          <span class="inline-flex items-baseline gap-1 uppercase">
+            <span class="text-ne-green">Stop</span>
+            <span class="text-ne-text">Impôts</span>
+            <span class="text-ne-red">NE</span>
+          </span>
+        </a>
+        <nav aria-label="Navigation principale" class="flex items-center gap-4 text-xs font-medium text-ne-muted sm:gap-5">
+          <a
+            href="/"
+            class={canonicalPath === '/methodologie'
+              ? 'transition-colors hover:text-ne-text'
+              : 'font-semibold text-ne-text underline decoration-ne-flag-green decoration-2 underline-offset-4'}
+          >
+            Calculateur
+          </a>
+          <a
+            href="/#carte"
+            data-tab-jump={canonicalPath !== '/methodologie' ? 'carte' : undefined}
+            class="hidden transition-colors hover:text-ne-text md:inline-flex"
+          >
+            Carte suisse
+          </a>
+          <a
+            href="/#calendrier"
+            data-tab-jump={canonicalPath !== '/methodologie' ? 'calendrier' : undefined}
+            class="hidden transition-colors hover:text-ne-text md:inline-flex"
+          >
+            Calendrier
+          </a>
+          <a
+            href="/#patrimoine"
+            data-tab-jump={canonicalPath !== '/methodologie' ? 'patrimoine' : undefined}
+            class="hidden transition-colors hover:text-ne-text md:inline-flex"
+          >
+            Patrimoine 20 ans
+          </a>
+          <a
+            href="/#baisse"
+            data-tab-jump={canonicalPath !== '/methodologie' ? 'baisse' : undefined}
+            class="hidden transition-colors hover:text-ne-text lg:inline-flex"
+          >
+            Simuler une baisse
+          </a>
+          <a
+            href="/#ticket"
+            data-tab-jump={canonicalPath !== '/methodologie' ? 'ticket' : undefined}
+            class="hidden transition-colors hover:text-ne-text lg:inline-flex"
+          >
+            Ticket de caisse
+          </a>
+          <a
+            href="/methodologie"
+            class={canonicalPath === '/methodologie'
+              ? 'font-semibold text-ne-text underline decoration-ne-flag-green decoration-2 underline-offset-4'
+              : 'transition-colors hover:text-ne-text'}
+          >
+            Sources
+          </a>
+          <a
+            href="https://github.com/stop-impots-ne/stop-impots-ne"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden transition-colors hover:text-ne-text sm:inline-flex"
+          >
+            GitHub ↗
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-ne-border bg-ne-bg py-6 text-xs text-ne-muted">
+      <div class="mx-auto flex max-w-5xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div class="space-y-1">
+          <p class="font-medium text-ne-text">
+            Outil citoyen indépendant, open-source, non affilié à l'État de Neuchâtel.
+          </p>
+          <p>
+            Calculs exécutés 100 % localement dans votre navigateur · 0 cookie · 0 traceur · Données publiques 2025–2026.
+          </p>
+        </div>
+        <div class="flex shrink-0 flex-wrap items-center gap-4">
+          <a
+            href="https://github.com/stop-impots-ne/stop-impots-ne"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-ne-green underline underline-offset-2 hover:text-ne-text"
+          >
+            Code source (GitHub) ↗
+          </a>
+          <a href="/methodologie" class="text-ne-green underline underline-offset-2 hover:text-ne-text">
+            Méthodologie &amp; sources officielles
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  input[type='range'].ne-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 9999px;
+    background: #232b35;
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type='range'].ne-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    background: #1f9d55;
+    border: 2px solid #0b0e11;
+    box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.45);
+    cursor: pointer;
+  }
+
+  input[type='range'].ne-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    background: #1f9d55;
+    border: 2px solid #0b0e11;
+    box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.45);
+    cursor: pointer;
+  }
+
+  input[type='range'].ne-slider:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid #f4f6f8;
+    outline-offset: 2px;
+  }
+</style>

@@ -1,0 +1,290 @@
+[
+  {
+    "id": "ne",
+    "label": "Neuchâtel (moyenne NE)",
+    "canton": "NE",
+    "ofsRentMonthly2024": 1091,
+    "ofspLamalGlobalMonthly2026": 444.9,
+    "ofspLamalAdultMonthly2026": 572,
+    "ofspLamalChildMonthly2026": 148
+  },
+  {
+    "id": "delemont_ju",
+    "label": "Delémont (JU)",
+    "canton": "JU",
+    "ofsRentMonthly2024": 999,
+    "ofspLamalGlobalMonthly2026": 433.9,
+    "ofspLamalAdultMonthly2026": 551,
+    "ofspLamalChildMonthly2026": 141
+  },
+  {
+    "id": "lausanne_vd",
+    "label": "Lausanne (VD)",
+    "canton": "VD",
+    "ofsRentMonthly2024": 1465,
+    "ofspLamalGlobalMonthly2026": 439.3,
+    "ofspLamalAdultMonthly2026": 547,
+    "ofspLamalChildMonthly2026": 152
+  },
+  {
+    "id": "yverdon_vd",
+    "label": "Yverdon-les-Bains (VD)",
+    "canton": "VD",
+    "ofsRentMonthly2024": 1465,
+    "ofspLamalGlobalMonthly2026": 439.3,
+    "ofspLamalAdultMonthly2026": 547,
+    "ofspLamalChildMonthly2026": 152
+  },
+  {
+    "id": "concise_vd",
+    "label": "Concise (VD)",
+    "canton": "VD",
+    "ofsRentMonthly2024": 1465,
+    "ofspLamalGlobalMonthly2026": 439.3,
+    "ofspLamalAdultMonthly2026": 547,
+    "ofspLamalChildMonthly2026": 152
+  },
+  {
+    "id": "geneve_ge",
+    "label": "Genève (GE)",
+    "canton": "GE",
+    "ofsRentMonthly2024": 1573,
+    "ofspLamalGlobalMonthly2026": 487.2,
+    "ofspLamalAdultMonthly2026": 585.4,
+    "ofspLamalChildMonthly2026": 151.3
+  },
+  {
+    "id": "la_neuveville_be",
+    "label": "La Neuveville (BE)",
+    "canton": "BE",
+    "ofsRentMonthly2024": 1319,
+    "ofspLamalGlobalMonthly2026": 398.8,
+    "ofspLamalAdultMonthly2026": 495,
+    "ofspLamalChildMonthly2026": 126
+  },
+  {
+    "id": "bienne_be",
+    "label": "Bienne / Biel (BE)",
+    "canton": "BE",
+    "ofsRentMonthly2024": 1319,
+    "ofspLamalGlobalMonthly2026": 398.8,
+    "ofspLamalAdultMonthly2026": 495,
+    "ofspLamalChildMonthly2026": 126
+  },
+  {
+    "id": "berne_be",
+    "label": "Berne (BE)",
+    "canton": "BE",
+    "ofsRentMonthly2024": 1319,
+    "ofspLamalGlobalMonthly2026": 398.8,
+    "ofspLamalAdultMonthly2026": 495,
+    "ofspLamalChildMonthly2026": 126
+  },
+  {
+    "id": "bale_bs",
+    "label": "Bâle (BS)",
+    "canton": "BS",
+    "ofsRentMonthly2024": 1452,
+    "ofspLamalGlobalMonthly2026": 482.5,
+    "ofspLamalAdultMonthly2026": 576.8,
+    "ofspLamalChildMonthly2026": 146.5
+  },
+  {
+    "id": "fribourg_fr",
+    "label": "Fribourg (FR)",
+    "canton": "FR",
+    "ofsRentMonthly2024": 1328,
+    "ofspLamalGlobalMonthly2026": 366.6,
+    "ofspLamalAdultMonthly2026": 464,
+    "ofspLamalChildMonthly2026": 127
+  },
+  {
+    "id": "sion_vs",
+    "label": "Sion (VS)",
+    "canton": "VS",
+    "ofsRentMonthly2024": 1228,
+    "ofspLamalGlobalMonthly2026": 368.4,
+    "ofspLamalAdultMonthly2026": 456.2,
+    "ofspLamalChildMonthly2026": 114.5
+  },
+  {
+    "id": "morat_fr",
+    "label": "Morat / Murten (FR)",
+    "canton": "FR",
+    "ofsRentMonthly2024": 1328,
+    "ofspLamalGlobalMonthly2026": 366.6,
+    "ofspLamalAdultMonthly2026": 464,
+    "ofspLamalChildMonthly2026": 127
+  },
+  {
+    "id": "moyenne_ch",
+    "label": "Moyenne suisse (CH)",
+    "canton": "CH",
+    "ofsRentMonthly2024": 1485,
+    "ofspLamalGlobalMonthly2026": 393.3,
+    "ofspLamalAdultMonthly2026": 465.3,
+    "ofspLamalChildMonthly2026": 122.5
+  },
+  {
+    "id": "lugano_ti",
+    "label": "Lugano (TI)",
+    "canton": "TI",
+    "ofsRentMonthly2024": 1215,
+    "ofspLamalGlobalMonthly2026": 502.4,
+    "ofspLamalAdultMonthly2026": 594,
+    "ofspLamalChildMonthly2026": 152
+  },
+  {
+    "id": "lucerne_lu",
+    "label": "Lucerne (LU)",
+    "canton": "LU",
+    "ofsRentMonthly2024": 1476,
+    "ofspLamalGlobalMonthly2026": 341.2,
+    "ofspLamalAdultMonthly2026": 415,
+    "ofspLamalChildMonthly2026": 103.5
+  },
+  {
+    "id": "zurich_zh",
+    "label": "Zurich (ZH)",
+    "canton": "ZH",
+    "ofsRentMonthly2024": 1768,
+    "ofspLamalGlobalMonthly2026": 382.4,
+    "ofspLamalAdultMonthly2026": 451.3,
+    "ofspLamalChildMonthly2026": 122.9
+  },
+  {
+    "id": "appenzell_ai",
+    "label": "Appenzell (AI)",
+    "canton": "AI",
+    "ofsRentMonthly2024": 1385,
+    "ofspLamalGlobalMonthly2026": 268.8,
+    "ofspLamalAdultMonthly2026": 326.5,
+    "ofspLamalChildMonthly2026": 85
+  },
+  {
+    "id": "schwytz_sz",
+    "label": "Schwytz (SZ)",
+    "canton": "SZ",
+    "ofsRentMonthly2024": 1795,
+    "ofspLamalGlobalMonthly2026": 326.4,
+    "ofspLamalAdultMonthly2026": 396,
+    "ofspLamalChildMonthly2026": 98
+  },
+  {
+    "id": "zoug_zg",
+    "label": "Zoug (ZG)",
+    "canton": "ZG",
+    "ofsRentMonthly2024": 2024,
+    "ofspLamalGlobalMonthly2026": 264.6,
+    "ofspLamalAdultMonthly2026": 327,
+    "ofspLamalChildMonthly2026": 86
+  },
+  {
+    "id": "stans_nw",
+    "label": "Stans (NW)",
+    "canton": "NW",
+    "ofsRentMonthly2024": 1660,
+    "ofspLamalGlobalMonthly2026": 302.8,
+    "ofspLamalAdultMonthly2026": 367,
+    "ofspLamalChildMonthly2026": 91
+  },
+  {
+    "id": "sarnen_ow",
+    "label": "Sarnen (OW)",
+    "canton": "OW",
+    "ofsRentMonthly2024": 1495,
+    "ofspLamalGlobalMonthly2026": 316.2,
+    "ofspLamalAdultMonthly2026": 382,
+    "ofspLamalChildMonthly2026": 95
+  },
+  {
+    "id": "altdorf_ur",
+    "label": "Altdorf (UR)",
+    "canton": "UR",
+    "ofsRentMonthly2024": 1318,
+    "ofspLamalGlobalMonthly2026": 304.5,
+    "ofspLamalAdultMonthly2026": 369,
+    "ofspLamalChildMonthly2026": 92
+  },
+  {
+    "id": "schaffhouse_sh",
+    "label": "Schaffhouse (SH)",
+    "canton": "SH",
+    "ofsRentMonthly2024": 1368,
+    "ofspLamalGlobalMonthly2026": 379.4,
+    "ofspLamalAdultMonthly2026": 453,
+    "ofspLamalChildMonthly2026": 113
+  },
+  {
+    "id": "herisau_ar",
+    "label": "Herisau (AR)",
+    "canton": "AR",
+    "ofsRentMonthly2024": 1352,
+    "ofspLamalGlobalMonthly2026": 335.6,
+    "ofspLamalAdultMonthly2026": 404,
+    "ofspLamalChildMonthly2026": 101
+  },
+  {
+    "id": "glaris_gl",
+    "label": "Glaris (GL)",
+    "canton": "GL",
+    "ofsRentMonthly2024": 1285,
+    "ofspLamalGlobalMonthly2026": 342.1,
+    "ofspLamalAdultMonthly2026": 411,
+    "ofspLamalChildMonthly2026": 101
+  },
+  {
+    "id": "frauenfeld_tg",
+    "label": "Frauenfeld (TG)",
+    "canton": "TG",
+    "ofsRentMonthly2024": 1406,
+    "ofspLamalGlobalMonthly2026": 354,
+    "ofspLamalAdultMonthly2026": 425,
+    "ofspLamalChildMonthly2026": 108
+  },
+  {
+    "id": "coire_gr",
+    "label": "Coire (GR)",
+    "canton": "GR",
+    "ofsRentMonthly2024": 1412,
+    "ofspLamalGlobalMonthly2026": 346.5,
+    "ofspLamalAdultMonthly2026": 416,
+    "ofspLamalChildMonthly2026": 105
+  },
+  {
+    "id": "aarau_ag",
+    "label": "Aarau (AG)",
+    "canton": "AG",
+    "ofsRentMonthly2024": 1532,
+    "ofspLamalGlobalMonthly2026": 375.8,
+    "ofspLamalAdultMonthly2026": 449,
+    "ofspLamalChildMonthly2026": 114
+  },
+  {
+    "id": "saint_gall_sg",
+    "label": "Saint-Gall (SG)",
+    "canton": "SG",
+    "ofsRentMonthly2024": 1384,
+    "ofspLamalGlobalMonthly2026": 355.2,
+    "ofspLamalAdultMonthly2026": 429,
+    "ofspLamalChildMonthly2026": 108
+  },
+  {
+    "id": "soleure_so",
+    "label": "Soleure (SO)",
+    "canton": "SO",
+    "ofsRentMonthly2024": 1274,
+    "ofspLamalGlobalMonthly2026": 396.5,
+    "ofspLamalAdultMonthly2026": 474,
+    "ofspLamalChildMonthly2026": 119
+  },
+  {
+    "id": "liestal_bl",
+    "label": "Liestal (BL)",
+    "canton": "BL",
+    "ofsRentMonthly2024": 1468,
+    "ofspLamalGlobalMonthly2026": 442.8,
+    "ofspLamalAdultMonthly2026": 531,
+    "ofspLamalChildMonthly2026": 136
+  }
+]

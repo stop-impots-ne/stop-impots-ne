@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Méthodologie & sources officielles — Stop Impôts NE (stop-impots-ne.ch)"
+  description="Sources officielles (AFC/ESTV, État de Neuchâtel, OFS, OFSP), hypothèses de calcul 2026, répartition MCH2 Comptes 2025 et conformité nLPD."
+  canonicalPath="/methodologie"
+>
+  <article class="mx-auto max-w-4xl space-y-8 px-4 py-6 sm:px-6 sm:py-10">
+    <header class="space-y-3 border-b border-ne-border pb-6">
+      <p class="horology-label">Transparence &amp; vérification</p>
+      <h1 class="font-display text-2xl font-bold tracking-tight text-ne-text sm:text-4xl">
+        Méthodologie &amp; sources officielles
+      </h1>
+      <p class="text-sm leading-relaxed text-ne-muted">
+        Outil citoyen indépendant, open-source, non affilié à l'État de Neuchâtel. Tous les chiffres proviennent
+        exclusivement de jeux de données publics suisses et sont vérifiables en ligne.
+      </p>
+    </header>
+
+    <section class="space-y-4">
+      <h2 class="font-display text-xl font-semibold text-ne-text">1. Sources officielles &amp; code source</h2>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <a
+          href="https://swisstaxcalculator.estv.admin.ch"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-xl border border-ne-border bg-ne-surface p-4 transition-colors hover:border-ne-flag-green"
+        >
+          <p class="horology-label">AFC / ESTV</p>
+          <p class="mt-1 font-display font-semibold text-ne-text">Calculateur fiscal fédéral (ESTV)</p>
+          <p class="mt-1 text-xs text-ne-muted">
+            Barèmes 2026 de référence pour l'ensemble des 26 cantons suisses (chefs-lieux officiels), les communes limitrophes de l'arc jurassien et des Trois-Lacs (Morat, La Neuveville, Concise, Bienne, Yverdon) et l'impôt fédéral direct (art. 36 LIFD).
+          </p>
+        </a>
+
+        <a
+          href="https://www.ne.ch/autorites/DFFI/SFIN/gestion-financiere/Pages/comptes.aspx"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-xl border border-ne-border bg-ne-surface p-4 transition-colors hover:border-ne-flag-green"
+        >
+          <p class="horology-label">État de Neuchâtel</p>
+          <p class="mt-1 font-display font-semibold text-ne-text">Comptes 2025 (MCH2) &amp; LCdir 2026</p>
+          <p class="mt-1 text-xs text-ne-muted">
+            Coefficients communaux des 24 communes post-Laténa (01.01.2025), coefficient cantonal (124 %) et ventilation des charges nettes (1'615,6 M CHF).
+          </p>
+        </a>
+
+        <a
+          href="https://www.bfs.admin.ch"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-xl border border-ne-border bg-ne-surface p-4 transition-colors hover:border-ne-flag-green"
+        >
+          <p class="horology-label">OFS</p>
+          <p class="mt-1 font-display font-semibold text-ne-text">Office fédéral de la statistique</p>
+          <p class="mt-1 text-xs text-ne-muted">
+            Relevé structurel des loyers nets mensuels moyens par canton (fin 2024 : 1'091 CHF/mois à Neuchâtel, 1'485 CHF moyenne suisse, 1'573 CHF à Genève, 1'768 CHF à Zurich, 2'024 CHF à Zoug).
+          </p>
+        </a>
+
+        <a
+          href="https://www.bag.admin.ch"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-xl border border-ne-border bg-ne-surface p-4 transition-colors hover:border-ne-flag-green"
+        >
+          <p class="horology-label">OFSP</p>
+          <p class="mt-1 font-display font-semibold text-ne-text">Office fédéral de la santé publique</p>
+          <p class="mt-1 text-xs text-ne-muted">
+            Primes moyennes cantonales LAMal 2026 (Neuchâtel : 444,90 CHF/mois global, Genève : 487,20 CHF, Zurich : 382,40 CHF).
+          </p>
+        </a>
+      </div>
+
+      <div class="rounded-xl border border-ne-border bg-ne-surface p-4">
+        <p class="horology-label">Auditabilité</p>
+        <p class="mt-1 text-sm text-ne-text">
+          Le moteur de calcul, les barèmes calibrés et les tests de vérification sont consultables librement :
+          <a
+            href="https://github.com/stop-impots-ne/stop-impots-ne"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ml-1 whitespace-nowrap text-ne-green underline underline-offset-2 hover:text-ne-text"
+          >
+            github.com/stop-impots-ne/stop-impots-ne ↗
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <section class="space-y-3 rounded-xl border border-ne-border bg-ne-surface p-5">
+      <h2 class="font-display text-xl font-semibold text-ne-text">2. Pipeline de calcul &amp; hypothèses standards</h2>
+      <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-ne-muted">
+        <li>
+          <strong class="text-ne-text">Cotisations sociales obligatoires :</strong> déduction automatique des cotisations
+          <strong class="text-ne-text">AVS</strong>/AI/APG (5,3 %) et assurance-chômage AC (1,1 % jusqu'à 148'200 CHF), ainsi que de la prévoyance professionnelle LPP standard.
+        </li>
+        <li>
+          <strong class="text-ne-text">Frais professionnels &amp; primes :</strong> forfait frais professionnels, déplacements/repas standards et déduction forfaitaire des primes d'assurance-maladie selon le profil du ménage.
+        </li>
+        <li>
+          <strong class="text-ne-text">Option Pilier 3a (plafond 2026) :</strong> déduction directe du versement saisi jusqu'au plafond légal salarié LPP de
+          <strong class="font-mono text-ne-text tabular-nums">7'258 CHF</strong>.
+        </li>
+        <li>
+          <strong class="text-ne-text">Option Fortune nette :</strong> exonération de base neuchâteloise de
+          <strong class="font-mono text-ne-text tabular-nums">50'000 CHF</strong> appliquée avant calcul de l'impôt cantonal et communal sur la fortune.
+        </li>
+        <li>
+          <strong class="text-ne-text">Indice ODI &amp; barèmes LCdir / IFD :</strong> les tranches et déductions intègrent les paramètres en vigueur (dont l'indice ODI et le coefficient cantonal de 124 %) pour rester alignés à &lt; 1,5 % avec le calculateur officiel ESTV.
+        </li>
+        <li>
+          <strong class="text-ne-text">Ticket de caisse MCH2 :</strong> la part cantonale (124 %) est ventilée exactement au franc près selon la méthode de Hare-Niemeyer sur le millésime unique
+          <strong class="text-ne-text">Comptes 2025</strong> (1'615,6 M CHF de charges nettes). Le résultat financier net de l'exercice est positif (+58,8 M CHF).
+        </li>
+      </ul>
+    </section>
+
+    <section class="space-y-3 rounded-xl border border-ne-border bg-ne-surface p-5">
+      <h2 class="font-display text-xl font-semibold text-ne-text">3. Confidentialité &amp; conformité nLPD (RS 235.1)</h2>
+      <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-ne-muted">
+        <li>
+          <strong class="text-ne-text">0 cookie &amp; 0 traceur :</strong> Stop Impôts NE n'écrit aucun cookie, n'utilise ni Google Analytics ni outil de mesure d'audience, et ne stocke aucune donnée dans <code class="font-mono text-xs text-ne-text">localStorage</code> ou <code class="font-mono text-xs text-ne-text">sessionStorage</code>.
+        </li>
+        <li>
+          <strong class="text-ne-text">100 % côté client :</strong> vos saisies (revenu, commune, Pilier 3a, fortune) ne quittent jamais votre appareil ; aucun formulaire serveur n'est présent.
+        </li>
+        <li>
+          <strong class="text-ne-text">Polices et export PNG locaux :</strong> les polices sont embarquées localement (<code class="font-mono text-xs text-ne-text">@fontsource</code>) et les cartes PNG ainsi que les QR codes sont générés directement dans le navigateur sans requête externe, conformément à la <strong class="text-ne-text">nLPD</strong>.
+        </li>
+      </ul>
+    </section>
+  </article>
+</BaseLayout>

@@ -1,0 +1,23 @@
+{
+  "vintage": "Comptes 2025 (État de Neuchâtel)",
+  "sourceLabel": "État de Neuchâtel — Comptes 2025 (Tome 1) & Statistique financière 2025 (MCH2)",
+  "sourceUrl": "https://www.ne.ch/autorites/DFFI/SFIN/gestion-financiere/Pages/comptes.aspx",
+  "totalNetChargesMCHF": 1615.6,
+  "categories": [
+    { "code": "0", "label": "Administration générale", "netChargesMCHF": 11.6, "sharePct": 0.72 },
+    { "code": "1", "label": "Ordre et sécurité publics", "netChargesMCHF": 135.2, "sharePct": 8.37 },
+    { "code": "2", "label": "Enseignement et formation", "netChargesMCHF": 445.4, "sharePct": 27.57 },
+    { "code": "3", "label": "Culture, sport et loisirs, église", "netChargesMCHF": 18.6, "sharePct": 1.15 },
+    { "code": "4", "label": "Santé", "netChargesMCHF": 437.3, "sharePct": 27.07 },
+    { "code": "5", "label": "Prévoyance sociale", "netChargesMCHF": 419.2, "sharePct": 25.95 },
+    { "code": "6", "label": "Trafic et télécommunications", "netChargesMCHF": 95.9, "sharePct": 5.94 },
+    { "code": "7", "label": "Environnement et aménagement", "netChargesMCHF": 16.2, "sharePct": 1.00 },
+    { "code": "8", "label": "Économie publique", "netChargesMCHF": 36.2, "sharePct": 2.23 }
+  ],
+  "financialResultNote": {
+    "grossRevenuesMCHF": 77.1,
+    "grossChargesMCHF": 18.2,
+    "netResultMCHF": 58.8,
+    "explanation": "Bon à savoir : en 2025, les placements et revenus financiers du canton (77,1 M CHF) ont rapporté davantage que le coût de ses emprunts (18,2 M CHF), dégageant un gain financier net de +58,8 M CHF. Vos impôts servent donc intégralement aux prestations publiques ci-dessus."
+  }
+}

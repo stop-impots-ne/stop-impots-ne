@@ -1,0 +1,370 @@
+[
+  {
+    "id": "cafe_terrasse",
+    "category": "plaisir_choc",
+    "emoji": "☕",
+    "unitPriceCHF": 5,
+    "labelSingular": "café en terrasse",
+    "labelPlural": "cafés en terrasse"
+  },
+  {
+    "id": "fondue_moitie",
+    "category": "plaisir_choc",
+    "emoji": "🧀",
+    "unitPriceCHF": 32,
+    "labelSingular": "fondue moitié-moitié",
+    "labelPlural": "fondues moitié-moitié"
+  },
+  {
+    "id": "restaurant_romand",
+    "category": "plaisir_choc",
+    "emoji": "🍽️",
+    "unitPriceCHF": 85,
+    "labelSingular": "repas au restaurant",
+    "labelPlural": "repas au restaurant"
+  },
+  {
+    "id": "pinot_noir_ne",
+    "category": "plaisir_choc",
+    "emoji": "🍷",
+    "unitPriceCHF": 135,
+    "labelSingular": "carton de Pinot Noir neuchâtelois",
+    "labelPlural": "cartons de Pinot Noir neuchâtelois"
+  },
+  {
+    "id": "journee_spa",
+    "category": "plaisir_choc",
+    "emoji": "💆",
+    "unitPriceCHF": 260,
+    "labelSingular": "journée spa & thermes à deux",
+    "labelPlural": "journées spa & thermes à deux"
+  },
+  {
+    "id": "billet_paléo",
+    "category": "plaisir_choc",
+    "emoji": "🎸",
+    "unitPriceCHF": 340,
+    "labelSingular": "pass 6 jours au Paléo",
+    "labelPlural": "pass 6 jours au Paléo"
+  },
+  {
+    "id": "ps5_console",
+    "category": "plaisir_choc",
+    "emoji": "🎮",
+    "unitPriceCHF": 490,
+    "labelSingular": "console PlayStation 5",
+    "labelPlural": "consoles PlayStation 5"
+  },
+  {
+    "id": "magic_pass",
+    "category": "plaisir_choc",
+    "emoji": "🏔️",
+    "unitPriceCHF": 550,
+    "labelSingular": "abonnement Magic Pass",
+    "labelPlural": "abonnements Magic Pass"
+  },
+  {
+    "id": "weekend_ski",
+    "category": "plaisir_choc",
+    "emoji": "🎿",
+    "unitPriceCHF": 680,
+    "labelSingular": "week-end de ski à deux",
+    "labelPlural": "week-ends de ski à deux"
+  },
+  {
+    "id": "vol_new_york",
+    "category": "plaisir_choc",
+    "emoji": "🗽",
+    "unitPriceCHF": 780,
+    "labelSingular": "vol aller-retour pour New York",
+    "labelPlural": "vols aller-retour pour New York"
+  },
+  {
+    "id": "tissot_prx",
+    "category": "plaisir_choc",
+    "emoji": "⌚",
+    "unitPriceCHF": 850,
+    "labelSingular": "montre Tissot PRX automatique",
+    "labelPlural": "montres Tissot PRX automatiques"
+  },
+  {
+    "id": "weekend_alpin",
+    "category": "plaisir_choc",
+    "emoji": "🏔️",
+    "unitPriceCHF": 950,
+    "labelSingular": "week-end alpin tout compris",
+    "labelPlural": "week-ends alpins tout compris"
+  },
+  {
+    "id": "abo_ski_saison",
+    "category": "plaisir_choc",
+    "emoji": "⛷️",
+    "unitPriceCHF": 1050,
+    "labelSingular": "abonnement de ski saison",
+    "labelPlural": "abonnements de ski saison"
+  },
+  {
+    "id": "iphone_pro",
+    "category": "plaisir_choc",
+    "emoji": "📱",
+    "unitPriceCHF": 1150,
+    "labelSingular": "iPhone Pro neuf",
+    "labelPlural": "iPhone Pro neufs"
+  },
+  {
+    "id": "machine_jura",
+    "category": "plaisir_choc",
+    "emoji": "☕",
+    "unitPriceCHF": 1250,
+    "labelSingular": "machine à café Jura",
+    "labelPlural": "machines à café Jura"
+  },
+  {
+    "id": "macbook_portable",
+    "category": "plaisir_choc",
+    "emoji": "💻",
+    "unitPriceCHF": 1350,
+    "labelSingular": "MacBook Air neuf",
+    "labelPlural": "MacBook Air neufs"
+  },
+  {
+    "id": "croisiere_mediterranee",
+    "category": "plaisir_choc",
+    "emoji": "🚢",
+    "unitPriceCHF": 1850,
+    "labelSingular": "croisière d'une semaine en Méditerranée",
+    "labelPlural": "croisières d'une semaine en Méditerranée"
+  },
+  {
+    "id": "semaine_thailande",
+    "category": "plaisir_choc",
+    "emoji": "🏝️",
+    "unitPriceCHF": 2200,
+    "labelSingular": "semaine en Thaïlande",
+    "labelPlural": "semaines en Thaïlande"
+  },
+  {
+    "id": "salon_complet",
+    "category": "plaisir_choc",
+    "emoji": "🛋️",
+    "unitPriceCHF": 2900,
+    "labelSingular": "nouveau salon complet",
+    "labelPlural": "nouveaux salons complets"
+  },
+  {
+    "id": "voyage_japon",
+    "category": "plaisir_choc",
+    "emoji": "⛩️",
+    "unitPriceCHF": 3600,
+    "labelSingular": "voyage au Japon",
+    "labelPlural": "voyages au Japon"
+  },
+  {
+    "id": "velo_electrique",
+    "category": "plaisir_choc",
+    "emoji": "🚲",
+    "unitPriceCHF": 3800,
+    "labelSingular": "vélo électrique Flyer",
+    "labelPlural": "vélos électriques Flyer"
+  },
+  {
+    "id": "vacances_famille",
+    "category": "plaisir_choc",
+    "emoji": "🌴",
+    "unitPriceCHF": 5200,
+    "labelSingular": "séjour familial au soleil",
+    "labelPlural": "séjours familiaux au soleil"
+  },
+  {
+    "id": "rolex_submariner",
+    "category": "plaisir_choc",
+    "emoji": "⌚",
+    "unitPriceCHF": 9800,
+    "labelSingular": "montre Rolex Submariner",
+    "labelPlural": "montres Rolex Submariner"
+  },
+  {
+    "id": "moto_routiere",
+    "category": "plaisir_choc",
+    "emoji": "🏍️",
+    "unitPriceCHF": 11500,
+    "labelSingular": "moto routière neuve",
+    "labelPlural": "motos routières neuves"
+  },
+  {
+    "id": "voiture_compacte",
+    "category": "plaisir_choc",
+    "emoji": "🚗",
+    "unitPriceCHF": 26500,
+    "labelSingular": "voiture compacte neuve",
+    "labelPlural": "voitures compactes neuves"
+  },
+  {
+    "id": "vignette_autoroute",
+    "category": "budget_suisse",
+    "emoji": "🛣️",
+    "unitPriceCHF": 40,
+    "labelSingular": "vignette autoroutière suisse",
+    "labelPlural": "vignettes autoroutières suisses"
+  },
+  {
+    "id": "plein_essence",
+    "category": "budget_suisse",
+    "emoji": "⛽",
+    "unitPriceCHF": 95,
+    "labelSingular": "plein d'essence",
+    "labelPlural": "pleins d'essence"
+  },
+  {
+    "id": "caddie_courses",
+    "category": "budget_suisse",
+    "emoji": "🛒",
+    "unitPriceCHF": 185,
+    "labelSingular": "caddie de courses de la semaine",
+    "labelPlural": "caddies de courses de la semaine"
+  },
+  {
+    "id": "demi_tarif_cff",
+    "category": "budget_suisse",
+    "emoji": "🚆",
+    "unitPriceCHF": 190,
+    "labelSingular": "abonnement demi-tarif CFF",
+    "labelPlural": "abonnements demi-tarif CFF"
+  },
+  {
+    "id": "trimestre_electricite",
+    "category": "budget_suisse",
+    "emoji": "⚡",
+    "unitPriceCHF": 290,
+    "labelSingular": "trimestre d'électricité",
+    "labelPlural": "trimestres d'électricité"
+  },
+  {
+    "id": "taxe_serafe",
+    "category": "budget_suisse",
+    "emoji": "📺",
+    "unitPriceCHF": 335,
+    "labelSingular": "redevance annuelle Serafe",
+    "labelPlural": "redevances annuelles Serafe"
+  },
+  {
+    "id": "mois_lamal_ne",
+    "category": "budget_suisse",
+    "emoji": "🏥",
+    "unitPriceCHF": 572,
+    "labelSingular": "mois de LAMal adulte NE",
+    "labelPlural": "mois de LAMal adulte NE"
+  },
+  {
+    "id": "service_voiture",
+    "category": "budget_suisse",
+    "emoji": "🔧",
+    "unitPriceCHF": 650,
+    "labelSingular": "grand service annuel au garage",
+    "labelPlural": "grands services annuels au garage"
+  },
+  {
+    "id": "abo_fitness",
+    "category": "budget_suisse",
+    "emoji": "🏋️",
+    "unitPriceCHF": 750,
+    "labelSingular": "abonnement annuel de fitness",
+    "labelPlural": "abonnements annuels de fitness"
+  },
+  {
+    "id": "abo_onde_verte",
+    "category": "budget_suisse",
+    "emoji": "🚌",
+    "unitPriceCHF": 790,
+    "labelSingular": "abonnement annuel Onde Verte",
+    "labelPlural": "abonnements annuels Onde Verte"
+  },
+  {
+    "id": "pneus_hiver",
+    "category": "budget_suisse",
+    "emoji": "🛞",
+    "unitPriceCHF": 850,
+    "labelSingular": "jeu de pneus d'hiver posés",
+    "labelPlural": "jeux de pneus d'hiver posés"
+  },
+  {
+    "id": "taxes_unine",
+    "category": "budget_suisse",
+    "emoji": "🎓",
+    "unitPriceCHF": 1030,
+    "labelSingular": "année de taxes UniNE",
+    "labelPlural": "années de taxes UniNE"
+  },
+  {
+    "id": "mois_loyer_ne",
+    "category": "budget_suisse",
+    "emoji": "🏠",
+    "unitPriceCHF": 1091,
+    "labelSingular": "mois de loyer moyen NE",
+    "labelPlural": "mois de loyer moyen NE"
+  },
+  {
+    "id": "assurance_rc_auto",
+    "category": "budget_suisse",
+    "emoji": "🚙",
+    "unitPriceCHF": 1150,
+    "labelSingular": "assurance auto annuelle casco",
+    "labelPlural": "assurances auto annuelles casco"
+  },
+  {
+    "id": "couronne_dentaire",
+    "category": "budget_suisse",
+    "emoji": "🦷",
+    "unitPriceCHF": 1450,
+    "labelSingular": "couronne chez le dentiste",
+    "labelPlural": "couronnes chez le dentiste"
+  },
+  {
+    "id": "mois_creche",
+    "category": "budget_suisse",
+    "emoji": "👶",
+    "unitPriceCHF": 1800,
+    "labelSingular": "mois de crèche",
+    "labelPlural": "mois de crèche"
+  },
+  {
+    "id": "franchise_lamal",
+    "category": "budget_suisse",
+    "emoji": "🛡️",
+    "unitPriceCHF": 2500,
+    "labelSingular": "franchise LAMal maximale",
+    "labelPlural": "franchises LAMal maximales"
+  },
+  {
+    "id": "ag_cff",
+    "category": "budget_suisse",
+    "emoji": "🚄",
+    "unitPriceCHF": 3995,
+    "labelSingular": "AG CFF 2e classe",
+    "labelPlural": "AG CFF 2e classe"
+  },
+  {
+    "id": "pilier_3a_annuel",
+    "category": "budget_suisse",
+    "emoji": "🏦",
+    "unitPriceCHF": 7258,
+    "labelSingular": "versement maximal Pilier 3a",
+    "labelPlural": "versements maximaux Pilier 3a"
+  },
+  {
+    "id": "panneaux_solaires",
+    "category": "budget_suisse",
+    "emoji": "☀️",
+    "unitPriceCHF": 14500,
+    "labelSingular": "installation solaire maison",
+    "labelPlural": "installations solaires maison"
+  },
+  {
+    "id": "apport_immo",
+    "category": "budget_suisse",
+    "emoji": "🔑",
+    "unitPriceCHF": 35000,
+    "labelSingular": "tranche de fonds propres immo",
+    "labelPlural": "tranches de fonds propres immo"
+  }
+]

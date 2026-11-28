@@ -1,0 +1,5072 @@
+{
+  "meta": {
+    "taxYear": 2026,
+    "neCantonCoeff": 124,
+    "pilier3aMax2026": 7258,
+    "neWealthExemption": 50000
+  },
+  "referenceMeta": {
+    "delemont_ju": {
+      "id": "delemont_ju",
+      "label": "Delémont (JU)",
+      "canton": "JU",
+      "wealthExemption": 50000,
+      "wealthRatePerMille": 5.5,
+      "role": "canton_capital"
+    },
+    "lausanne_vd": {
+      "id": "lausanne_vd",
+      "label": "Lausanne (VD)",
+      "canton": "VD",
+      "wealthExemption": 50000,
+      "wealthRatePerMille": 6.5,
+      "role": "canton_capital"
+    },
+    "yverdon_vd": {
+      "id": "yverdon_vd",
+      "label": "Yverdon-les-Bains (VD)",
+      "canton": "VD",
+      "wealthExemption": 50000,
+      "wealthRatePerMille": 6.4,
+      "role": "neighbor"
+    },
+    "concise_vd": {
+      "id": "concise_vd",
+      "label": "Concise (VD)",
+      "canton": "VD",
+      "wealthExemption": 50000,
+      "wealthRatePerMille": 6.2,
+      "role": "neighbor"
+    },
+    "geneve_ge": {
+      "id": "geneve_ge",
+      "label": "Genève (GE)",
+      "canton": "GE",
+      "wealthExemption": 86000,
+      "wealthRatePerMille": 5.8,
+      "role": "canton_capital"
+    },
+    "la_neuveville_be": {
+      "id": "la_neuveville_be",
+      "label": "La Neuveville (BE)",
+      "canton": "BE",
+      "wealthExemption": 97000,
+      "wealthRatePerMille": 5.2,
+      "role": "neighbor"
+    },
+    "bienne_be": {
+      "id": "bienne_be",
+      "label": "Bienne / Biel (BE)",
+      "canton": "BE",
+      "wealthExemption": 97000,
+      "wealthRatePerMille": 5.1,
+      "role": "neighbor"
+    },
+    "berne_be": {
+      "id": "berne_be",
+      "label": "Berne (BE)",
+      "canton": "BE",
+      "wealthExemption": 97000,
+      "wealthRatePerMille": 5,
+      "role": "canton_capital"
+    },
+    "bale_bs": {
+      "id": "bale_bs",
+      "label": "Bâle (BS)",
+      "canton": "BS",
+      "wealthExemption": 75000,
+      "wealthRatePerMille": 4.8,
+      "role": "canton_capital"
+    },
+    "fribourg_fr": {
+      "id": "fribourg_fr",
+      "label": "Fribourg (FR)",
+      "canton": "FR",
+      "wealthExemption": 50000,
+      "wealthRatePerMille": 4.6,
+      "role": "canton_capital"
+    },
+    "sion_vs": {
+      "id": "sion_vs",
+      "label": "Sion (VS)",
+      "canton": "VS",
+      "wealthExemption": 60000,
+      "wealthRatePerMille": 3.8,
+      "role": "canton_capital"
+    },
+    "morat_fr": {
+      "id": "morat_fr",
+      "label": "Morat / Murten (FR)",
+      "canton": "FR",
+      "wealthExemption": 50000,
+      "wealthRatePerMille": 4.2,
+      "role": "neighbor"
+    },
+    "moyenne_ch": {
+      "id": "moyenne_ch",
+      "label": "Moyenne suisse (CH)",
+      "canton": "CH",
+      "wealthExemption": 75000,
+      "wealthRatePerMille": 3.6,
+      "role": "national_avg"
+    },
+    "lugano_ti": {
+      "id": "lugano_ti",
+      "label": "Lugano (TI)",
+      "canton": "TI",
+      "wealthExemption": 200000,
+      "wealthRatePerMille": 3.5,
+      "role": "canton_capital"
+    },
+    "lucerne_lu": {
+      "id": "lucerne_lu",
+      "label": "Lucerne (LU)",
+      "canton": "LU",
+      "wealthExemption": 85000,
+      "wealthRatePerMille": 1.8,
+      "role": "canton_capital"
+    },
+    "zurich_zh": {
+      "id": "zurich_zh",
+      "label": "Zurich (ZH)",
+      "canton": "ZH",
+      "wealthExemption": 80000,
+      "wealthRatePerMille": 2.2,
+      "role": "canton_capital"
+    },
+    "appenzell_ai": {
+      "id": "appenzell_ai",
+      "label": "Appenzell (AI)",
+      "canton": "AI",
+      "wealthExemption": 100000,
+      "wealthRatePerMille": 1.6,
+      "role": "canton_capital"
+    },
+    "schwytz_sz": {
+      "id": "schwytz_sz",
+      "label": "Schwytz (SZ)",
+      "canton": "SZ",
+      "wealthExemption": 125000,
+      "wealthRatePerMille": 1.2,
+      "role": "canton_capital"
+    },
+    "zoug_zg": {
+      "id": "zoug_zg",
+      "label": "Zoug (ZG)",
+      "canton": "ZG",
+      "wealthExemption": 100000,
+      "wealthRatePerMille": 1.4,
+      "role": "canton_capital"
+    },
+    "stans_nw": {
+      "id": "stans_nw",
+      "label": "Stans (NW)",
+      "canton": "NW",
+      "role": "canton_capital",
+      "wealthExemption": 120000,
+      "wealthRatePerMille": 1.1
+    },
+    "sarnen_ow": {
+      "id": "sarnen_ow",
+      "label": "Sarnen (OW)",
+      "canton": "OW",
+      "role": "canton_capital",
+      "wealthExemption": 100000,
+      "wealthRatePerMille": 1.4
+    },
+    "altdorf_ur": {
+      "id": "altdorf_ur",
+      "label": "Altdorf (UR)",
+      "canton": "UR",
+      "role": "canton_capital",
+      "wealthExemption": 100000,
+      "wealthRatePerMille": 1.5
+    },
+    "schaffhouse_sh": {
+      "id": "schaffhouse_sh",
+      "label": "Schaffhouse (SH)",
+      "canton": "SH",
+      "role": "canton_capital",
+      "wealthExemption": 80000,
+      "wealthRatePerMille": 2.3
+    },
+    "herisau_ar": {
+      "id": "herisau_ar",
+      "label": "Herisau (AR)",
+      "canton": "AR",
+      "role": "canton_capital",
+      "wealthExemption": 90000,
+      "wealthRatePerMille": 2.2
+    },
+    "glaris_gl": {
+      "id": "glaris_gl",
+      "label": "Glaris (GL)",
+      "canton": "GL",
+      "role": "canton_capital",
+      "wealthExemption": 85000,
+      "wealthRatePerMille": 2.4
+    },
+    "frauenfeld_tg": {
+      "id": "frauenfeld_tg",
+      "label": "Frauenfeld (TG)",
+      "canton": "TG",
+      "role": "canton_capital",
+      "wealthExemption": 100000,
+      "wealthRatePerMille": 2.2
+    },
+    "coire_gr": {
+      "id": "coire_gr",
+      "label": "Coire (GR)",
+      "canton": "GR",
+      "role": "canton_capital",
+      "wealthExemption": 90000,
+      "wealthRatePerMille": 2.5
+    },
+    "aarau_ag": {
+      "id": "aarau_ag",
+      "label": "Aarau (AG)",
+      "canton": "AG",
+      "role": "canton_capital",
+      "wealthExemption": 85000,
+      "wealthRatePerMille": 2.4
+    },
+    "saint_gall_sg": {
+      "id": "saint_gall_sg",
+      "label": "Saint-Gall (SG)",
+      "canton": "SG",
+      "role": "canton_capital",
+      "wealthExemption": 80000,
+      "wealthRatePerMille": 3.1
+    },
+    "soleure_so": {
+      "id": "soleure_so",
+      "label": "Soleure (SO)",
+      "canton": "SO",
+      "role": "canton_capital",
+      "wealthExemption": 75000,
+      "wealthRatePerMille": 3.6
+    },
+    "liestal_bl": {
+      "id": "liestal_bl",
+      "label": "Liestal (BL)",
+      "canton": "BL",
+      "role": "canton_capital",
+      "wealthExemption": 75000,
+      "wealthRatePerMille": 4.4
+    }
+  },
+  "profiles": {
+    "celibataire": {
+      "points": [
+        {
+          "grossIncome": 40000,
+          "references": {
+            "delemont_ju": {
+              "icc": 2871,
+              "ifd": 79,
+              "total": 2950
+            },
+            "lausanne_vd": {
+              "icc": 3119,
+              "ifd": 79,
+              "total": 3198
+            },
+            "yverdon_vd": {
+              "icc": 3071,
+              "ifd": 79,
+              "total": 3150
+            },
+            "concise_vd": {
+              "icc": 2971,
+              "ifd": 79,
+              "total": 3050
+            },
+            "geneve_ge": {
+              "icc": 1621,
+              "ifd": 79,
+              "total": 1700
+            },
+            "la_neuveville_be": {
+              "icc": 3021,
+              "ifd": 79,
+              "total": 3100
+            },
+            "bienne_be": {
+              "icc": 2996,
+              "ifd": 79,
+              "total": 3075
+            },
+            "berne_be": {
+              "icc": 2961,
+              "ifd": 79,
+              "total": 3040
+            },
+            "bale_bs": {
+              "icc": 1771,
+              "ifd": 79,
+              "total": 1850
+            },
+            "fribourg_fr": {
+              "icc": 2501,
+              "ifd": 79,
+              "total": 2580
+            },
+            "sion_vs": {
+              "icc": 1901,
+              "ifd": 79,
+              "total": 1980
+            },
+            "morat_fr": {
+              "icc": 2321,
+              "ifd": 79,
+              "total": 2400
+            },
+            "moyenne_ch": {
+              "icc": 2121,
+              "ifd": 79,
+              "total": 2200
+            },
+            "lugano_ti": {
+              "icc": 1441,
+              "ifd": 79,
+              "total": 1520
+            },
+            "lucerne_lu": {
+              "icc": 1341,
+              "ifd": 79,
+              "total": 1420
+            },
+            "zurich_zh": {
+              "icc": 1171,
+              "ifd": 79,
+              "total": 1250
+            },
+            "appenzell_ai": {
+              "icc": 841,
+              "ifd": 79,
+              "total": 920
+            },
+            "schwytz_sz": {
+              "icc": 711,
+              "ifd": 79,
+              "total": 790
+            },
+            "zoug_zg": {
+              "icc": 601,
+              "ifd": 79,
+              "total": 680
+            },
+            "stans_nw": {
+              "icc": 779,
+              "ifd": 79,
+              "total": 858
+            },
+            "sarnen_ow": {
+              "icc": 986,
+              "ifd": 79,
+              "total": 1065
+            },
+            "altdorf_ur": {
+              "icc": 1098,
+              "ifd": 79,
+              "total": 1177
+            },
+            "schaffhouse_sh": {
+              "icc": 1400,
+              "ifd": 79,
+              "total": 1479
+            },
+            "herisau_ar": {
+              "icc": 1417,
+              "ifd": 79,
+              "total": 1496
+            },
+            "glaris_gl": {
+              "icc": 1429,
+              "ifd": 79,
+              "total": 1508
+            },
+            "frauenfeld_tg": {
+              "icc": 1523,
+              "ifd": 79,
+              "total": 1602
+            },
+            "coire_gr": {
+              "icc": 1631,
+              "ifd": 79,
+              "total": 1710
+            },
+            "aarau_ag": {
+              "icc": 1754,
+              "ifd": 79,
+              "total": 1833
+            },
+            "saint_gall_sg": {
+              "icc": 2068,
+              "ifd": 79,
+              "total": 2147
+            },
+            "soleure_so": {
+              "icc": 2213,
+              "ifd": 79,
+              "total": 2292
+            },
+            "liestal_bl": {
+              "icc": 2246,
+              "ifd": 79,
+              "total": 2325
+            }
+          }
+        },
+        {
+          "grossIncome": 50000,
+          "references": {
+            "delemont_ju": {
+              "icc": 4248,
+              "ifd": 202,
+              "total": 4450
+            },
+            "lausanne_vd": {
+              "icc": 4569,
+              "ifd": 202,
+              "total": 4771
+            },
+            "yverdon_vd": {
+              "icc": 4498,
+              "ifd": 202,
+              "total": 4700
+            },
+            "concise_vd": {
+              "icc": 4348,
+              "ifd": 202,
+              "total": 4550
+            },
+            "geneve_ge": {
+              "icc": 3098,
+              "ifd": 202,
+              "total": 3300
+            },
+            "la_neuveville_be": {
+              "icc": 4448,
+              "ifd": 202,
+              "total": 4650
+            },
+            "bienne_be": {
+              "icc": 4408,
+              "ifd": 202,
+              "total": 4610
+            },
+            "berne_be": {
+              "icc": 4358,
+              "ifd": 202,
+              "total": 4560
+            },
+            "bale_bs": {
+              "icc": 3348,
+              "ifd": 202,
+              "total": 3550
+            },
+            "fribourg_fr": {
+              "icc": 3618,
+              "ifd": 202,
+              "total": 3820
+            },
+            "sion_vs": {
+              "icc": 3048,
+              "ifd": 202,
+              "total": 3250
+            },
+            "morat_fr": {
+              "icc": 3348,
+              "ifd": 202,
+              "total": 3550
+            },
+            "moyenne_ch": {
+              "icc": 3148,
+              "ifd": 202,
+              "total": 3350
+            },
+            "lugano_ti": {
+              "icc": 2448,
+              "ifd": 202,
+              "total": 2650
+            },
+            "lucerne_lu": {
+              "icc": 2218,
+              "ifd": 202,
+              "total": 2420
+            },
+            "zurich_zh": {
+              "icc": 1948,
+              "ifd": 202,
+              "total": 2150
+            },
+            "appenzell_ai": {
+              "icc": 1338,
+              "ifd": 202,
+              "total": 1540
+            },
+            "schwytz_sz": {
+              "icc": 1118,
+              "ifd": 202,
+              "total": 1320
+            },
+            "zoug_zg": {
+              "icc": 918,
+              "ifd": 202,
+              "total": 1120
+            },
+            "stans_nw": {
+              "icc": 1232,
+              "ifd": 202,
+              "total": 1434
+            },
+            "sarnen_ow": {
+              "icc": 1606,
+              "ifd": 202,
+              "total": 1808
+            },
+            "altdorf_ur": {
+              "icc": 1814,
+              "ifd": 202,
+              "total": 2016
+            },
+            "schaffhouse_sh": {
+              "icc": 2354,
+              "ifd": 202,
+              "total": 2556
+            },
+            "herisau_ar": {
+              "icc": 2393,
+              "ifd": 202,
+              "total": 2595
+            },
+            "glaris_gl": {
+              "icc": 2420,
+              "ifd": 202,
+              "total": 2622
+            },
+            "frauenfeld_tg": {
+              "icc": 2532,
+              "ifd": 202,
+              "total": 2734
+            },
+            "coire_gr": {
+              "icc": 2644,
+              "ifd": 202,
+              "total": 2846
+            },
+            "aarau_ag": {
+              "icc": 2770,
+              "ifd": 202,
+              "total": 2972
+            },
+            "saint_gall_sg": {
+              "icc": 3124,
+              "ifd": 202,
+              "total": 3326
+            },
+            "soleure_so": {
+              "icc": 3344,
+              "ifd": 202,
+              "total": 3546
+            },
+            "liestal_bl": {
+              "icc": 3524,
+              "ifd": 202,
+              "total": 3726
+            }
+          }
+        },
+        {
+          "grossIncome": 70000,
+          "references": {
+            "delemont_ju": {
+              "icc": 8040,
+              "ifd": 610,
+              "total": 8650
+            },
+            "lausanne_vd": {
+              "icc": 8471,
+              "ifd": 610,
+              "total": 9081
+            },
+            "yverdon_vd": {
+              "icc": 8340,
+              "ifd": 610,
+              "total": 8950
+            },
+            "concise_vd": {
+              "icc": 8070,
+              "ifd": 610,
+              "total": 8680
+            },
+            "geneve_ge": {
+              "icc": 6990,
+              "ifd": 610,
+              "total": 7600
+            },
+            "la_neuveville_be": {
+              "icc": 8290,
+              "ifd": 610,
+              "total": 8900
+            },
+            "bienne_be": {
+              "icc": 8230,
+              "ifd": 610,
+              "total": 8840
+            },
+            "berne_be": {
+              "icc": 8140,
+              "ifd": 610,
+              "total": 8750
+            },
+            "bale_bs": {
+              "icc": 7340,
+              "ifd": 610,
+              "total": 7950
+            },
+            "fribourg_fr": {
+              "icc": 6940,
+              "ifd": 610,
+              "total": 7550
+            },
+            "sion_vs": {
+              "icc": 6190,
+              "ifd": 610,
+              "total": 6800
+            },
+            "morat_fr": {
+              "icc": 6340,
+              "ifd": 610,
+              "total": 6950
+            },
+            "moyenne_ch": {
+              "icc": 6040,
+              "ifd": 610,
+              "total": 6650
+            },
+            "lugano_ti": {
+              "icc": 4990,
+              "ifd": 610,
+              "total": 5600
+            },
+            "lucerne_lu": {
+              "icc": 4440,
+              "ifd": 610,
+              "total": 5050
+            },
+            "zurich_zh": {
+              "icc": 3890,
+              "ifd": 610,
+              "total": 4500
+            },
+            "appenzell_ai": {
+              "icc": 2840,
+              "ifd": 610,
+              "total": 3450
+            },
+            "schwytz_sz": {
+              "icc": 2370,
+              "ifd": 610,
+              "total": 2980
+            },
+            "zoug_zg": {
+              "icc": 1840,
+              "ifd": 610,
+              "total": 2450
+            },
+            "stans_nw": {
+              "icc": 2614,
+              "ifd": 610,
+              "total": 3224
+            },
+            "sarnen_ow": {
+              "icc": 3302,
+              "ifd": 610,
+              "total": 3912
+            },
+            "altdorf_ur": {
+              "icc": 3659,
+              "ifd": 610,
+              "total": 4269
+            },
+            "schaffhouse_sh": {
+              "icc": 4765,
+              "ifd": 610,
+              "total": 5375
+            },
+            "herisau_ar": {
+              "icc": 4858,
+              "ifd": 610,
+              "total": 5468
+            },
+            "glaris_gl": {
+              "icc": 4924,
+              "ifd": 610,
+              "total": 5534
+            },
+            "frauenfeld_tg": {
+              "icc": 5116,
+              "ifd": 610,
+              "total": 5726
+            },
+            "coire_gr": {
+              "icc": 5284,
+              "ifd": 610,
+              "total": 5894
+            },
+            "aarau_ag": {
+              "icc": 5473,
+              "ifd": 610,
+              "total": 6083
+            },
+            "saint_gall_sg": {
+              "icc": 6076,
+              "ifd": 610,
+              "total": 6686
+            },
+            "soleure_so": {
+              "icc": 6580,
+              "ifd": 610,
+              "total": 7190
+            },
+            "liestal_bl": {
+              "icc": 7080,
+              "ifd": 610,
+              "total": 7690
+            }
+          }
+        },
+        {
+          "grossIncome": 100000,
+          "references": {
+            "delemont_ju": {
+              "icc": 13937,
+              "ifd": 1596,
+              "total": 15533
+            },
+            "lausanne_vd": {
+              "icc": 15127,
+              "ifd": 1596,
+              "total": 16723
+            },
+            "yverdon_vd": {
+              "icc": 14892,
+              "ifd": 1596,
+              "total": 16488
+            },
+            "concise_vd": {
+              "icc": 14426,
+              "ifd": 1596,
+              "total": 16022
+            },
+            "geneve_ge": {
+              "icc": 13304,
+              "ifd": 1596,
+              "total": 14900
+            },
+            "la_neuveville_be": {
+              "icc": 15127,
+              "ifd": 1596,
+              "total": 16723
+            },
+            "bienne_be": {
+              "icc": 15024,
+              "ifd": 1596,
+              "total": 16620
+            },
+            "berne_be": {
+              "icc": 14884,
+              "ifd": 1596,
+              "total": 16480
+            },
+            "bale_bs": {
+              "icc": 13604,
+              "ifd": 1596,
+              "total": 15200
+            },
+            "fribourg_fr": {
+              "icc": 12654,
+              "ifd": 1596,
+              "total": 14250
+            },
+            "sion_vs": {
+              "icc": 11754,
+              "ifd": 1596,
+              "total": 13350
+            },
+            "morat_fr": {
+              "icc": 11504,
+              "ifd": 1596,
+              "total": 13100
+            },
+            "moyenne_ch": {
+              "icc": 11254,
+              "ifd": 1596,
+              "total": 12850
+            },
+            "lugano_ti": {
+              "icc": 9454,
+              "ifd": 1596,
+              "total": 11050
+            },
+            "lucerne_lu": {
+              "icc": 8204,
+              "ifd": 1596,
+              "total": 9800
+            },
+            "zurich_zh": {
+              "icc": 6954,
+              "ifd": 1596,
+              "total": 8550
+            },
+            "appenzell_ai": {
+              "icc": 5954,
+              "ifd": 1596,
+              "total": 7550
+            },
+            "schwytz_sz": {
+              "icc": 5054,
+              "ifd": 1596,
+              "total": 6650
+            },
+            "zoug_zg": {
+              "icc": 3725,
+              "ifd": 1596,
+              "total": 5321
+            },
+            "stans_nw": {
+              "icc": 5522,
+              "ifd": 1596,
+              "total": 7118
+            },
+            "sarnen_ow": {
+              "icc": 6394,
+              "ifd": 1596,
+              "total": 7990
+            },
+            "altdorf_ur": {
+              "icc": 6734,
+              "ifd": 1596,
+              "total": 8330
+            },
+            "schaffhouse_sh": {
+              "icc": 8942,
+              "ifd": 1596,
+              "total": 10538
+            },
+            "herisau_ar": {
+              "icc": 9154,
+              "ifd": 1596,
+              "total": 10750
+            },
+            "glaris_gl": {
+              "icc": 9304,
+              "ifd": 1596,
+              "total": 10900
+            },
+            "frauenfeld_tg": {
+              "icc": 9670,
+              "ifd": 1596,
+              "total": 11266
+            },
+            "coire_gr": {
+              "icc": 9958,
+              "ifd": 1596,
+              "total": 11554
+            },
+            "aarau_ag": {
+              "icc": 10282,
+              "ifd": 1596,
+              "total": 11878
+            },
+            "saint_gall_sg": {
+              "icc": 11374,
+              "ifd": 1596,
+              "total": 12970
+            },
+            "soleure_so": {
+              "icc": 12222,
+              "ifd": 1596,
+              "total": 13818
+            },
+            "liestal_bl": {
+              "icc": 12987,
+              "ifd": 1596,
+              "total": 14583
+            }
+          }
+        },
+        {
+          "grossIncome": 120000,
+          "references": {
+            "delemont_ju": {
+              "icc": 18562,
+              "ifd": 2638,
+              "total": 21200
+            },
+            "lausanne_vd": {
+              "icc": 18804,
+              "ifd": 2638,
+              "total": 21442
+            },
+            "yverdon_vd": {
+              "icc": 18512,
+              "ifd": 2638,
+              "total": 21150
+            },
+            "concise_vd": {
+              "icc": 17922,
+              "ifd": 2638,
+              "total": 20560
+            },
+            "geneve_ge": {
+              "icc": 17262,
+              "ifd": 2638,
+              "total": 19900
+            },
+            "la_neuveville_be": {
+              "icc": 17612,
+              "ifd": 2638,
+              "total": 20250
+            },
+            "bienne_be": {
+              "icc": 17502,
+              "ifd": 2638,
+              "total": 20140
+            },
+            "berne_be": {
+              "icc": 17342,
+              "ifd": 2638,
+              "total": 19980
+            },
+            "bale_bs": {
+              "icc": 16912,
+              "ifd": 2638,
+              "total": 19550
+            },
+            "fribourg_fr": {
+              "icc": 15662,
+              "ifd": 2638,
+              "total": 18300
+            },
+            "sion_vs": {
+              "icc": 14712,
+              "ifd": 2638,
+              "total": 17350
+            },
+            "morat_fr": {
+              "icc": 14162,
+              "ifd": 2638,
+              "total": 16800
+            },
+            "moyenne_ch": {
+              "icc": 13862,
+              "ifd": 2638,
+              "total": 16500
+            },
+            "lugano_ti": {
+              "icc": 12312,
+              "ifd": 2638,
+              "total": 14950
+            },
+            "lucerne_lu": {
+              "icc": 10712,
+              "ifd": 2638,
+              "total": 13350
+            },
+            "zurich_zh": {
+              "icc": 9262,
+              "ifd": 2638,
+              "total": 11900
+            },
+            "appenzell_ai": {
+              "icc": 8162,
+              "ifd": 2638,
+              "total": 10800
+            },
+            "schwytz_sz": {
+              "icc": 7012,
+              "ifd": 2638,
+              "total": 9650
+            },
+            "zoug_zg": {
+              "icc": 4962,
+              "ifd": 2638,
+              "total": 7600
+            },
+            "stans_nw": {
+              "icc": 7610,
+              "ifd": 2638,
+              "total": 10248
+            },
+            "sarnen_ow": {
+              "icc": 8646,
+              "ifd": 2638,
+              "total": 11284
+            },
+            "altdorf_ur": {
+              "icc": 9020,
+              "ifd": 2638,
+              "total": 11658
+            },
+            "schaffhouse_sh": {
+              "icc": 11656,
+              "ifd": 2638,
+              "total": 14294
+            },
+            "herisau_ar": {
+              "icc": 11928,
+              "ifd": 2638,
+              "total": 14566
+            },
+            "glaris_gl": {
+              "icc": 12120,
+              "ifd": 2638,
+              "total": 14758
+            },
+            "frauenfeld_tg": {
+              "icc": 12498,
+              "ifd": 2638,
+              "total": 15136
+            },
+            "coire_gr": {
+              "icc": 12746,
+              "ifd": 2638,
+              "total": 15384
+            },
+            "aarau_ag": {
+              "icc": 13025,
+              "ifd": 2638,
+              "total": 15663
+            },
+            "saint_gall_sg": {
+              "icc": 14066,
+              "ifd": 2638,
+              "total": 16704
+            },
+            "soleure_so": {
+              "icc": 15206,
+              "ifd": 2638,
+              "total": 17844
+            },
+            "liestal_bl": {
+              "icc": 16100,
+              "ifd": 2638,
+              "total": 18738
+            }
+          }
+        },
+        {
+          "grossIncome": 130000,
+          "references": {
+            "delemont_ju": {
+              "icc": 20869,
+              "ifd": 3281,
+              "total": 24150
+            },
+            "lausanne_vd": {
+              "icc": 20669,
+              "ifd": 3281,
+              "total": 23950
+            },
+            "yverdon_vd": {
+              "icc": 20349,
+              "ifd": 3281,
+              "total": 23630
+            },
+            "concise_vd": {
+              "icc": 19699,
+              "ifd": 3281,
+              "total": 22980
+            },
+            "geneve_ge": {
+              "icc": 18969,
+              "ifd": 3281,
+              "total": 22250
+            },
+            "la_neuveville_be": {
+              "icc": 18869,
+              "ifd": 3281,
+              "total": 22150
+            },
+            "bienne_be": {
+              "icc": 18739,
+              "ifd": 3281,
+              "total": 22020
+            },
+            "berne_be": {
+              "icc": 18569,
+              "ifd": 3281,
+              "total": 21850
+            },
+            "bale_bs": {
+              "icc": 18369,
+              "ifd": 3281,
+              "total": 21650
+            },
+            "fribourg_fr": {
+              "icc": 17169,
+              "ifd": 3281,
+              "total": 20450
+            },
+            "sion_vs": {
+              "icc": 16119,
+              "ifd": 3281,
+              "total": 19400
+            },
+            "morat_fr": {
+              "icc": 15469,
+              "ifd": 3281,
+              "total": 18750
+            },
+            "moyenne_ch": {
+              "icc": 15169,
+              "ifd": 3281,
+              "total": 18450
+            },
+            "lugano_ti": {
+              "icc": 13619,
+              "ifd": 3281,
+              "total": 16900
+            },
+            "lucerne_lu": {
+              "icc": 11919,
+              "ifd": 3281,
+              "total": 15200
+            },
+            "zurich_zh": {
+              "icc": 10519,
+              "ifd": 3281,
+              "total": 13800
+            },
+            "appenzell_ai": {
+              "icc": 9169,
+              "ifd": 3281,
+              "total": 12450
+            },
+            "schwytz_sz": {
+              "icc": 7919,
+              "ifd": 3281,
+              "total": 11200
+            },
+            "zoug_zg": {
+              "icc": 5569,
+              "ifd": 3281,
+              "total": 8850
+            },
+            "stans_nw": {
+              "icc": 8569,
+              "ifd": 3281,
+              "total": 11850
+            },
+            "sarnen_ow": {
+              "icc": 9763,
+              "ifd": 3281,
+              "total": 13044
+            },
+            "altdorf_ur": {
+              "icc": 10222,
+              "ifd": 3281,
+              "total": 13503
+            },
+            "schaffhouse_sh": {
+              "icc": 12922,
+              "ifd": 3281,
+              "total": 16203
+            },
+            "herisau_ar": {
+              "icc": 13211,
+              "ifd": 3281,
+              "total": 16492
+            },
+            "glaris_gl": {
+              "icc": 13415,
+              "ifd": 3281,
+              "total": 16696
+            },
+            "frauenfeld_tg": {
+              "icc": 13805,
+              "ifd": 3281,
+              "total": 17086
+            },
+            "coire_gr": {
+              "icc": 14053,
+              "ifd": 3281,
+              "total": 17334
+            },
+            "aarau_ag": {
+              "icc": 14332,
+              "ifd": 3281,
+              "total": 17613
+            },
+            "saint_gall_sg": {
+              "icc": 15397,
+              "ifd": 3281,
+              "total": 18678
+            },
+            "soleure_so": {
+              "icc": 16665,
+              "ifd": 3281,
+              "total": 19946
+            },
+            "liestal_bl": {
+              "icc": 17589,
+              "ifd": 3281,
+              "total": 20870
+            }
+          }
+        },
+        {
+          "grossIncome": 150000,
+          "references": {
+            "delemont_ju": {
+              "icc": 25066,
+              "ifd": 4834,
+              "total": 29900
+            },
+            "lausanne_vd": {
+              "icc": 24445,
+              "ifd": 4834,
+              "total": 29279
+            },
+            "yverdon_vd": {
+              "icc": 24066,
+              "ifd": 4834,
+              "total": 28900
+            },
+            "concise_vd": {
+              "icc": 23266,
+              "ifd": 4834,
+              "total": 28100
+            },
+            "geneve_ge": {
+              "icc": 23166,
+              "ifd": 4834,
+              "total": 28000
+            },
+            "la_neuveville_be": {
+              "icc": 22266,
+              "ifd": 4834,
+              "total": 27100
+            },
+            "bienne_be": {
+              "icc": 22126,
+              "ifd": 4834,
+              "total": 26960
+            },
+            "berne_be": {
+              "icc": 21916,
+              "ifd": 4834,
+              "total": 26750
+            },
+            "bale_bs": {
+              "icc": 21466,
+              "ifd": 4834,
+              "total": 26300
+            },
+            "fribourg_fr": {
+              "icc": 19966,
+              "ifd": 4834,
+              "total": 24800
+            },
+            "sion_vs": {
+              "icc": 19166,
+              "ifd": 4834,
+              "total": 24000
+            },
+            "morat_fr": {
+              "icc": 17766,
+              "ifd": 4834,
+              "total": 22600
+            },
+            "moyenne_ch": {
+              "icc": 17966,
+              "ifd": 4834,
+              "total": 22800
+            },
+            "lugano_ti": {
+              "icc": 16616,
+              "ifd": 4834,
+              "total": 21450
+            },
+            "lucerne_lu": {
+              "icc": 14466,
+              "ifd": 4834,
+              "total": 19300
+            },
+            "zurich_zh": {
+              "icc": 13166,
+              "ifd": 4834,
+              "total": 18000
+            },
+            "appenzell_ai": {
+              "icc": 11316,
+              "ifd": 4834,
+              "total": 16150
+            },
+            "schwytz_sz": {
+              "icc": 9766,
+              "ifd": 4834,
+              "total": 14600
+            },
+            "zoug_zg": {
+              "icc": 6666,
+              "ifd": 4834,
+              "total": 11500
+            },
+            "stans_nw": {
+              "icc": 10572,
+              "ifd": 4834,
+              "total": 15406
+            },
+            "sarnen_ow": {
+              "icc": 12130,
+              "ifd": 4834,
+              "total": 16964
+            },
+            "altdorf_ur": {
+              "icc": 12759,
+              "ifd": 4834,
+              "total": 17593
+            },
+            "schaffhouse_sh": {
+              "icc": 15735,
+              "ifd": 4834,
+              "total": 20569
+            },
+            "herisau_ar": {
+              "icc": 16100,
+              "ifd": 4834,
+              "total": 20934
+            },
+            "glaris_gl": {
+              "icc": 16358,
+              "ifd": 4834,
+              "total": 21192
+            },
+            "frauenfeld_tg": {
+              "icc": 16778,
+              "ifd": 4834,
+              "total": 21612
+            },
+            "coire_gr": {
+              "icc": 16994,
+              "ifd": 4834,
+              "total": 21828
+            },
+            "aarau_ag": {
+              "icc": 17237,
+              "ifd": 4834,
+              "total": 22071
+            },
+            "saint_gall_sg": {
+              "icc": 18254,
+              "ifd": 4834,
+              "total": 23088
+            },
+            "soleure_so": {
+              "icc": 19582,
+              "ifd": 4834,
+              "total": 24416
+            },
+            "liestal_bl": {
+              "icc": 20491,
+              "ifd": 4834,
+              "total": 25325
+            }
+          }
+        },
+        {
+          "grossIncome": 180000,
+          "references": {
+            "delemont_ju": {
+              "icc": 30845,
+              "ifd": 7755,
+              "total": 38600
+            },
+            "lausanne_vd": {
+              "icc": 29909,
+              "ifd": 7755,
+              "total": 37664
+            },
+            "yverdon_vd": {
+              "icc": 29445,
+              "ifd": 7755,
+              "total": 37200
+            },
+            "concise_vd": {
+              "icc": 28445,
+              "ifd": 7755,
+              "total": 36200
+            },
+            "geneve_ge": {
+              "icc": 29445,
+              "ifd": 7755,
+              "total": 37200
+            },
+            "la_neuveville_be": {
+              "icc": 27145,
+              "ifd": 7755,
+              "total": 34900
+            },
+            "bienne_be": {
+              "icc": 26965,
+              "ifd": 7755,
+              "total": 34720
+            },
+            "berne_be": {
+              "icc": 26695,
+              "ifd": 7755,
+              "total": 34450
+            },
+            "bale_bs": {
+              "icc": 26045,
+              "ifd": 7755,
+              "total": 33800
+            },
+            "fribourg_fr": {
+              "icc": 24145,
+              "ifd": 7755,
+              "total": 31900
+            },
+            "sion_vs": {
+              "icc": 23745,
+              "ifd": 7755,
+              "total": 31500
+            },
+            "morat_fr": {
+              "icc": 21145,
+              "ifd": 7755,
+              "total": 28900
+            },
+            "moyenne_ch": {
+              "icc": 21845,
+              "ifd": 7755,
+              "total": 29600
+            },
+            "lugano_ti": {
+              "icc": 21145,
+              "ifd": 7755,
+              "total": 28900
+            },
+            "lucerne_lu": {
+              "icc": 18345,
+              "ifd": 7755,
+              "total": 26100
+            },
+            "zurich_zh": {
+              "icc": 17445,
+              "ifd": 7755,
+              "total": 25200
+            },
+            "appenzell_ai": {
+              "icc": 14545,
+              "ifd": 7755,
+              "total": 22300
+            },
+            "schwytz_sz": {
+              "icc": 12545,
+              "ifd": 7755,
+              "total": 20300
+            },
+            "zoug_zg": {
+              "icc": 8045,
+              "ifd": 7755,
+              "total": 15800
+            },
+            "stans_nw": {
+              "icc": 13585,
+              "ifd": 7755,
+              "total": 21340
+            },
+            "sarnen_ow": {
+              "icc": 15821,
+              "ifd": 7755,
+              "total": 23576
+            },
+            "altdorf_ur": {
+              "icc": 16807,
+              "ifd": 7755,
+              "total": 24562
+            },
+            "schaffhouse_sh": {
+              "icc": 19997,
+              "ifd": 7755,
+              "total": 27752
+            },
+            "herisau_ar": {
+              "icc": 20473,
+              "ifd": 7755,
+              "total": 28228
+            },
+            "glaris_gl": {
+              "icc": 20809,
+              "ifd": 7755,
+              "total": 28564
+            },
+            "frauenfeld_tg": {
+              "icc": 21229,
+              "ifd": 7755,
+              "total": 28984
+            },
+            "coire_gr": {
+              "icc": 21341,
+              "ifd": 7755,
+              "total": 29096
+            },
+            "aarau_ag": {
+              "icc": 21467,
+              "ifd": 7755,
+              "total": 29222
+            },
+            "saint_gall_sg": {
+              "icc": 22301,
+              "ifd": 7755,
+              "total": 30056
+            },
+            "soleure_so": {
+              "icc": 23953,
+              "ifd": 7755,
+              "total": 31708
+            },
+            "liestal_bl": {
+              "icc": 24810,
+              "ifd": 7755,
+              "total": 32565
+            }
+          }
+        },
+        {
+          "grossIncome": 200000,
+          "references": {
+            "delemont_ju": {
+              "icc": 34724,
+              "ifd": 9876,
+              "total": 44600
+            },
+            "lausanne_vd": {
+              "icc": 33544,
+              "ifd": 9876,
+              "total": 43420
+            },
+            "yverdon_vd": {
+              "icc": 33024,
+              "ifd": 9876,
+              "total": 42900
+            },
+            "concise_vd": {
+              "icc": 31874,
+              "ifd": 9876,
+              "total": 41750
+            },
+            "geneve_ge": {
+              "icc": 33724,
+              "ifd": 9876,
+              "total": 43600
+            },
+            "la_neuveville_be": {
+              "icc": 30424,
+              "ifd": 9876,
+              "total": 40300
+            },
+            "bienne_be": {
+              "icc": 30224,
+              "ifd": 9876,
+              "total": 40100
+            },
+            "berne_be": {
+              "icc": 29924,
+              "ifd": 9876,
+              "total": 39800
+            },
+            "bale_bs": {
+              "icc": 29224,
+              "ifd": 9876,
+              "total": 39100
+            },
+            "fribourg_fr": {
+              "icc": 27124,
+              "ifd": 9876,
+              "total": 37000
+            },
+            "sion_vs": {
+              "icc": 27024,
+              "ifd": 9876,
+              "total": 36900
+            },
+            "morat_fr": {
+              "icc": 23524,
+              "ifd": 9876,
+              "total": 33400
+            },
+            "moyenne_ch": {
+              "icc": 24524,
+              "ifd": 9876,
+              "total": 34400
+            },
+            "lugano_ti": {
+              "icc": 24424,
+              "ifd": 9876,
+              "total": 34300
+            },
+            "lucerne_lu": {
+              "icc": 21224,
+              "ifd": 9876,
+              "total": 31100
+            },
+            "zurich_zh": {
+              "icc": 20524,
+              "ifd": 9876,
+              "total": 30400
+            },
+            "appenzell_ai": {
+              "icc": 16924,
+              "ifd": 9876,
+              "total": 26800
+            },
+            "schwytz_sz": {
+              "icc": 14624,
+              "ifd": 9876,
+              "total": 24500
+            },
+            "zoug_zg": {
+              "icc": 9024,
+              "ifd": 9876,
+              "total": 18900
+            },
+            "stans_nw": {
+              "icc": 15820,
+              "ifd": 9876,
+              "total": 25696
+            },
+            "sarnen_ow": {
+              "icc": 18508,
+              "ifd": 9876,
+              "total": 28384
+            },
+            "altdorf_ur": {
+              "icc": 19732,
+              "ifd": 9876,
+              "total": 29608
+            },
+            "schaffhouse_sh": {
+              "icc": 23112,
+              "ifd": 9876,
+              "total": 32988
+            },
+            "herisau_ar": {
+              "icc": 23656,
+              "ifd": 9876,
+              "total": 33532
+            },
+            "glaris_gl": {
+              "icc": 24040,
+              "ifd": 9876,
+              "total": 33916
+            },
+            "frauenfeld_tg": {
+              "icc": 24436,
+              "ifd": 9876,
+              "total": 34312
+            },
+            "coire_gr": {
+              "icc": 24452,
+              "ifd": 9876,
+              "total": 34328
+            },
+            "aarau_ag": {
+              "icc": 24470,
+              "ifd": 9876,
+              "total": 34346
+            },
+            "saint_gall_sg": {
+              "icc": 25124,
+              "ifd": 9876,
+              "total": 35000
+            },
+            "soleure_so": {
+              "icc": 27076,
+              "ifd": 9876,
+              "total": 36952
+            },
+            "liestal_bl": {
+              "icc": 27859,
+              "ifd": 9876,
+              "total": 37735
+            }
+          }
+        },
+        {
+          "grossIncome": 250000,
+          "references": {
+            "delemont_ju": {
+              "icc": 45355,
+              "ifd": 14845,
+              "total": 60200
+            },
+            "lausanne_vd": {
+              "icc": 43631,
+              "ifd": 14845,
+              "total": 58476
+            },
+            "yverdon_vd": {
+              "icc": 42955,
+              "ifd": 14845,
+              "total": 57800
+            },
+            "concise_vd": {
+              "icc": 41405,
+              "ifd": 14845,
+              "total": 56250
+            },
+            "geneve_ge": {
+              "icc": 45155,
+              "ifd": 14845,
+              "total": 60000
+            },
+            "la_neuveville_be": {
+              "icc": 39455,
+              "ifd": 14845,
+              "total": 54300
+            },
+            "bienne_be": {
+              "icc": 39195,
+              "ifd": 14845,
+              "total": 54040
+            },
+            "berne_be": {
+              "icc": 38805,
+              "ifd": 14845,
+              "total": 53650
+            },
+            "bale_bs": {
+              "icc": 38555,
+              "ifd": 14845,
+              "total": 53400
+            },
+            "fribourg_fr": {
+              "icc": 35455,
+              "ifd": 14845,
+              "total": 50300
+            },
+            "sion_vs": {
+              "icc": 36355,
+              "ifd": 14845,
+              "total": 51200
+            },
+            "morat_fr": {
+              "icc": 30355,
+              "ifd": 14845,
+              "total": 45200
+            },
+            "moyenne_ch": {
+              "icc": 31955,
+              "ifd": 14845,
+              "total": 46800
+            },
+            "lugano_ti": {
+              "icc": 34055,
+              "ifd": 14845,
+              "total": 48900
+            },
+            "lucerne_lu": {
+              "icc": 29655,
+              "ifd": 14845,
+              "total": 44500
+            },
+            "zurich_zh": {
+              "icc": 29355,
+              "ifd": 14845,
+              "total": 44200
+            },
+            "appenzell_ai": {
+              "icc": 23955,
+              "ifd": 14845,
+              "total": 38800
+            },
+            "schwytz_sz": {
+              "icc": 20755,
+              "ifd": 14845,
+              "total": 35600
+            },
+            "zoug_zg": {
+              "icc": 12355,
+              "ifd": 14845,
+              "total": 27200
+            },
+            "stans_nw": {
+              "icc": 22419,
+              "ifd": 14845,
+              "total": 37264
+            },
+            "sarnen_ow": {
+              "icc": 26331,
+              "ifd": 14845,
+              "total": 41176
+            },
+            "altdorf_ur": {
+              "icc": 28167,
+              "ifd": 14845,
+              "total": 43012
+            },
+            "schaffhouse_sh": {
+              "icc": 32251,
+              "ifd": 14845,
+              "total": 47096
+            },
+            "herisau_ar": {
+              "icc": 32999,
+              "ifd": 14845,
+              "total": 47844
+            },
+            "glaris_gl": {
+              "icc": 33527,
+              "ifd": 14845,
+              "total": 48372
+            },
+            "frauenfeld_tg": {
+              "icc": 33803,
+              "ifd": 14845,
+              "total": 48648
+            },
+            "coire_gr": {
+              "icc": 33467,
+              "ifd": 14845,
+              "total": 48312
+            },
+            "aarau_ag": {
+              "icc": 33089,
+              "ifd": 14845,
+              "total": 47934
+            },
+            "saint_gall_sg": {
+              "icc": 33011,
+              "ifd": 14845,
+              "total": 47856
+            },
+            "soleure_so": {
+              "icc": 35887,
+              "ifd": 14845,
+              "total": 50732
+            },
+            "liestal_bl": {
+              "icc": 36540,
+              "ifd": 14845,
+              "total": 51385
+            }
+          }
+        }
+      ]
+    },
+    "marie": {
+      "points": [
+        {
+          "grossIncome": 40000,
+          "references": {
+            "delemont_ju": {
+              "icc": 1350,
+              "ifd": 0,
+              "total": 1350
+            },
+            "lausanne_vd": {
+              "icc": 1473,
+              "ifd": 0,
+              "total": 1473
+            },
+            "yverdon_vd": {
+              "icc": 1450,
+              "ifd": 0,
+              "total": 1450
+            },
+            "concise_vd": {
+              "icc": 1400,
+              "ifd": 0,
+              "total": 1400
+            },
+            "geneve_ge": {
+              "icc": 180,
+              "ifd": 0,
+              "total": 180
+            },
+            "la_neuveville_be": {
+              "icc": 1500,
+              "ifd": 0,
+              "total": 1500
+            },
+            "bienne_be": {
+              "icc": 1488,
+              "ifd": 0,
+              "total": 1488
+            },
+            "berne_be": {
+              "icc": 1470,
+              "ifd": 0,
+              "total": 1470
+            },
+            "bale_bs": {
+              "icc": 320,
+              "ifd": 0,
+              "total": 320
+            },
+            "fribourg_fr": {
+              "icc": 1300,
+              "ifd": 0,
+              "total": 1300
+            },
+            "sion_vs": {
+              "icc": 780,
+              "ifd": 0,
+              "total": 780
+            },
+            "morat_fr": {
+              "icc": 1200,
+              "ifd": 0,
+              "total": 1200
+            },
+            "moyenne_ch": {
+              "icc": 1050,
+              "ifd": 0,
+              "total": 1050
+            },
+            "lugano_ti": {
+              "icc": 560,
+              "ifd": 0,
+              "total": 560
+            },
+            "lucerne_lu": {
+              "icc": 620,
+              "ifd": 0,
+              "total": 620
+            },
+            "zurich_zh": {
+              "icc": 480,
+              "ifd": 0,
+              "total": 480
+            },
+            "appenzell_ai": {
+              "icc": 340,
+              "ifd": 0,
+              "total": 340
+            },
+            "schwytz_sz": {
+              "icc": 260,
+              "ifd": 0,
+              "total": 260
+            },
+            "zoug_zg": {
+              "icc": 220,
+              "ifd": 0,
+              "total": 220
+            },
+            "stans_nw": {
+              "icc": 302,
+              "ifd": 0,
+              "total": 302
+            },
+            "sarnen_ow": {
+              "icc": 402,
+              "ifd": 0,
+              "total": 402
+            },
+            "altdorf_ur": {
+              "icc": 449,
+              "ifd": 0,
+              "total": 449
+            },
+            "schaffhouse_sh": {
+              "icc": 585,
+              "ifd": 0,
+              "total": 585
+            },
+            "herisau_ar": {
+              "icc": 574,
+              "ifd": 0,
+              "total": 574
+            },
+            "glaris_gl": {
+              "icc": 567,
+              "ifd": 0,
+              "total": 567
+            },
+            "frauenfeld_tg": {
+              "icc": 619,
+              "ifd": 0,
+              "total": 619
+            },
+            "coire_gr": {
+              "icc": 697,
+              "ifd": 0,
+              "total": 697
+            },
+            "aarau_ag": {
+              "icc": 785,
+              "ifd": 0,
+              "total": 785
+            },
+            "saint_gall_sg": {
+              "icc": 985,
+              "ifd": 0,
+              "total": 985
+            },
+            "soleure_so": {
+              "icc": 1050,
+              "ifd": 0,
+              "total": 1050
+            },
+            "liestal_bl": {
+              "icc": 957,
+              "ifd": 0,
+              "total": 957
+            }
+          }
+        },
+        {
+          "grossIncome": 50000,
+          "references": {
+            "delemont_ju": {
+              "icc": 2250,
+              "ifd": 0,
+              "total": 2250
+            },
+            "lausanne_vd": {
+              "icc": 2438,
+              "ifd": 0,
+              "total": 2438
+            },
+            "yverdon_vd": {
+              "icc": 2400,
+              "ifd": 0,
+              "total": 2400
+            },
+            "concise_vd": {
+              "icc": 2320,
+              "ifd": 0,
+              "total": 2320
+            },
+            "geneve_ge": {
+              "icc": 650,
+              "ifd": 0,
+              "total": 650
+            },
+            "la_neuveville_be": {
+              "icc": 2480,
+              "ifd": 0,
+              "total": 2480
+            },
+            "bienne_be": {
+              "icc": 2460,
+              "ifd": 0,
+              "total": 2460
+            },
+            "berne_be": {
+              "icc": 2430,
+              "ifd": 0,
+              "total": 2430
+            },
+            "bale_bs": {
+              "icc": 920,
+              "ifd": 0,
+              "total": 920
+            },
+            "fribourg_fr": {
+              "icc": 2160,
+              "ifd": 0,
+              "total": 2160
+            },
+            "sion_vs": {
+              "icc": 1480,
+              "ifd": 0,
+              "total": 1480
+            },
+            "morat_fr": {
+              "icc": 2000,
+              "ifd": 0,
+              "total": 2000
+            },
+            "moyenne_ch": {
+              "icc": 1750,
+              "ifd": 0,
+              "total": 1750
+            },
+            "lugano_ti": {
+              "icc": 1120,
+              "ifd": 0,
+              "total": 1120
+            },
+            "lucerne_lu": {
+              "icc": 1180,
+              "ifd": 0,
+              "total": 1180
+            },
+            "zurich_zh": {
+              "icc": 950,
+              "ifd": 0,
+              "total": 950
+            },
+            "appenzell_ai": {
+              "icc": 660,
+              "ifd": 0,
+              "total": 660
+            },
+            "schwytz_sz": {
+              "icc": 510,
+              "ifd": 0,
+              "total": 510
+            },
+            "zoug_zg": {
+              "icc": 420,
+              "ifd": 0,
+              "total": 420
+            },
+            "stans_nw": {
+              "icc": 588,
+              "ifd": 0,
+              "total": 588
+            },
+            "sarnen_ow": {
+              "icc": 788,
+              "ifd": 0,
+              "total": 788
+            },
+            "altdorf_ur": {
+              "icc": 886,
+              "ifd": 0,
+              "total": 886
+            },
+            "schaffhouse_sh": {
+              "icc": 1145,
+              "ifd": 0,
+              "total": 1145
+            },
+            "herisau_ar": {
+              "icc": 1134,
+              "ifd": 0,
+              "total": 1134
+            },
+            "glaris_gl": {
+              "icc": 1127,
+              "ifd": 0,
+              "total": 1127
+            },
+            "frauenfeld_tg": {
+              "icc": 1196,
+              "ifd": 0,
+              "total": 1196
+            },
+            "coire_gr": {
+              "icc": 1296,
+              "ifd": 0,
+              "total": 1296
+            },
+            "aarau_ag": {
+              "icc": 1410,
+              "ifd": 0,
+              "total": 1410
+            },
+            "saint_gall_sg": {
+              "icc": 1685,
+              "ifd": 0,
+              "total": 1685
+            },
+            "soleure_so": {
+              "icc": 1834,
+              "ifd": 0,
+              "total": 1834
+            },
+            "liestal_bl": {
+              "icc": 1726,
+              "ifd": 0,
+              "total": 1726
+            }
+          }
+        },
+        {
+          "grossIncome": 70000,
+          "references": {
+            "delemont_ju": {
+              "icc": 4707,
+              "ifd": 243,
+              "total": 4950
+            },
+            "lausanne_vd": {
+              "icc": 5035,
+              "ifd": 243,
+              "total": 5278
+            },
+            "yverdon_vd": {
+              "icc": 4957,
+              "ifd": 243,
+              "total": 5200
+            },
+            "concise_vd": {
+              "icc": 4797,
+              "ifd": 243,
+              "total": 5040
+            },
+            "geneve_ge": {
+              "icc": 2657,
+              "ifd": 243,
+              "total": 2900
+            },
+            "la_neuveville_be": {
+              "icc": 5157,
+              "ifd": 243,
+              "total": 5400
+            },
+            "bienne_be": {
+              "icc": 5117,
+              "ifd": 243,
+              "total": 5360
+            },
+            "berne_be": {
+              "icc": 5057,
+              "ifd": 243,
+              "total": 5300
+            },
+            "bale_bs": {
+              "icc": 3007,
+              "ifd": 243,
+              "total": 3250
+            },
+            "fribourg_fr": {
+              "icc": 4517,
+              "ifd": 243,
+              "total": 4760
+            },
+            "sion_vs": {
+              "icc": 3237,
+              "ifd": 243,
+              "total": 3480
+            },
+            "morat_fr": {
+              "icc": 4157,
+              "ifd": 243,
+              "total": 4400
+            },
+            "moyenne_ch": {
+              "icc": 3657,
+              "ifd": 243,
+              "total": 3900
+            },
+            "lugano_ti": {
+              "icc": 2607,
+              "ifd": 243,
+              "total": 2850
+            },
+            "lucerne_lu": {
+              "icc": 2537,
+              "ifd": 243,
+              "total": 2780
+            },
+            "zurich_zh": {
+              "icc": 2207,
+              "ifd": 243,
+              "total": 2450
+            },
+            "appenzell_ai": {
+              "icc": 1437,
+              "ifd": 243,
+              "total": 1680
+            },
+            "schwytz_sz": {
+              "icc": 1077,
+              "ifd": 243,
+              "total": 1320
+            },
+            "zoug_zg": {
+              "icc": 807,
+              "ifd": 243,
+              "total": 1050
+            },
+            "stans_nw": {
+              "icc": 1264,
+              "ifd": 243,
+              "total": 1507
+            },
+            "sarnen_ow": {
+              "icc": 1776,
+              "ifd": 243,
+              "total": 2019
+            },
+            "altdorf_ur": {
+              "icc": 2038,
+              "ifd": 243,
+              "total": 2281
+            },
+            "schaffhouse_sh": {
+              "icc": 2578,
+              "ifd": 243,
+              "total": 2821
+            },
+            "herisau_ar": {
+              "icc": 2590,
+              "ifd": 243,
+              "total": 2833
+            },
+            "glaris_gl": {
+              "icc": 2599,
+              "ifd": 243,
+              "total": 2842
+            },
+            "frauenfeld_tg": {
+              "icc": 2733,
+              "ifd": 243,
+              "total": 2976
+            },
+            "coire_gr": {
+              "icc": 2901,
+              "ifd": 243,
+              "total": 3144
+            },
+            "aarau_ag": {
+              "icc": 3090,
+              "ifd": 243,
+              "total": 3333
+            },
+            "saint_gall_sg": {
+              "icc": 3556,
+              "ifd": 243,
+              "total": 3799
+            },
+            "soleure_so": {
+              "icc": 3903,
+              "ifd": 243,
+              "total": 4146
+            },
+            "liestal_bl": {
+              "icc": 3989,
+              "ifd": 243,
+              "total": 4232
+            }
+          }
+        },
+        {
+          "grossIncome": 100000,
+          "references": {
+            "delemont_ju": {
+              "icc": 9328,
+              "ifd": 872,
+              "total": 10200
+            },
+            "lausanne_vd": {
+              "icc": 9881,
+              "ifd": 872,
+              "total": 10753
+            },
+            "yverdon_vd": {
+              "icc": 9728,
+              "ifd": 872,
+              "total": 10600
+            },
+            "concise_vd": {
+              "icc": 9418,
+              "ifd": 872,
+              "total": 10290
+            },
+            "geneve_ge": {
+              "icc": 6828,
+              "ifd": 872,
+              "total": 7700
+            },
+            "la_neuveville_be": {
+              "icc": 10228,
+              "ifd": 872,
+              "total": 11100
+            },
+            "bienne_be": {
+              "icc": 10148,
+              "ifd": 872,
+              "total": 11020
+            },
+            "berne_be": {
+              "icc": 10028,
+              "ifd": 872,
+              "total": 10900
+            },
+            "bale_bs": {
+              "icc": 7578,
+              "ifd": 872,
+              "total": 8450
+            },
+            "fribourg_fr": {
+              "icc": 9008,
+              "ifd": 872,
+              "total": 9880
+            },
+            "sion_vs": {
+              "icc": 6678,
+              "ifd": 872,
+              "total": 7550
+            },
+            "morat_fr": {
+              "icc": 8228,
+              "ifd": 872,
+              "total": 9100
+            },
+            "moyenne_ch": {
+              "icc": 7228,
+              "ifd": 872,
+              "total": 8100
+            },
+            "lugano_ti": {
+              "icc": 5578,
+              "ifd": 872,
+              "total": 6450
+            },
+            "lucerne_lu": {
+              "icc": 5178,
+              "ifd": 872,
+              "total": 6050
+            },
+            "zurich_zh": {
+              "icc": 4528,
+              "ifd": 872,
+              "total": 5400
+            },
+            "appenzell_ai": {
+              "icc": 3178,
+              "ifd": 872,
+              "total": 4050
+            },
+            "schwytz_sz": {
+              "icc": 2378,
+              "ifd": 872,
+              "total": 3250
+            },
+            "zoug_zg": {
+              "icc": 1678,
+              "ifd": 872,
+              "total": 2550
+            },
+            "stans_nw": {
+              "icc": 2794,
+              "ifd": 872,
+              "total": 3666
+            },
+            "sarnen_ow": {
+              "icc": 3772,
+              "ifd": 872,
+              "total": 4644
+            },
+            "altdorf_ur": {
+              "icc": 4231,
+              "ifd": 872,
+              "total": 5103
+            },
+            "schaffhouse_sh": {
+              "icc": 5414,
+              "ifd": 872,
+              "total": 6286
+            },
+            "herisau_ar": {
+              "icc": 5482,
+              "ifd": 872,
+              "total": 6354
+            },
+            "glaris_gl": {
+              "icc": 5530,
+              "ifd": 872,
+              "total": 6402
+            },
+            "frauenfeld_tg": {
+              "icc": 5776,
+              "ifd": 872,
+              "total": 6648
+            },
+            "coire_gr": {
+              "icc": 6040,
+              "ifd": 872,
+              "total": 6912
+            },
+            "aarau_ag": {
+              "icc": 6337,
+              "ifd": 872,
+              "total": 7209
+            },
+            "saint_gall_sg": {
+              "icc": 7096,
+              "ifd": 872,
+              "total": 7968
+            },
+            "soleure_so": {
+              "icc": 7890,
+              "ifd": 872,
+              "total": 8762
+            },
+            "liestal_bl": {
+              "icc": 8508,
+              "ifd": 872,
+              "total": 9380
+            }
+          }
+        },
+        {
+          "grossIncome": 120000,
+          "references": {
+            "delemont_ju": {
+              "icc": 12994,
+              "ifd": 1606,
+              "total": 14600
+            },
+            "lausanne_vd": {
+              "icc": 13503,
+              "ifd": 1606,
+              "total": 15109
+            },
+            "yverdon_vd": {
+              "icc": 13294,
+              "ifd": 1606,
+              "total": 14900
+            },
+            "concise_vd": {
+              "icc": 12854,
+              "ifd": 1606,
+              "total": 14460
+            },
+            "geneve_ge": {
+              "icc": 10194,
+              "ifd": 1606,
+              "total": 11800
+            },
+            "la_neuveville_be": {
+              "icc": 13794,
+              "ifd": 1606,
+              "total": 15400
+            },
+            "bienne_be": {
+              "icc": 13684,
+              "ifd": 1606,
+              "total": 15290
+            },
+            "berne_be": {
+              "icc": 13524,
+              "ifd": 1606,
+              "total": 15130
+            },
+            "bale_bs": {
+              "icc": 11144,
+              "ifd": 1606,
+              "total": 12750
+            },
+            "fribourg_fr": {
+              "icc": 12174,
+              "ifd": 1606,
+              "total": 13780
+            },
+            "sion_vs": {
+              "icc": 9144,
+              "ifd": 1606,
+              "total": 10750
+            },
+            "morat_fr": {
+              "icc": 11094,
+              "ifd": 1606,
+              "total": 12700
+            },
+            "moyenne_ch": {
+              "icc": 9794,
+              "ifd": 1606,
+              "total": 11400
+            },
+            "lugano_ti": {
+              "icc": 7694,
+              "ifd": 1606,
+              "total": 9300
+            },
+            "lucerne_lu": {
+              "icc": 7144,
+              "ifd": 1606,
+              "total": 8750
+            },
+            "zurich_zh": {
+              "icc": 6394,
+              "ifd": 1606,
+              "total": 8000
+            },
+            "appenzell_ai": {
+              "icc": 4574,
+              "ifd": 1606,
+              "total": 6180
+            },
+            "schwytz_sz": {
+              "icc": 3444,
+              "ifd": 1606,
+              "total": 5050
+            },
+            "zoug_zg": {
+              "icc": 2294,
+              "ifd": 1606,
+              "total": 3900
+            },
+            "stans_nw": {
+              "icc": 4032,
+              "ifd": 1606,
+              "total": 5638
+            },
+            "sarnen_ow": {
+              "icc": 5375,
+              "ifd": 1606,
+              "total": 6981
+            },
+            "altdorf_ur": {
+              "icc": 5994,
+              "ifd": 1606,
+              "total": 7600
+            },
+            "schaffhouse_sh": {
+              "icc": 7469,
+              "ifd": 1606,
+              "total": 9075
+            },
+            "herisau_ar": {
+              "icc": 7562,
+              "ifd": 1606,
+              "total": 9168
+            },
+            "glaris_gl": {
+              "icc": 7628,
+              "ifd": 1606,
+              "total": 9234
+            },
+            "frauenfeld_tg": {
+              "icc": 7946,
+              "ifd": 1606,
+              "total": 9552
+            },
+            "coire_gr": {
+              "icc": 8282,
+              "ifd": 1606,
+              "total": 9888
+            },
+            "aarau_ag": {
+              "icc": 8660,
+              "ifd": 1606,
+              "total": 10266
+            },
+            "saint_gall_sg": {
+              "icc": 9638,
+              "ifd": 1606,
+              "total": 11244
+            },
+            "soleure_so": {
+              "icc": 10720,
+              "ifd": 1606,
+              "total": 12326
+            },
+            "liestal_bl": {
+              "icc": 11814,
+              "ifd": 1606,
+              "total": 13420
+            }
+          }
+        },
+        {
+          "grossIncome": 130000,
+          "references": {
+            "delemont_ju": {
+              "icc": 14832,
+              "ifd": 2068,
+              "total": 16900
+            },
+            "lausanne_vd": {
+              "icc": 15370,
+              "ifd": 2068,
+              "total": 17438
+            },
+            "yverdon_vd": {
+              "icc": 15132,
+              "ifd": 2068,
+              "total": 17200
+            },
+            "concise_vd": {
+              "icc": 14632,
+              "ifd": 2068,
+              "total": 16700
+            },
+            "geneve_ge": {
+              "icc": 11932,
+              "ifd": 2068,
+              "total": 14000
+            },
+            "la_neuveville_be": {
+              "icc": 15532,
+              "ifd": 2068,
+              "total": 17600
+            },
+            "bienne_be": {
+              "icc": 15412,
+              "ifd": 2068,
+              "total": 17480
+            },
+            "berne_be": {
+              "icc": 15232,
+              "ifd": 2068,
+              "total": 17300
+            },
+            "bale_bs": {
+              "icc": 13032,
+              "ifd": 2068,
+              "total": 15100
+            },
+            "fribourg_fr": {
+              "icc": 13782,
+              "ifd": 2068,
+              "total": 15850
+            },
+            "sion_vs": {
+              "icc": 10382,
+              "ifd": 2068,
+              "total": 12450
+            },
+            "morat_fr": {
+              "icc": 12532,
+              "ifd": 2068,
+              "total": 14600
+            },
+            "moyenne_ch": {
+              "icc": 11132,
+              "ifd": 2068,
+              "total": 13200
+            },
+            "lugano_ti": {
+              "icc": 8782,
+              "ifd": 2068,
+              "total": 10850
+            },
+            "lucerne_lu": {
+              "icc": 8132,
+              "ifd": 2068,
+              "total": 10200
+            },
+            "zurich_zh": {
+              "icc": 7432,
+              "ifd": 2068,
+              "total": 9500
+            },
+            "appenzell_ai": {
+              "icc": 5332,
+              "ifd": 2068,
+              "total": 7400
+            },
+            "schwytz_sz": {
+              "icc": 4032,
+              "ifd": 2068,
+              "total": 6100
+            },
+            "zoug_zg": {
+              "icc": 2682,
+              "ifd": 2068,
+              "total": 4750
+            },
+            "stans_nw": {
+              "icc": 4708,
+              "ifd": 2068,
+              "total": 6776
+            },
+            "sarnen_ow": {
+              "icc": 6256,
+              "ifd": 2068,
+              "total": 8324
+            },
+            "altdorf_ur": {
+              "icc": 6970,
+              "ifd": 2068,
+              "total": 9038
+            },
+            "schaffhouse_sh": {
+              "icc": 8516,
+              "ifd": 2068,
+              "total": 10584
+            },
+            "herisau_ar": {
+              "icc": 8626,
+              "ifd": 2068,
+              "total": 10694
+            },
+            "glaris_gl": {
+              "icc": 8704,
+              "ifd": 2068,
+              "total": 10772
+            },
+            "frauenfeld_tg": {
+              "icc": 9064,
+              "ifd": 2068,
+              "total": 11132
+            },
+            "coire_gr": {
+              "icc": 9440,
+              "ifd": 2068,
+              "total": 11508
+            },
+            "aarau_ag": {
+              "icc": 9863,
+              "ifd": 2068,
+              "total": 11931
+            },
+            "saint_gall_sg": {
+              "icc": 10952,
+              "ifd": 2068,
+              "total": 13020
+            },
+            "soleure_so": {
+              "icc": 12150,
+              "ifd": 2068,
+              "total": 14218
+            },
+            "liestal_bl": {
+              "icc": 13520,
+              "ifd": 2068,
+              "total": 15588
+            }
+          }
+        },
+        {
+          "grossIncome": 150000,
+          "references": {
+            "delemont_ju": {
+              "icc": 18554,
+              "ifd": 3246,
+              "total": 21800
+            },
+            "lausanne_vd": {
+              "icc": 18948,
+              "ifd": 3246,
+              "total": 22194
+            },
+            "yverdon_vd": {
+              "icc": 18654,
+              "ifd": 3246,
+              "total": 21900
+            },
+            "concise_vd": {
+              "icc": 18034,
+              "ifd": 3246,
+              "total": 21280
+            },
+            "geneve_ge": {
+              "icc": 15554,
+              "ifd": 3246,
+              "total": 18800
+            },
+            "la_neuveville_be": {
+              "icc": 19154,
+              "ifd": 3246,
+              "total": 22400
+            },
+            "bienne_be": {
+              "icc": 19004,
+              "ifd": 3246,
+              "total": 22250
+            },
+            "berne_be": {
+              "icc": 18774,
+              "ifd": 3246,
+              "total": 22020
+            },
+            "bale_bs": {
+              "icc": 16704,
+              "ifd": 3246,
+              "total": 19950
+            },
+            "fribourg_fr": {
+              "icc": 16954,
+              "ifd": 3246,
+              "total": 20200
+            },
+            "sion_vs": {
+              "icc": 13204,
+              "ifd": 3246,
+              "total": 16450
+            },
+            "morat_fr": {
+              "icc": 15354,
+              "ifd": 3246,
+              "total": 18600
+            },
+            "moyenne_ch": {
+              "icc": 13854,
+              "ifd": 3246,
+              "total": 17100
+            },
+            "lugano_ti": {
+              "icc": 11304,
+              "ifd": 3246,
+              "total": 14550
+            },
+            "lucerne_lu": {
+              "icc": 10404,
+              "ifd": 3246,
+              "total": 13650
+            },
+            "zurich_zh": {
+              "icc": 9754,
+              "ifd": 3246,
+              "total": 13000
+            },
+            "appenzell_ai": {
+              "icc": 6904,
+              "ifd": 3246,
+              "total": 10150
+            },
+            "schwytz_sz": {
+              "icc": 5204,
+              "ifd": 3246,
+              "total": 8450
+            },
+            "zoug_zg": {
+              "icc": 3404,
+              "ifd": 3246,
+              "total": 6650
+            },
+            "stans_nw": {
+              "icc": 6088,
+              "ifd": 3246,
+              "total": 9334
+            },
+            "sarnen_ow": {
+              "icc": 8158,
+              "ifd": 3246,
+              "total": 11404
+            },
+            "altdorf_ur": {
+              "icc": 9127,
+              "ifd": 3246,
+              "total": 12373
+            },
+            "schaffhouse_sh": {
+              "icc": 10935,
+              "ifd": 3246,
+              "total": 14181
+            },
+            "herisau_ar": {
+              "icc": 11088,
+              "ifd": 3246,
+              "total": 14334
+            },
+            "glaris_gl": {
+              "icc": 11196,
+              "ifd": 3246,
+              "total": 14442
+            },
+            "frauenfeld_tg": {
+              "icc": 11610,
+              "ifd": 3246,
+              "total": 14856
+            },
+            "coire_gr": {
+              "icc": 12018,
+              "ifd": 3246,
+              "total": 15264
+            },
+            "aarau_ag": {
+              "icc": 12477,
+              "ifd": 3246,
+              "total": 15723
+            },
+            "saint_gall_sg": {
+              "icc": 13698,
+              "ifd": 3246,
+              "total": 16944
+            },
+            "soleure_so": {
+              "icc": 15154,
+              "ifd": 3246,
+              "total": 18400
+            },
+            "liestal_bl": {
+              "icc": 16867,
+              "ifd": 3246,
+              "total": 20113
+            }
+          }
+        },
+        {
+          "grossIncome": 180000,
+          "references": {
+            "delemont_ju": {
+              "icc": 23958,
+              "ifd": 5642,
+              "total": 29600
+            },
+            "lausanne_vd": {
+              "icc": 24132,
+              "ifd": 5642,
+              "total": 29774
+            },
+            "yverdon_vd": {
+              "icc": 23758,
+              "ifd": 5642,
+              "total": 29400
+            },
+            "concise_vd": {
+              "icc": 22918,
+              "ifd": 5642,
+              "total": 28560
+            },
+            "geneve_ge": {
+              "icc": 21158,
+              "ifd": 5642,
+              "total": 26800
+            },
+            "la_neuveville_be": {
+              "icc": 24458,
+              "ifd": 5642,
+              "total": 30100
+            },
+            "bienne_be": {
+              "icc": 24258,
+              "ifd": 5642,
+              "total": 29900
+            },
+            "berne_be": {
+              "icc": 23958,
+              "ifd": 5642,
+              "total": 29600
+            },
+            "bale_bs": {
+              "icc": 21958,
+              "ifd": 5642,
+              "total": 27600
+            },
+            "fribourg_fr": {
+              "icc": 21508,
+              "ifd": 5642,
+              "total": 27150
+            },
+            "sion_vs": {
+              "icc": 17558,
+              "ifd": 5642,
+              "total": 23200
+            },
+            "morat_fr": {
+              "icc": 19358,
+              "ifd": 5642,
+              "total": 25000
+            },
+            "moyenne_ch": {
+              "icc": 17758,
+              "ifd": 5642,
+              "total": 23400
+            },
+            "lugano_ti": {
+              "icc": 15358,
+              "ifd": 5642,
+              "total": 21000
+            },
+            "lucerne_lu": {
+              "icc": 13908,
+              "ifd": 5642,
+              "total": 19550
+            },
+            "zurich_zh": {
+              "icc": 13558,
+              "ifd": 5642,
+              "total": 19200
+            },
+            "appenzell_ai": {
+              "icc": 9308,
+              "ifd": 5642,
+              "total": 14950
+            },
+            "schwytz_sz": {
+              "icc": 7008,
+              "ifd": 5642,
+              "total": 12650
+            },
+            "zoug_zg": {
+              "icc": 4308,
+              "ifd": 5642,
+              "total": 9950
+            },
+            "stans_nw": {
+              "icc": 8204,
+              "ifd": 5642,
+              "total": 13846
+            },
+            "sarnen_ow": {
+              "icc": 11178,
+              "ifd": 5642,
+              "total": 16820
+            },
+            "altdorf_ur": {
+              "icc": 12623,
+              "ifd": 5642,
+              "total": 18265
+            },
+            "schaffhouse_sh": {
+              "icc": 14764,
+              "ifd": 5642,
+              "total": 20406
+            },
+            "herisau_ar": {
+              "icc": 15010,
+              "ifd": 5642,
+              "total": 20652
+            },
+            "glaris_gl": {
+              "icc": 15184,
+              "ifd": 5642,
+              "total": 20826
+            },
+            "frauenfeld_tg": {
+              "icc": 15646,
+              "ifd": 5642,
+              "total": 21288
+            },
+            "coire_gr": {
+              "icc": 16030,
+              "ifd": 5642,
+              "total": 21672
+            },
+            "aarau_ag": {
+              "icc": 16462,
+              "ifd": 5642,
+              "total": 22104
+            },
+            "saint_gall_sg": {
+              "icc": 17710,
+              "ifd": 5642,
+              "total": 23352
+            },
+            "soleure_so": {
+              "icc": 19612,
+              "ifd": 5642,
+              "total": 25254
+            },
+            "liestal_bl": {
+              "icc": 21666,
+              "ifd": 5642,
+              "total": 27308
+            }
+          }
+        },
+        {
+          "grossIncome": 200000,
+          "references": {
+            "delemont_ju": {
+              "icc": 27685,
+              "ifd": 7415,
+              "total": 35100
+            },
+            "lausanne_vd": {
+              "icc": 27816,
+              "ifd": 7415,
+              "total": 35231
+            },
+            "yverdon_vd": {
+              "icc": 27385,
+              "ifd": 7415,
+              "total": 34800
+            },
+            "concise_vd": {
+              "icc": 26385,
+              "ifd": 7415,
+              "total": 33800
+            },
+            "geneve_ge": {
+              "icc": 25085,
+              "ifd": 7415,
+              "total": 32500
+            },
+            "la_neuveville_be": {
+              "icc": 28085,
+              "ifd": 7415,
+              "total": 35500
+            },
+            "bienne_be": {
+              "icc": 27855,
+              "ifd": 7415,
+              "total": 35270
+            },
+            "berne_be": {
+              "icc": 27505,
+              "ifd": 7415,
+              "total": 34920
+            },
+            "bale_bs": {
+              "icc": 25585,
+              "ifd": 7415,
+              "total": 33000
+            },
+            "fribourg_fr": {
+              "icc": 24685,
+              "ifd": 7415,
+              "total": 32100
+            },
+            "sion_vs": {
+              "icc": 20785,
+              "ifd": 7415,
+              "total": 28200
+            },
+            "morat_fr": {
+              "icc": 22185,
+              "ifd": 7415,
+              "total": 29600
+            },
+            "moyenne_ch": {
+              "icc": 20485,
+              "ifd": 7415,
+              "total": 27900
+            },
+            "lugano_ti": {
+              "icc": 18385,
+              "ifd": 7415,
+              "total": 25800
+            },
+            "lucerne_lu": {
+              "icc": 16485,
+              "ifd": 7415,
+              "total": 23900
+            },
+            "zurich_zh": {
+              "icc": 16285,
+              "ifd": 7415,
+              "total": 23700
+            },
+            "appenzell_ai": {
+              "icc": 11185,
+              "ifd": 7415,
+              "total": 18600
+            },
+            "schwytz_sz": {
+              "icc": 8435,
+              "ifd": 7415,
+              "total": 15850
+            },
+            "zoug_zg": {
+              "icc": 5035,
+              "ifd": 7415,
+              "total": 12450
+            },
+            "stans_nw": {
+              "icc": 9865,
+              "ifd": 7415,
+              "total": 17280
+            },
+            "sarnen_ow": {
+              "icc": 13429,
+              "ifd": 7415,
+              "total": 20844
+            },
+            "altdorf_ur": {
+              "icc": 15163,
+              "ifd": 7415,
+              "total": 22578
+            },
+            "schaffhouse_sh": {
+              "icc": 17606,
+              "ifd": 7415,
+              "total": 25021
+            },
+            "herisau_ar": {
+              "icc": 17929,
+              "ifd": 7415,
+              "total": 25344
+            },
+            "glaris_gl": {
+              "icc": 18157,
+              "ifd": 7415,
+              "total": 25572
+            },
+            "frauenfeld_tg": {
+              "icc": 18637,
+              "ifd": 7415,
+              "total": 26052
+            },
+            "coire_gr": {
+              "icc": 18973,
+              "ifd": 7415,
+              "total": 26388
+            },
+            "aarau_ag": {
+              "icc": 19351,
+              "ifd": 7415,
+              "total": 26766
+            },
+            "saint_gall_sg": {
+              "icc": 20557,
+              "ifd": 7415,
+              "total": 27972
+            },
+            "soleure_so": {
+              "icc": 22813,
+              "ifd": 7415,
+              "total": 30228
+            },
+            "liestal_bl": {
+              "icc": 25000,
+              "ifd": 7415,
+              "total": 32415
+            }
+          }
+        },
+        {
+          "grossIncome": 250000,
+          "references": {
+            "delemont_ju": {
+              "icc": 37000,
+              "ifd": 12800,
+              "total": 49800
+            },
+            "lausanne_vd": {
+              "icc": 36668,
+              "ifd": 12800,
+              "total": 49468
+            },
+            "yverdon_vd": {
+              "icc": 36100,
+              "ifd": 12800,
+              "total": 48900
+            },
+            "concise_vd": {
+              "icc": 34700,
+              "ifd": 12800,
+              "total": 47500
+            },
+            "geneve_ge": {
+              "icc": 35200,
+              "ifd": 12800,
+              "total": 48000
+            },
+            "la_neuveville_be": {
+              "icc": 36700,
+              "ifd": 12800,
+              "total": 49500
+            },
+            "bienne_be": {
+              "icc": 36380,
+              "ifd": 12800,
+              "total": 49180
+            },
+            "berne_be": {
+              "icc": 35900,
+              "ifd": 12800,
+              "total": 48700
+            },
+            "bale_bs": {
+              "icc": 34400,
+              "ifd": 12800,
+              "total": 47200
+            },
+            "fribourg_fr": {
+              "icc": 32200,
+              "ifd": 12800,
+              "total": 45000
+            },
+            "sion_vs": {
+              "icc": 29000,
+              "ifd": 12800,
+              "total": 41800
+            },
+            "morat_fr": {
+              "icc": 28700,
+              "ifd": 12800,
+              "total": 41500
+            },
+            "moyenne_ch": {
+              "icc": 27000,
+              "ifd": 12800,
+              "total": 39800
+            },
+            "lugano_ti": {
+              "icc": 26400,
+              "ifd": 12800,
+              "total": 39200
+            },
+            "lucerne_lu": {
+              "icc": 23400,
+              "ifd": 12800,
+              "total": 36200
+            },
+            "zurich_zh": {
+              "icc": 23600,
+              "ifd": 12800,
+              "total": 36400
+            },
+            "appenzell_ai": {
+              "icc": 16100,
+              "ifd": 12800,
+              "total": 28900
+            },
+            "schwytz_sz": {
+              "icc": 12300,
+              "ifd": 12800,
+              "total": 25100
+            },
+            "zoug_zg": {
+              "icc": 7000,
+              "ifd": 12800,
+              "total": 19800
+            },
+            "stans_nw": {
+              "icc": 14276,
+              "ifd": 12800,
+              "total": 27076
+            },
+            "sarnen_ow": {
+              "icc": 19400,
+              "ifd": 12800,
+              "total": 32200
+            },
+            "altdorf_ur": {
+              "icc": 21950,
+              "ifd": 12800,
+              "total": 34750
+            },
+            "schaffhouse_sh": {
+              "icc": 25170,
+              "ifd": 12800,
+              "total": 37970
+            },
+            "herisau_ar": {
+              "icc": 25680,
+              "ifd": 12800,
+              "total": 38480
+            },
+            "glaris_gl": {
+              "icc": 26040,
+              "ifd": 12800,
+              "total": 38840
+            },
+            "frauenfeld_tg": {
+              "icc": 26472,
+              "ifd": 12800,
+              "total": 39272
+            },
+            "coire_gr": {
+              "icc": 26568,
+              "ifd": 12800,
+              "total": 39368
+            },
+            "aarau_ag": {
+              "icc": 26676,
+              "ifd": 12800,
+              "total": 39476
+            },
+            "saint_gall_sg": {
+              "icc": 27480,
+              "ifd": 12800,
+              "total": 40280
+            },
+            "soleure_so": {
+              "icc": 30664,
+              "ifd": 12800,
+              "total": 43464
+            },
+            "liestal_bl": {
+              "icc": 32970,
+              "ifd": 12800,
+              "total": 45770
+            }
+          }
+        }
+      ]
+    },
+    "famille_2_enfants": {
+      "points": [
+        {
+          "grossIncome": 40000,
+          "references": {
+            "delemont_ju": {
+              "icc": 380,
+              "ifd": 0,
+              "total": 380
+            },
+            "lausanne_vd": {
+              "icc": 427,
+              "ifd": 0,
+              "total": 427
+            },
+            "yverdon_vd": {
+              "icc": 420,
+              "ifd": 0,
+              "total": 420
+            },
+            "concise_vd": {
+              "icc": 400,
+              "ifd": 0,
+              "total": 400
+            },
+            "geneve_ge": {
+              "icc": 40,
+              "ifd": 0,
+              "total": 40
+            },
+            "la_neuveville_be": {
+              "icc": 450,
+              "ifd": 0,
+              "total": 450
+            },
+            "bienne_be": {
+              "icc": 446,
+              "ifd": 0,
+              "total": 446
+            },
+            "berne_be": {
+              "icc": 440,
+              "ifd": 0,
+              "total": 440
+            },
+            "bale_bs": {
+              "icc": 90,
+              "ifd": 0,
+              "total": 90
+            },
+            "fribourg_fr": {
+              "icc": 370,
+              "ifd": 0,
+              "total": 370
+            },
+            "sion_vs": {
+              "icc": 120,
+              "ifd": 0,
+              "total": 120
+            },
+            "morat_fr": {
+              "icc": 340,
+              "ifd": 0,
+              "total": 340
+            },
+            "moyenne_ch": {
+              "icc": 300,
+              "ifd": 0,
+              "total": 300
+            },
+            "lugano_ti": {
+              "icc": 150,
+              "ifd": 0,
+              "total": 150
+            },
+            "lucerne_lu": {
+              "icc": 180,
+              "ifd": 0,
+              "total": 180
+            },
+            "zurich_zh": {
+              "icc": 120,
+              "ifd": 0,
+              "total": 120
+            },
+            "appenzell_ai": {
+              "icc": 100,
+              "ifd": 0,
+              "total": 100
+            },
+            "schwytz_sz": {
+              "icc": 80,
+              "ifd": 0,
+              "total": 80
+            },
+            "zoug_zg": {
+              "icc": 60,
+              "ifd": 0,
+              "total": 60
+            },
+            "stans_nw": {
+              "icc": 90,
+              "ifd": 0,
+              "total": 90
+            },
+            "sarnen_ow": {
+              "icc": 109,
+              "ifd": 0,
+              "total": 109
+            },
+            "altdorf_ur": {
+              "icc": 116,
+              "ifd": 0,
+              "total": 116
+            },
+            "schaffhouse_sh": {
+              "icc": 162,
+              "ifd": 0,
+              "total": 162
+            },
+            "herisau_ar": {
+              "icc": 157,
+              "ifd": 0,
+              "total": 157
+            },
+            "glaris_gl": {
+              "icc": 154,
+              "ifd": 0,
+              "total": 154
+            },
+            "frauenfeld_tg": {
+              "icc": 168,
+              "ifd": 0,
+              "total": 168
+            },
+            "coire_gr": {
+              "icc": 192,
+              "ifd": 0,
+              "total": 192
+            },
+            "aarau_ag": {
+              "icc": 219,
+              "ifd": 0,
+              "total": 219
+            },
+            "saint_gall_sg": {
+              "icc": 257,
+              "ifd": 0,
+              "total": 257
+            },
+            "soleure_so": {
+              "icc": 250,
+              "ifd": 0,
+              "total": 250
+            },
+            "liestal_bl": {
+              "icc": 272,
+              "ifd": 0,
+              "total": 272
+            }
+          }
+        },
+        {
+          "grossIncome": 50000,
+          "references": {
+            "delemont_ju": {
+              "icc": 780,
+              "ifd": 0,
+              "total": 780
+            },
+            "lausanne_vd": {
+              "icc": 863,
+              "ifd": 0,
+              "total": 863
+            },
+            "yverdon_vd": {
+              "icc": 850,
+              "ifd": 0,
+              "total": 850
+            },
+            "concise_vd": {
+              "icc": 820,
+              "ifd": 0,
+              "total": 820
+            },
+            "geneve_ge": {
+              "icc": 120,
+              "ifd": 0,
+              "total": 120
+            },
+            "la_neuveville_be": {
+              "icc": 920,
+              "ifd": 0,
+              "total": 920
+            },
+            "bienne_be": {
+              "icc": 912,
+              "ifd": 0,
+              "total": 912
+            },
+            "berne_be": {
+              "icc": 900,
+              "ifd": 0,
+              "total": 900
+            },
+            "bale_bs": {
+              "icc": 240,
+              "ifd": 0,
+              "total": 240
+            },
+            "fribourg_fr": {
+              "icc": 760,
+              "ifd": 0,
+              "total": 760
+            },
+            "sion_vs": {
+              "icc": 280,
+              "ifd": 0,
+              "total": 280
+            },
+            "morat_fr": {
+              "icc": 700,
+              "ifd": 0,
+              "total": 700
+            },
+            "moyenne_ch": {
+              "icc": 620,
+              "ifd": 0,
+              "total": 620
+            },
+            "lugano_ti": {
+              "icc": 340,
+              "ifd": 0,
+              "total": 340
+            },
+            "lucerne_lu": {
+              "icc": 390,
+              "ifd": 0,
+              "total": 390
+            },
+            "zurich_zh": {
+              "icc": 260,
+              "ifd": 0,
+              "total": 260
+            },
+            "appenzell_ai": {
+              "icc": 220,
+              "ifd": 0,
+              "total": 220
+            },
+            "schwytz_sz": {
+              "icc": 180,
+              "ifd": 0,
+              "total": 180
+            },
+            "zoug_zg": {
+              "icc": 140,
+              "ifd": 0,
+              "total": 140
+            },
+            "stans_nw": {
+              "icc": 201,
+              "ifd": 0,
+              "total": 201
+            },
+            "sarnen_ow": {
+              "icc": 238,
+              "ifd": 0,
+              "total": 238
+            },
+            "altdorf_ur": {
+              "icc": 251,
+              "ifd": 0,
+              "total": 251
+            },
+            "schaffhouse_sh": {
+              "icc": 361,
+              "ifd": 0,
+              "total": 361
+            },
+            "herisau_ar": {
+              "icc": 352,
+              "ifd": 0,
+              "total": 352
+            },
+            "glaris_gl": {
+              "icc": 346,
+              "ifd": 0,
+              "total": 346
+            },
+            "frauenfeld_tg": {
+              "icc": 374,
+              "ifd": 0,
+              "total": 374
+            },
+            "coire_gr": {
+              "icc": 418,
+              "ifd": 0,
+              "total": 418
+            },
+            "aarau_ag": {
+              "icc": 469,
+              "ifd": 0,
+              "total": 469
+            },
+            "saint_gall_sg": {
+              "icc": 538,
+              "ifd": 0,
+              "total": 538
+            },
+            "soleure_so": {
+              "icc": 530,
+              "ifd": 0,
+              "total": 530
+            },
+            "liestal_bl": {
+              "icc": 578,
+              "ifd": 0,
+              "total": 578
+            }
+          }
+        },
+        {
+          "grossIncome": 70000,
+          "references": {
+            "delemont_ju": {
+              "icc": 2350,
+              "ifd": 0,
+              "total": 2350
+            },
+            "lausanne_vd": {
+              "icc": 2590,
+              "ifd": 0,
+              "total": 2590
+            },
+            "yverdon_vd": {
+              "icc": 2550,
+              "ifd": 0,
+              "total": 2550
+            },
+            "concise_vd": {
+              "icc": 2460,
+              "ifd": 0,
+              "total": 2460
+            },
+            "geneve_ge": {
+              "icc": 550,
+              "ifd": 0,
+              "total": 550
+            },
+            "la_neuveville_be": {
+              "icc": 2750,
+              "ifd": 0,
+              "total": 2750
+            },
+            "bienne_be": {
+              "icc": 2730,
+              "ifd": 0,
+              "total": 2730
+            },
+            "berne_be": {
+              "icc": 2700,
+              "ifd": 0,
+              "total": 2700
+            },
+            "bale_bs": {
+              "icc": 1150,
+              "ifd": 0,
+              "total": 1150
+            },
+            "fribourg_fr": {
+              "icc": 2280,
+              "ifd": 0,
+              "total": 2280
+            },
+            "sion_vs": {
+              "icc": 1050,
+              "ifd": 0,
+              "total": 1050
+            },
+            "morat_fr": {
+              "icc": 2100,
+              "ifd": 0,
+              "total": 2100
+            },
+            "moyenne_ch": {
+              "icc": 1850,
+              "ifd": 0,
+              "total": 1850
+            },
+            "lugano_ti": {
+              "icc": 1180,
+              "ifd": 0,
+              "total": 1180
+            },
+            "lucerne_lu": {
+              "icc": 1250,
+              "ifd": 0,
+              "total": 1250
+            },
+            "zurich_zh": {
+              "icc": 950,
+              "ifd": 0,
+              "total": 950
+            },
+            "appenzell_ai": {
+              "icc": 720,
+              "ifd": 0,
+              "total": 720
+            },
+            "schwytz_sz": {
+              "icc": 560,
+              "ifd": 0,
+              "total": 560
+            },
+            "zoug_zg": {
+              "icc": 440,
+              "ifd": 0,
+              "total": 440
+            },
+            "stans_nw": {
+              "icc": 643,
+              "ifd": 0,
+              "total": 643
+            },
+            "sarnen_ow": {
+              "icc": 821,
+              "ifd": 0,
+              "total": 821
+            },
+            "altdorf_ur": {
+              "icc": 899,
+              "ifd": 0,
+              "total": 899
+            },
+            "schaffhouse_sh": {
+              "icc": 1209,
+              "ifd": 0,
+              "total": 1209
+            },
+            "herisau_ar": {
+              "icc": 1197,
+              "ifd": 0,
+              "total": 1197
+            },
+            "glaris_gl": {
+              "icc": 1188,
+              "ifd": 0,
+              "total": 1188
+            },
+            "frauenfeld_tg": {
+              "icc": 1260,
+              "ifd": 0,
+              "total": 1260
+            },
+            "coire_gr": {
+              "icc": 1368,
+              "ifd": 0,
+              "total": 1368
+            },
+            "aarau_ag": {
+              "icc": 1488,
+              "ifd": 0,
+              "total": 1488
+            },
+            "saint_gall_sg": {
+              "icc": 1658,
+              "ifd": 0,
+              "total": 1658
+            },
+            "soleure_so": {
+              "icc": 1690,
+              "ifd": 0,
+              "total": 1690
+            },
+            "liestal_bl": {
+              "icc": 1885,
+              "ifd": 0,
+              "total": 1885
+            }
+          }
+        },
+        {
+          "grossIncome": 100000,
+          "references": {
+            "delemont_ju": {
+              "icc": 6200,
+              "ifd": 0,
+              "total": 6200
+            },
+            "lausanne_vd": {
+              "icc": 6704,
+              "ifd": 0,
+              "total": 6704
+            },
+            "yverdon_vd": {
+              "icc": 6600,
+              "ifd": 0,
+              "total": 6600
+            },
+            "concise_vd": {
+              "icc": 6380,
+              "ifd": 0,
+              "total": 6380
+            },
+            "geneve_ge": {
+              "icc": 2400,
+              "ifd": 0,
+              "total": 2400
+            },
+            "la_neuveville_be": {
+              "icc": 7100,
+              "ifd": 0,
+              "total": 7100
+            },
+            "bienne_be": {
+              "icc": 7050,
+              "ifd": 0,
+              "total": 7050
+            },
+            "berne_be": {
+              "icc": 6970,
+              "ifd": 0,
+              "total": 6970
+            },
+            "bale_bs": {
+              "icc": 4450,
+              "ifd": 0,
+              "total": 4450
+            },
+            "fribourg_fr": {
+              "icc": 5980,
+              "ifd": 0,
+              "total": 5980
+            },
+            "sion_vs": {
+              "icc": 3650,
+              "ifd": 0,
+              "total": 3650
+            },
+            "morat_fr": {
+              "icc": 5500,
+              "ifd": 0,
+              "total": 5500
+            },
+            "moyenne_ch": {
+              "icc": 4900,
+              "ifd": 0,
+              "total": 4900
+            },
+            "lugano_ti": {
+              "icc": 3550,
+              "ifd": 0,
+              "total": 3550
+            },
+            "lucerne_lu": {
+              "icc": 3450,
+              "ifd": 0,
+              "total": 3450
+            },
+            "zurich_zh": {
+              "icc": 2800,
+              "ifd": 0,
+              "total": 2800
+            },
+            "appenzell_ai": {
+              "icc": 2150,
+              "ifd": 0,
+              "total": 2150
+            },
+            "schwytz_sz": {
+              "icc": 1650,
+              "ifd": 0,
+              "total": 1650
+            },
+            "zoug_zg": {
+              "icc": 1250,
+              "ifd": 0,
+              "total": 1250
+            },
+            "stans_nw": {
+              "icc": 1910,
+              "ifd": 0,
+              "total": 1910
+            },
+            "sarnen_ow": {
+              "icc": 2436,
+              "ifd": 0,
+              "total": 2436
+            },
+            "altdorf_ur": {
+              "icc": 2657,
+              "ifd": 0,
+              "total": 2657
+            },
+            "schaffhouse_sh": {
+              "icc": 3509,
+              "ifd": 0,
+              "total": 3509
+            },
+            "herisau_ar": {
+              "icc": 3526,
+              "ifd": 0,
+              "total": 3526
+            },
+            "glaris_gl": {
+              "icc": 3538,
+              "ifd": 0,
+              "total": 3538
+            },
+            "frauenfeld_tg": {
+              "icc": 3712,
+              "ifd": 0,
+              "total": 3712
+            },
+            "coire_gr": {
+              "icc": 3928,
+              "ifd": 0,
+              "total": 3928
+            },
+            "aarau_ag": {
+              "icc": 4171,
+              "ifd": 0,
+              "total": 4171
+            },
+            "saint_gall_sg": {
+              "icc": 4600,
+              "ifd": 0,
+              "total": 4600
+            },
+            "soleure_so": {
+              "icc": 4862,
+              "ifd": 0,
+              "total": 4862
+            },
+            "liestal_bl": {
+              "icc": 5445,
+              "ifd": 0,
+              "total": 5445
+            }
+          }
+        },
+        {
+          "grossIncome": 120000,
+          "references": {
+            "delemont_ju": {
+              "icc": 9386,
+              "ifd": 214,
+              "total": 9600
+            },
+            "lausanne_vd": {
+              "icc": 10042,
+              "ifd": 214,
+              "total": 10256
+            },
+            "yverdon_vd": {
+              "icc": 9886,
+              "ifd": 214,
+              "total": 10100
+            },
+            "concise_vd": {
+              "icc": 9566,
+              "ifd": 214,
+              "total": 9780
+            },
+            "geneve_ge": {
+              "icc": 5386,
+              "ifd": 214,
+              "total": 5600
+            },
+            "la_neuveville_be": {
+              "icc": 10586,
+              "ifd": 214,
+              "total": 10800
+            },
+            "bienne_be": {
+              "icc": 10506,
+              "ifd": 214,
+              "total": 10720
+            },
+            "berne_be": {
+              "icc": 10386,
+              "ifd": 214,
+              "total": 10600
+            },
+            "bale_bs": {
+              "icc": 7636,
+              "ifd": 214,
+              "total": 7850
+            },
+            "fribourg_fr": {
+              "icc": 8966,
+              "ifd": 214,
+              "total": 9180
+            },
+            "sion_vs": {
+              "icc": 5736,
+              "ifd": 214,
+              "total": 5950
+            },
+            "morat_fr": {
+              "icc": 8236,
+              "ifd": 214,
+              "total": 8450
+            },
+            "moyenne_ch": {
+              "icc": 7386,
+              "ifd": 214,
+              "total": 7600
+            },
+            "lugano_ti": {
+              "icc": 5336,
+              "ifd": 214,
+              "total": 5550
+            },
+            "lucerne_lu": {
+              "icc": 5136,
+              "ifd": 214,
+              "total": 5350
+            },
+            "zurich_zh": {
+              "icc": 4486,
+              "ifd": 214,
+              "total": 4700
+            },
+            "appenzell_ai": {
+              "icc": 3236,
+              "ifd": 214,
+              "total": 3450
+            },
+            "schwytz_sz": {
+              "icc": 2436,
+              "ifd": 214,
+              "total": 2650
+            },
+            "zoug_zg": {
+              "icc": 1836,
+              "ifd": 214,
+              "total": 2050
+            },
+            "stans_nw": {
+              "icc": 2852,
+              "ifd": 214,
+              "total": 3066
+            },
+            "sarnen_ow": {
+              "icc": 3786,
+              "ifd": 214,
+              "total": 4000
+            },
+            "altdorf_ur": {
+              "icc": 4211,
+              "ifd": 214,
+              "total": 4425
+            },
+            "schaffhouse_sh": {
+              "icc": 5254,
+              "ifd": 214,
+              "total": 5468
+            },
+            "herisau_ar": {
+              "icc": 5288,
+              "ifd": 214,
+              "total": 5502
+            },
+            "glaris_gl": {
+              "icc": 5312,
+              "ifd": 214,
+              "total": 5526
+            },
+            "frauenfeld_tg": {
+              "icc": 5582,
+              "ifd": 214,
+              "total": 5796
+            },
+            "coire_gr": {
+              "icc": 5910,
+              "ifd": 214,
+              "total": 6124
+            },
+            "aarau_ag": {
+              "icc": 6279,
+              "ifd": 214,
+              "total": 6493
+            },
+            "saint_gall_sg": {
+              "icc": 6990,
+              "ifd": 214,
+              "total": 7204
+            },
+            "soleure_so": {
+              "icc": 7416,
+              "ifd": 214,
+              "total": 7630
+            },
+            "liestal_bl": {
+              "icc": 8501,
+              "ifd": 214,
+              "total": 8715
+            }
+          }
+        },
+        {
+          "grossIncome": 130000,
+          "references": {
+            "delemont_ju": {
+              "icc": 10932,
+              "ifd": 568,
+              "total": 11500
+            },
+            "lausanne_vd": {
+              "icc": 11663,
+              "ifd": 568,
+              "total": 12231
+            },
+            "yverdon_vd": {
+              "icc": 11482,
+              "ifd": 568,
+              "total": 12050
+            },
+            "concise_vd": {
+              "icc": 11112,
+              "ifd": 568,
+              "total": 11680
+            },
+            "geneve_ge": {
+              "icc": 6932,
+              "ifd": 568,
+              "total": 7500
+            },
+            "la_neuveville_be": {
+              "icc": 12232,
+              "ifd": 568,
+              "total": 12800
+            },
+            "bienne_be": {
+              "icc": 12152,
+              "ifd": 568,
+              "total": 12720
+            },
+            "berne_be": {
+              "icc": 12012,
+              "ifd": 568,
+              "total": 12580
+            },
+            "bale_bs": {
+              "icc": 9232,
+              "ifd": 568,
+              "total": 9800
+            },
+            "fribourg_fr": {
+              "icc": 10482,
+              "ifd": 568,
+              "total": 11050
+            },
+            "sion_vs": {
+              "icc": 6732,
+              "ifd": 568,
+              "total": 7300
+            },
+            "morat_fr": {
+              "icc": 9532,
+              "ifd": 568,
+              "total": 10100
+            },
+            "moyenne_ch": {
+              "icc": 8582,
+              "ifd": 568,
+              "total": 9150
+            },
+            "lugano_ti": {
+              "icc": 6182,
+              "ifd": 568,
+              "total": 6750
+            },
+            "lucerne_lu": {
+              "icc": 5932,
+              "ifd": 568,
+              "total": 6500
+            },
+            "zurich_zh": {
+              "icc": 5432,
+              "ifd": 568,
+              "total": 6000
+            },
+            "appenzell_ai": {
+              "icc": 3682,
+              "ifd": 568,
+              "total": 4250
+            },
+            "schwytz_sz": {
+              "icc": 2732,
+              "ifd": 568,
+              "total": 3300
+            },
+            "zoug_zg": {
+              "icc": 1982,
+              "ifd": 568,
+              "total": 2550
+            },
+            "stans_nw": {
+              "icc": 3226,
+              "ifd": 568,
+              "total": 3794
+            },
+            "sarnen_ow": {
+              "icc": 4452,
+              "ifd": 568,
+              "total": 5020
+            },
+            "altdorf_ur": {
+              "icc": 5047,
+              "ifd": 568,
+              "total": 5615
+            },
+            "schaffhouse_sh": {
+              "icc": 6080,
+              "ifd": 568,
+              "total": 6648
+            },
+            "herisau_ar": {
+              "icc": 6122,
+              "ifd": 568,
+              "total": 6690
+            },
+            "glaris_gl": {
+              "icc": 6152,
+              "ifd": 568,
+              "total": 6720
+            },
+            "frauenfeld_tg": {
+              "icc": 6470,
+              "ifd": 568,
+              "total": 7038
+            },
+            "coire_gr": {
+              "icc": 6854,
+              "ifd": 568,
+              "total": 7422
+            },
+            "aarau_ag": {
+              "icc": 7286,
+              "ifd": 568,
+              "total": 7854
+            },
+            "saint_gall_sg": {
+              "icc": 8138,
+              "ifd": 568,
+              "total": 8706
+            },
+            "soleure_so": {
+              "icc": 8682,
+              "ifd": 568,
+              "total": 9250
+            },
+            "liestal_bl": {
+              "icc": 10045,
+              "ifd": 568,
+              "total": 10613
+            }
+          }
+        },
+        {
+          "grossIncome": 150000,
+          "references": {
+            "delemont_ju": {
+              "icc": 14194,
+              "ifd": 1606,
+              "total": 15800
+            },
+            "lausanne_vd": {
+              "icc": 15027,
+              "ifd": 1606,
+              "total": 16633
+            },
+            "yverdon_vd": {
+              "icc": 14794,
+              "ifd": 1606,
+              "total": 16400
+            },
+            "concise_vd": {
+              "icc": 14294,
+              "ifd": 1606,
+              "total": 15900
+            },
+            "geneve_ge": {
+              "icc": 10394,
+              "ifd": 1606,
+              "total": 12000
+            },
+            "la_neuveville_be": {
+              "icc": 15694,
+              "ifd": 1606,
+              "total": 17300
+            },
+            "bienne_be": {
+              "icc": 15574,
+              "ifd": 1606,
+              "total": 17180
+            },
+            "berne_be": {
+              "icc": 15394,
+              "ifd": 1606,
+              "total": 17000
+            },
+            "bale_bs": {
+              "icc": 12644,
+              "ifd": 1606,
+              "total": 14250
+            },
+            "fribourg_fr": {
+              "icc": 13444,
+              "ifd": 1606,
+              "total": 15050
+            },
+            "sion_vs": {
+              "icc": 8944,
+              "ifd": 1606,
+              "total": 10550
+            },
+            "morat_fr": {
+              "icc": 12194,
+              "ifd": 1606,
+              "total": 13800
+            },
+            "moyenne_ch": {
+              "icc": 10994,
+              "ifd": 1606,
+              "total": 12600
+            },
+            "lugano_ti": {
+              "icc": 8144,
+              "ifd": 1606,
+              "total": 9750
+            },
+            "lucerne_lu": {
+              "icc": 7644,
+              "ifd": 1606,
+              "total": 9250
+            },
+            "zurich_zh": {
+              "icc": 7594,
+              "ifd": 1606,
+              "total": 9200
+            },
+            "appenzell_ai": {
+              "icc": 4644,
+              "ifd": 1606,
+              "total": 6250
+            },
+            "schwytz_sz": {
+              "icc": 3344,
+              "ifd": 1606,
+              "total": 4950
+            },
+            "zoug_zg": {
+              "icc": 2144,
+              "ifd": 1606,
+              "total": 3750
+            },
+            "stans_nw": {
+              "icc": 4020,
+              "ifd": 1606,
+              "total": 5626
+            },
+            "sarnen_ow": {
+              "icc": 5942,
+              "ifd": 1606,
+              "total": 7548
+            },
+            "altdorf_ur": {
+              "icc": 6945,
+              "ifd": 1606,
+              "total": 8551
+            },
+            "schaffhouse_sh": {
+              "icc": 7939,
+              "ifd": 1606,
+              "total": 9545
+            },
+            "herisau_ar": {
+              "icc": 8024,
+              "ifd": 1606,
+              "total": 9630
+            },
+            "glaris_gl": {
+              "icc": 8084,
+              "ifd": 1606,
+              "total": 9690
+            },
+            "frauenfeld_tg": {
+              "icc": 8486,
+              "ifd": 1606,
+              "total": 10092
+            },
+            "coire_gr": {
+              "icc": 8942,
+              "ifd": 1606,
+              "total": 10548
+            },
+            "aarau_ag": {
+              "icc": 9455,
+              "ifd": 1606,
+              "total": 11061
+            },
+            "saint_gall_sg": {
+              "icc": 10502,
+              "ifd": 1606,
+              "total": 12108
+            },
+            "soleure_so": {
+              "icc": 11284,
+              "ifd": 1606,
+              "total": 12890
+            },
+            "liestal_bl": {
+              "icc": 13164,
+              "ifd": 1606,
+              "total": 14770
+            }
+          }
+        },
+        {
+          "grossIncome": 180000,
+          "references": {
+            "delemont_ju": {
+              "icc": 19921,
+              "ifd": 3325,
+              "total": 23246
+            },
+            "lausanne_vd": {
+              "icc": 20795,
+              "ifd": 3325,
+              "total": 24120
+            },
+            "yverdon_vd": {
+              "icc": 20473,
+              "ifd": 3325,
+              "total": 23798
+            },
+            "concise_vd": {
+              "icc": 19801,
+              "ifd": 3325,
+              "total": 23126
+            },
+            "geneve_ge": {
+              "icc": 15975,
+              "ifd": 3325,
+              "total": 19300
+            },
+            "la_neuveville_be": {
+              "icc": 21332,
+              "ifd": 3325,
+              "total": 24657
+            },
+            "bienne_be": {
+              "icc": 21155,
+              "ifd": 3325,
+              "total": 24480
+            },
+            "berne_be": {
+              "icc": 20905,
+              "ifd": 3325,
+              "total": 24230
+            },
+            "bale_bs": {
+              "icc": 18275,
+              "ifd": 3325,
+              "total": 21600
+            },
+            "fribourg_fr": {
+              "icc": 18525,
+              "ifd": 3325,
+              "total": 21850
+            },
+            "sion_vs": {
+              "icc": 13075,
+              "ifd": 3325,
+              "total": 16400
+            },
+            "morat_fr": {
+              "icc": 16775,
+              "ifd": 3325,
+              "total": 20100
+            },
+            "moyenne_ch": {
+              "icc": 15275,
+              "ifd": 3325,
+              "total": 18600
+            },
+            "lugano_ti": {
+              "icc": 11875,
+              "ifd": 3325,
+              "total": 15200
+            },
+            "lucerne_lu": {
+              "icc": 10925,
+              "ifd": 3325,
+              "total": 14250
+            },
+            "zurich_zh": {
+              "icc": 11275,
+              "ifd": 3325,
+              "total": 14600
+            },
+            "appenzell_ai": {
+              "icc": 6625,
+              "ifd": 3325,
+              "total": 9950
+            },
+            "schwytz_sz": {
+              "icc": 4825,
+              "ifd": 3325,
+              "total": 8150
+            },
+            "zoug_zg": {
+              "icc": 2625,
+              "ifd": 3325,
+              "total": 5950
+            },
+            "stans_nw": {
+              "icc": 5761,
+              "ifd": 3325,
+              "total": 9086
+            },
+            "sarnen_ow": {
+              "icc": 8671,
+              "ifd": 3325,
+              "total": 11996
+            },
+            "altdorf_ur": {
+              "icc": 10252,
+              "ifd": 3325,
+              "total": 13577
+            },
+            "schaffhouse_sh": {
+              "icc": 11486,
+              "ifd": 3325,
+              "total": 14811
+            },
+            "herisau_ar": {
+              "icc": 11647,
+              "ifd": 3325,
+              "total": 14972
+            },
+            "glaris_gl": {
+              "icc": 11761,
+              "ifd": 3325,
+              "total": 15086
+            },
+            "frauenfeld_tg": {
+              "icc": 12283,
+              "ifd": 3325,
+              "total": 15608
+            },
+            "coire_gr": {
+              "icc": 12827,
+              "ifd": 3325,
+              "total": 16152
+            },
+            "aarau_ag": {
+              "icc": 13439,
+              "ifd": 3325,
+              "total": 16764
+            },
+            "saint_gall_sg": {
+              "icc": 14747,
+              "ifd": 3325,
+              "total": 18072
+            },
+            "soleure_so": {
+              "icc": 15909,
+              "ifd": 3325,
+              "total": 19234
+            },
+            "liestal_bl": {
+              "icc": 18438,
+              "ifd": 3325,
+              "total": 21763
+            }
+          }
+        },
+        {
+          "grossIncome": 200000,
+          "references": {
+            "delemont_ju": {
+              "icc": 23580,
+              "ifd": 5020,
+              "total": 28600
+            },
+            "lausanne_vd": {
+              "icc": 24459,
+              "ifd": 5020,
+              "total": 29479
+            },
+            "yverdon_vd": {
+              "icc": 24080,
+              "ifd": 5020,
+              "total": 29100
+            },
+            "concise_vd": {
+              "icc": 23230,
+              "ifd": 5020,
+              "total": 28250
+            },
+            "geneve_ge": {
+              "icc": 19780,
+              "ifd": 5020,
+              "total": 24800
+            },
+            "la_neuveville_be": {
+              "icc": 24880,
+              "ifd": 5020,
+              "total": 29900
+            },
+            "bienne_be": {
+              "icc": 24680,
+              "ifd": 5020,
+              "total": 29700
+            },
+            "berne_be": {
+              "icc": 24380,
+              "ifd": 5020,
+              "total": 29400
+            },
+            "bale_bs": {
+              "icc": 21980,
+              "ifd": 5020,
+              "total": 27000
+            },
+            "fribourg_fr": {
+              "icc": 21780,
+              "ifd": 5020,
+              "total": 26800
+            },
+            "sion_vs": {
+              "icc": 15880,
+              "ifd": 5020,
+              "total": 20900
+            },
+            "morat_fr": {
+              "icc": 19680,
+              "ifd": 5020,
+              "total": 24700
+            },
+            "moyenne_ch": {
+              "icc": 18080,
+              "ifd": 5020,
+              "total": 23100
+            },
+            "lugano_ti": {
+              "icc": 14380,
+              "ifd": 5020,
+              "total": 19400
+            },
+            "lucerne_lu": {
+              "icc": 13080,
+              "ifd": 5020,
+              "total": 18100
+            },
+            "zurich_zh": {
+              "icc": 13880,
+              "ifd": 5020,
+              "total": 18900
+            },
+            "appenzell_ai": {
+              "icc": 7980,
+              "ifd": 5020,
+              "total": 13000
+            },
+            "schwytz_sz": {
+              "icc": 5730,
+              "ifd": 5020,
+              "total": 10750
+            },
+            "zoug_zg": {
+              "icc": 2930,
+              "ifd": 5020,
+              "total": 7950
+            },
+            "stans_nw": {
+              "icc": 6900,
+              "ifd": 5020,
+              "total": 11920
+            },
+            "sarnen_ow": {
+              "icc": 10576,
+              "ifd": 5020,
+              "total": 15596
+            },
+            "altdorf_ur": {
+              "icc": 12582,
+              "ifd": 5020,
+              "total": 17602
+            },
+            "schaffhouse_sh": {
+              "icc": 13847,
+              "ifd": 5020,
+              "total": 18867
+            },
+            "herisau_ar": {
+              "icc": 14068,
+              "ifd": 5020,
+              "total": 19088
+            },
+            "glaris_gl": {
+              "icc": 14224,
+              "ifd": 5020,
+              "total": 19244
+            },
+            "frauenfeld_tg": {
+              "icc": 14824,
+              "ifd": 5020,
+              "total": 19844
+            },
+            "coire_gr": {
+              "icc": 15416,
+              "ifd": 5020,
+              "total": 20436
+            },
+            "aarau_ag": {
+              "icc": 16082,
+              "ifd": 5020,
+              "total": 21102
+            },
+            "saint_gall_sg": {
+              "icc": 17552,
+              "ifd": 5020,
+              "total": 22572
+            },
+            "soleure_so": {
+              "icc": 18948,
+              "ifd": 5020,
+              "total": 23968
+            },
+            "liestal_bl": {
+              "icc": 21850,
+              "ifd": 5020,
+              "total": 26870
+            }
+          }
+        },
+        {
+          "grossIncome": 250000,
+          "references": {
+            "delemont_ju": {
+              "icc": 32450,
+              "ifd": 10350,
+              "total": 42800
+            },
+            "lausanne_vd": {
+              "icc": 33266,
+              "ifd": 10350,
+              "total": 43616
+            },
+            "yverdon_vd": {
+              "icc": 32750,
+              "ifd": 10350,
+              "total": 43100
+            },
+            "concise_vd": {
+              "icc": 31550,
+              "ifd": 10350,
+              "total": 41900
+            },
+            "geneve_ge": {
+              "icc": 29450,
+              "ifd": 10350,
+              "total": 39800
+            },
+            "la_neuveville_be": {
+              "icc": 33450,
+              "ifd": 10350,
+              "total": 43800
+            },
+            "bienne_be": {
+              "icc": 33150,
+              "ifd": 10350,
+              "total": 43500
+            },
+            "berne_be": {
+              "icc": 32700,
+              "ifd": 10350,
+              "total": 43050
+            },
+            "bale_bs": {
+              "icc": 30850,
+              "ifd": 10350,
+              "total": 41200
+            },
+            "fribourg_fr": {
+              "icc": 29550,
+              "ifd": 10350,
+              "total": 39900
+            },
+            "sion_vs": {
+              "icc": 23450,
+              "ifd": 10350,
+              "total": 33800
+            },
+            "morat_fr": {
+              "icc": 26450,
+              "ifd": 10350,
+              "total": 36800
+            },
+            "moyenne_ch": {
+              "icc": 24550,
+              "ifd": 10350,
+              "total": 34900
+            },
+            "lugano_ti": {
+              "icc": 21250,
+              "ifd": 10350,
+              "total": 31600
+            },
+            "lucerne_lu": {
+              "icc": 19050,
+              "ifd": 10350,
+              "total": 29400
+            },
+            "zurich_zh": {
+              "icc": 20850,
+              "ifd": 10350,
+              "total": 31200
+            },
+            "appenzell_ai": {
+              "icc": 11750,
+              "ifd": 10350,
+              "total": 22100
+            },
+            "schwytz_sz": {
+              "icc": 8550,
+              "ifd": 10350,
+              "total": 18900
+            },
+            "zoug_zg": {
+              "icc": 4250,
+              "ifd": 10350,
+              "total": 14600
+            },
+            "stans_nw": {
+              "icc": 10214,
+              "ifd": 10350,
+              "total": 20564
+            },
+            "sarnen_ow": {
+              "icc": 15754,
+              "ifd": 10350,
+              "total": 26104
+            },
+            "altdorf_ur": {
+              "icc": 18848,
+              "ifd": 10350,
+              "total": 29198
+            },
+            "schaffhouse_sh": {
+              "icc": 20348,
+              "ifd": 10350,
+              "total": 30698
+            },
+            "herisau_ar": {
+              "icc": 20722,
+              "ifd": 10350,
+              "total": 31072
+            },
+            "glaris_gl": {
+              "icc": 20986,
+              "ifd": 10350,
+              "total": 31336
+            },
+            "frauenfeld_tg": {
+              "icc": 21646,
+              "ifd": 10350,
+              "total": 31996
+            },
+            "coire_gr": {
+              "icc": 22174,
+              "ifd": 10350,
+              "total": 32524
+            },
+            "aarau_ag": {
+              "icc": 22768,
+              "ifd": 10350,
+              "total": 33118
+            },
+            "saint_gall_sg": {
+              "icc": 24286,
+              "ifd": 10350,
+              "total": 34636
+            },
+            "soleure_so": {
+              "icc": 26622,
+              "ifd": 10350,
+              "total": 36972
+            },
+            "liestal_bl": {
+              "icc": 30005,
+              "ifd": 10350,
+              "total": 40355
+            }
+          }
+        }
+      ]
+    }
+  }
+}

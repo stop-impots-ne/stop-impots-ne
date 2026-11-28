@@ -1,0 +1,89 @@
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/700.css";
+@import "tailwindcss";
+
+@theme {
+  /* Official Stop Impots NE palette — Neuchatel tricolor over dark dial surface */
+  --color-ne-bg: #0B0E11;
+  --color-ne-surface: #13181F;
+  --color-ne-border: #232B35;
+  --color-ne-text: #F4F6F8;
+  --color-ne-muted: #9AA5B4;
+  --color-ne-red: #E13B3B;
+  --color-ne-green: #22C55E;
+  --color-ne-flag-green: #1F9D55;
+  --color-ne-paper: #F8F7F4;
+  --color-ne-paper-ink: #111418;
+  --color-ne-paper-red: #C81E1E;
+  --color-ne-paper-green: #15803D;
+
+  /* Self-hosted typography (@fontsource) */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --ne-bg: #0B0E11;
+  --ne-surface: #13181F;
+  --ne-border: #232B35;
+  --ne-text: #F4F6F8;
+  --ne-muted: #9AA5B4;
+  --ne-red: #E13B3B;
+  --ne-red-tint: rgba(225, 59, 59, 0.14);
+  --ne-green: #22C55E;
+  --ne-flag-green: #1F9D55;
+  --ne-paper: #F8F7F4;
+  --ne-paper-ink: #111418;
+  --ne-paper-red: #C81E1E;
+  --ne-paper-green: #15803D;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--ne-bg);
+    color: var(--ne-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Tabular numeric alignment & horological display utilities */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.horology-label {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ne-muted);
+}
+
+.ne-tricolor-stripe {
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #1F9D55 0%,
+    #1F9D55 33.3333%,
+    #F4F6F8 33.3333%,
+    #F4F6F8 66.6667%,
+    #E13B3B 66.6667%,
+    #E13B3B 100%
+  );
+}
+
+.receipt-paper {
+  background-color: var(--ne-paper);
+  color: var(--ne-paper-ink);
+}
