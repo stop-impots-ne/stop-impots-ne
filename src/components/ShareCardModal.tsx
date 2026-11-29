@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { toPng } from 'html-to-image';
+import { toBlob } from 'html-to-image';
 import { toDataURL } from 'qrcode';
 import taxGridRaw from '../data/tax-grid-2026.json';
 import type { PickEquivalentsResult } from '../lib/equivalentsEngine';
@@ -525,6 +525,7 @@ export default function ShareCardModal({
   const [maskSalary, setMaskSalary] = useState<boolean>(true);
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [isExporting, setIsExporting] = useState<boolean>(false);
+  const [canNativeShareFile, setCanNativeShareFile] = useState<boolean>(false);
   const [exportError, setExportError] = useState<string | null>(null);
   const captureRef = useRef<HTMLDivElement | null>(null);
   const qrPromiseRef = useRef<Promise<string | null> | null>(null);
@@ -541,7 +542,22 @@ export default function ShareCardModal({
       : `À ${taxResult.communeName}, mes impôts annuels représentent ${equivalents.plaisir.formattedLabel} (ou ${equivalents.budget.formattedLabel}). Simulez votre commune sur ${shareUrl}`
     : `À ${taxResult.communeName} (${PROFILE_LABELS[taxResult.profile]}, ${formatCHF(taxResult.grossIncome)} brut), l'impôt direct annuel estimé est de ${formatCHF(taxResult.total)}. Simulez votre commune sur ${shareUrl}`;
 
-  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(whatsappText)}`;
+  // api.whatsapp.com/send?text= reliably opens the contact picker with prefilled text on iOS & Android
+  const whatsappHref = `https://api.whatsapp.com/send?text=${encodeURIComponent(whatsappText)}`;
+
+  useEffect(() => {
+    if (!isOpen) return;
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function' && typeof navigator.canShare === 'function' && typeof File === 'function') {
+        const probe = new File([new Uint8Array([137, 80, 78, 71])], 'probe.png', { type: 'image/png' });
+        setCanNativeShareFile(navigator.canShare({ files: [probe] }));
+      } else {
+        setCanNativeShareFile(false);
+      }
+    } catch {
+      setCanNativeShareFile(false);
+    }
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -593,40 +609,98 @@ export default function ShareCardModal({
   const cardW = 1080;
   const cardH = 1920;
   const previewScale = 0.19;
+  const exportFileName = `stop-impots-ne-${taxResult.communeSlug}-comparatif.png`;
 
-  const handleDownloadPng = async () => {
-    if (!captureRef.current || isExporting || !qrDataUrl) return;
-    setIsExporting(true);
-    setExportError(null);
-    try {
-      if (qrPromiseRef.current) {
-        const resolvedQr = await qrPromiseRef.current;
-        if (!resolvedQr) {
-          setExportError('Le QR code local n’est pas prêt pour le téléchargement.');
-          return;
-        }
-        await new Promise<void>((resolve) => {
-          requestAnimationFrame(() => resolve());
-        });
+  const renderCardBlob = async (): Promise<Blob | null> => {
+    if (!captureRef.current) return null;
+    if (qrPromiseRef.current) {
+      const resolvedQr = await qrPromiseRef.current;
+      if (!resolvedQr) {
+        setExportError('Le QR code local n’est pas prêt pour le téléchargement.');
+        return null;
       }
-      if (document.fonts?.ready) {
-        await document.fonts.ready;
-      }
-      const dataUrl = await toPng(captureRef.current, {
+      await new Promise<void>((resolve) => {
+        requestAnimationFrame(() => resolve());
+      });
+    }
+    if (document.fonts?.ready) {
+      await document.fonts.ready;
+    }
+    // Safari/WebKit sometimes produces an empty SVG/Canvas on the very first pass before decoded images settle
+    let blob = await toBlob(captureRef.current, {
+      width: cardW,
+      height: cardH,
+      pixelRatio: 1,
+      cacheBust: false,
+      backgroundColor: theme === 'dark' ? '#0B0E11' : '#F8F7F4',
+    });
+    if (!blob || blob.size < 12000) {
+      blob = await toBlob(captureRef.current, {
         width: cardW,
         height: cardH,
         pixelRatio: 1,
         cacheBust: false,
         backgroundColor: theme === 'dark' ? '#0B0E11' : '#F8F7F4',
       });
-      const link = document.createElement('a');
-      link.href = dataUrl;
-      link.download = `stop-impots-ne-${taxResult.communeSlug}-comparatif.png`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+    }
+    if (!blob) {
+      setExportError("Impossible de créer l'image. Veuillez réessayer.");
+      return null;
+    }
+    return blob;
+  };
+
+  const triggerBlobDownload = (blob: Blob) => {
+    const blobUrl = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = blobUrl;
+    link.download = exportFileName;
+    link.rel = 'noopener';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    // Keep Blob URL alive long enough for iOS Safari's asynchronous "Download" confirmation sheet
+    window.setTimeout(() => {
+      URL.revokeObjectURL(blobUrl);
+    }, 60000);
+  };
+
+  const handleDownloadPng = async () => {
+    if (!captureRef.current || isExporting || !qrDataUrl) return;
+    setIsExporting(true);
+    setExportError(null);
+    try {
+      const blob = await renderCardBlob();
+      if (!blob) return;
+      triggerBlobDownload(blob);
     } catch {
       setExportError("Impossible de créer l'image. Veuillez réessayer.");
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
+  const handleNativeShareImage = async () => {
+    if (!captureRef.current || isExporting || !qrDataUrl) return;
+    setIsExporting(true);
+    setExportError(null);
+    try {
+      const blob = await renderCardBlob();
+      if (!blob) return;
+      const file = new File([blob], exportFileName, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: 'Stop Impôts NE — Mon comparatif fiscal',
+          text: whatsappText,
+        });
+      } else {
+        triggerBlobDownload(blob);
+      }
+    } catch (err) {
+      // Ignore user cancellation of the native iOS/Android share sheet
+      if (err instanceof Error && err.name === 'AbortError') return;
+      setExportError("Impossible d'ouvrir le partage natif. Essayez « Télécharger l'image ».");
     } finally {
       setIsExporting(false);
     }
@@ -771,24 +845,37 @@ export default function ShareCardModal({
         </div>
 
         {/* Actions */}
-        <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-          <button
-            type="button"
-            disabled={isExporting || !qrDataUrl}
-            onClick={handleDownloadPng}
-            className="cursor-pointer rounded-lg bg-ne-paper-red px-4 py-2.5 text-center font-display text-sm font-semibold text-ne-text transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {isExporting ? "Création de l'image…" : !qrDataUrl ? 'Préparation…' : "Télécharger l'image"}
-          </button>
+        <div className="mt-4 space-y-2">
+          {canNativeShareFile && (
+            <button
+              type="button"
+              disabled={isExporting || !qrDataUrl}
+              onClick={handleNativeShareImage}
+              className="w-full cursor-pointer rounded-lg bg-ne-flag-green px-4 py-2.5 text-center font-display text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {isExporting ? "Préparation de l'image…" : '📲 Partager l’image (Story, WhatsApp, Photos…)'}
+            </button>
+          )}
 
-          <a
-            href={whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-lg border border-ne-flag-green bg-ne-flag-green/20 px-4 py-2.5 text-center font-display text-sm font-semibold text-ne-text transition-colors hover:bg-ne-flag-green/30"
-          >
-            Envoyer sur WhatsApp
-          </a>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <button
+              type="button"
+              disabled={isExporting || !qrDataUrl}
+              onClick={handleDownloadPng}
+              className="cursor-pointer rounded-lg bg-ne-paper-red px-4 py-2.5 text-center font-display text-sm font-semibold text-ne-text transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {isExporting ? "Création de l'image…" : !qrDataUrl ? 'Préparation…' : "Télécharger l'image"}
+            </button>
+
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-lg border border-ne-flag-green bg-ne-flag-green/20 px-4 py-2.5 text-center font-display text-sm font-semibold text-ne-text transition-colors hover:bg-ne-flag-green/30"
+            >
+              Envoyer le lien WhatsApp
+            </a>
+          </div>
         </div>
 
         {exportError && (
