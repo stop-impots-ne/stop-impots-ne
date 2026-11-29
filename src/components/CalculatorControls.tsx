@@ -24,7 +24,7 @@ const PROFILE_OPTIONS: { id: TaxProfile; label: string }[] = [
 const INCOME_TICKS = [50000, 100000, 150000, 200000, 250000];
 
 export function clampIncome(value: number): number {
-  if (!Number.isFinite(value)) return 130000;
+  if (!Number.isFinite(value)) return 100000;
   return Math.min(250000, Math.max(50000, Math.round(value)));
 }
 
@@ -198,7 +198,7 @@ export default function CalculatorControls({
           </div>
         </div>
 
-        {/* 3. Annual gross income (Swiss formatted 130'000 CHF) */}
+        {/* 3. Annual gross income (Swiss formatted 100'000 CHF) */}
         <div className="min-w-0">
           <div className="flex items-center justify-between gap-2">
             <label htmlFor="income-number" className="horology-label">

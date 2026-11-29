@@ -54,7 +54,7 @@ export default function TaxApp({ initialCommuneSlug = 'neuchatel' }: TaxAppProps
 
   const [communeSlug, setCommuneSlug] = useState<string>(safeInitialSlug);
   const [profile, setProfile] = useState<TaxProfile>('celibataire');
-  const [grossIncome, setGrossIncome] = useState<number>(130000);
+  const [grossIncome, setGrossIncome] = useState<number>(100000);
   const [pilier3a, setPilier3a] = useState<number>(0);
   const [wealth, setWealth] = useState<number>(0);
   const [referenceId, setReferenceId] = useState<ReferenceId>('morat_fr');

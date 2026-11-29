@@ -111,7 +111,7 @@ test('T4-01: Single 130k CHF Neuchâtel-Ville vs Morat/Yverdon/Zoug on 375x812 m
     }
     const session = await browserDriver.newSession({ viewport: { width: 375, height: 812 } });
     try {
-      await session.goto(baseUrl);
+      await session.goto(`${baseUrl}/?c=neuchatel&p=celibataire&r=130000`);
       const fold = await session.evaluate(() => ({
         sw: document.documentElement.scrollWidth,
         iw: window.innerWidth,
@@ -405,7 +405,7 @@ test('T4-06: Civic fact-checker audit (+57.6 M accordion vs +58.8 M receipt, /me
     }
     const session = await browserDriver.newSession();
     try {
-      await session.goto(baseUrl);
+      await session.goto(`${baseUrl}/?c=neuchatel&p=celibataire&r=130000`);
 
       await domSelectTab(session, /comparer/i);
       const estvOk = await session.evaluate(() =>

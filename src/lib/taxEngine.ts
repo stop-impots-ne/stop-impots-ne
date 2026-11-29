@@ -353,7 +353,7 @@ export function calculateTaxComparison(input: TaxComparisonInput): TaxComparison
   const rawGross = Number(input.grossIncome);
   const grossIncome = Number.isFinite(rawGross)
     ? Math.min(250000, Math.max(50000, rawGross))
-    : 130000;
+    : 100000;
 
   const pilier3aMax = taxGrid.meta.pilier3aMax2026;
   const raw3a = input.pilier3a === undefined ? 0 : Number(input.pilier3a);
