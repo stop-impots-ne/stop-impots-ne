@@ -1408,7 +1408,7 @@ test('T1-F10-06: Story image download produces valid non-empty 9:16 (1080x1920) 
   }
 });
 
-test('T1-F10-07: WhatsApp share CTA links to wa.me / api.whatsapp.com with ?c=&p=&r= query', async (t) => {
+test('T1-F10-07: ShareCard modal exposes clean non-redundant share/download CTA without duplicate WhatsApp link', async (t) => {
   if (!browserDriver) {
     t.skip('No headless browser available in WSL');
     return;
@@ -1417,13 +1417,16 @@ test('T1-F10-07: WhatsApp share CTA links to wa.me / api.whatsapp.com with ?c=&p
   try {
     await session.goto(baseUrl);
     await domOpenShareModal(session);
-    const href = await session.evaluate(() => {
+    const state = await session.evaluate(() => {
       const dialog = document.querySelector('[role="dialog"]') || document.body;
-      const a = Array.from(dialog.querySelectorAll('a')).find((el) => /whatsapp/i.test(el.textContent || el.href));
-      return a ? a.href : null;
+      const waLink = Array.from(dialog.querySelectorAll('a')).find((el) => /whatsapp/i.test(el.textContent || el.href));
+      const dlBtn = Array.from(dialog.querySelectorAll('button')).find((b) =>
+        /t[ée]l[ée]charger|partager/i.test(b.textContent || ''),
+      );
+      return { hasDuplicateWaLink: Boolean(waLink), hasActionBtn: Boolean(dlBtn) };
     });
-    assert.ok(href && /^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href), `Unexpected WhatsApp href: ${href}`);
-    assert.match(decodeURIComponent(href), /c=neuchatel/);
+    assert.equal(state.hasDuplicateWaLink, false, 'Redundant standalone WhatsApp link should be removed');
+    assert.equal(state.hasActionBtn, true, 'Missing primary share/download button');
   } finally {
     await session.close();
   }

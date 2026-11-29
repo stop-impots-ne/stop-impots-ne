@@ -1049,7 +1049,7 @@ test('T2-F10-03: Mask OFF at min 50000 CHF displays exact 50000 salary in ShareC
   }
 });
 
-test('T2-F10-04: ShareCard WhatsApp href properly encodes multi-hyphen slug la-chaux-de-fonds', async (t) => {
+test('T2-F10-04: ShareCard PNG download filename properly encodes multi-hyphen slug la-chaux-de-fonds', async (t) => {
   if (!browserDriver || !baseUrl) {
     t.skip('Headless browser or dist/ unavailable');
     return;
@@ -1058,12 +1058,16 @@ test('T2-F10-04: ShareCard WhatsApp href properly encodes multi-hyphen slug la-c
   try {
     await session.goto(`${baseUrl}/?c=la-chaux-de-fonds&p=marie&r=140000`);
     await domOpenShareModal(session);
-    const href = await session.evaluate(() => {
-      const dialog = document.querySelector('[role="dialog"]') || document.body;
-      const a = Array.from(dialog.querySelectorAll('a')).find((el) => /whatsapp/i.test(el.textContent || el.href));
-      return a?.href || '';
+    await session.waitFor(140);
+    const dl = await session.capturePngDownload(async (s) => {
+      await s.evaluate(() => {
+        const dialog = document.querySelector('[role="dialog"]') || document.body;
+        const btn = Array.from(dialog.querySelectorAll('button')).find((b) => /t[ée]l[ée]charger/i.test(b.textContent || ''));
+        if (btn) btn.click();
+      });
     });
-    assert.match(decodeURIComponent(href), /la-chaux-de-fonds/);
+    assert.ok(dl && dl.bytes.length > 5000);
+    assert.match(dl.filename || '', /la-chaux-de-fonds/);
   } finally {
     await session.close();
   }

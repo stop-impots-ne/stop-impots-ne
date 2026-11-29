@@ -158,10 +158,10 @@ export default function TaxCutTab({ taxResult, formatCHF }: TaxCutTabProps) {
 
         <div className="rounded-lg border border-ne-border bg-ne-bg/60 p-3.5">
           <p className="horology-label">Position de {taxResult.communeName} (sur {sim.totalLocations} cantons)</p>
-          <div className="mt-2 flex items-center justify-between gap-2">
+          <div className="mt-2.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
             <div>
-              <span className="text-xs text-ne-muted">Aujourd&apos;hui : </span>
-              <strong className="font-mono text-sm text-ne-red tabular-nums">
+              <p className="text-[11px] text-ne-muted">Aujourd&apos;hui</p>
+              <strong className="mt-0.5 inline-block whitespace-nowrap font-mono text-sm text-ne-red tabular-nums sm:text-base">
                 {sim.currentRank >= clownThreshold ? '🤡 ' : '📍 '}
                 {sim.currentRank === 1 ? '1er' : `${sim.currentRank}e`} / {sim.totalLocations}
               </strong>
@@ -169,9 +169,9 @@ export default function TaxCutTab({ taxResult, formatCHF }: TaxCutTabProps) {
             <span className="text-ne-muted" aria-hidden="true">
               →
             </span>
-            <div>
-              <span className="text-xs text-ne-muted">Après : </span>
-              <strong className="font-mono text-base text-ne-green tabular-nums">
+            <div className="text-right">
+              <p className="text-[11px] text-ne-muted">Après baisse</p>
+              <strong className="mt-0.5 inline-block whitespace-nowrap font-mono text-sm text-ne-green tabular-nums sm:text-base">
                 {sim.newRank >= clownThreshold ? '🤡 ' : '📍 '}
                 {sim.newRank === 1 ? '1er' : `${sim.newRank}e`} / {sim.totalLocations}
               </strong>

@@ -141,8 +141,6 @@ export default function CalendarTab({ taxResult }: CalendarTabProps) {
               <div
                 key={slot.id}
                 className={`relative overflow-hidden rounded-lg border px-1.5 py-2 text-center ${
-                  slot.isThirteenth ? 'col-span-2 sm:col-span-2 lg:col-span-1 ' : ''
-                }${
                   isFull
                     ? 'border-ne-red/80 bg-ne-red/20'
                     : isPartial

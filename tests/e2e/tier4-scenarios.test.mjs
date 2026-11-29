@@ -140,7 +140,7 @@ test('T4-01: Single 130k CHF Neuchâtel-Ville vs Morat/Yverdon/Zoug on 375x812 m
       const recTxt = await session.evaluate(() => document.body.innerText.replace(/['\u2019\s\u00a0\u202f]/g, ''));
       assert.ok(recTxt.includes(String(taxOff.total)));
 
-      // ShareCard 9:16 Paper + default mask + PNG download + WhatsApp
+      // ShareCard 9:16 Paper + default mask + PNG download
       await domOpenShareModal(session);
       const modalState = await session.evaluate(() => {
         const dialog = document.querySelector('[role="dialog"]') || document.body;
@@ -151,16 +151,14 @@ test('T4-01: Single 130k CHF Neuchâtel-Ville vs Morat/Yverdon/Zoug on 375x812 m
         const bPap = Array.from(dialog.querySelectorAll('button')).find((b) => /papier|clair/i.test(b.textContent || ''));
         if (b916) b916.click();
         if (bPap) bPap.click();
-        const wa = Array.from(dialog.querySelectorAll('a')).find((a) => /whatsapp/i.test(a.textContent || a.href));
         const hasQr =
           Array.from(dialog.querySelectorAll('img')).some((img) => img.src.startsWith('data:image/')) ||
           Array.from(dialog.querySelectorAll('canvas')).some((c) => c.width > 20 && c.height > 20) ||
           Array.from(dialog.querySelectorAll('svg')).some((s) => s.getBoundingClientRect().width >= 30);
-        return { maskChecked: mask?.checked, waHref: wa?.href || '', hasQr };
+        return { maskChecked: mask?.checked, hasQr };
       });
       assert.equal(modalState.maskChecked, true);
       assert.ok(modalState.hasQr, 'ShareCard dialog missing local QR element (img/canvas/svg)');
-      assert.match(modalState.waHref, /^https:\/\/(wa\.me|api\.whatsapp\.com)\//i);
 
       const dl = await session.capturePngDownload(async (s) => {
         await s.evaluate(() => {

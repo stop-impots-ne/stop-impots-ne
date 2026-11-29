@@ -536,14 +536,11 @@ export default function ShareCardModal({
 
   const referenceLabel = REFERENCE_META[taxResult.referenceId]?.label ?? 'Morat / Murten (FR)';
 
-  const whatsappText = maskSalary
+  const shareCaption = maskSalary
     ? taxResult.annualGap > 0
       ? `À ${taxResult.communeName} vs ${referenceLabel}, l'écart d'impôts annuel me coûte l'équivalent de ${equivalents.plaisir.formattedLabel} (ou ${equivalents.budget.formattedLabel}). Et dans votre commune ? ${shareUrl}`
       : `À ${taxResult.communeName}, mes impôts annuels représentent ${equivalents.plaisir.formattedLabel} (ou ${equivalents.budget.formattedLabel}). Simulez votre commune sur ${shareUrl}`
     : `À ${taxResult.communeName} (${PROFILE_LABELS[taxResult.profile]}, ${formatCHF(taxResult.grossIncome)} brut), l'impôt direct annuel estimé est de ${formatCHF(taxResult.total)}. Simulez votre commune sur ${shareUrl}`;
-
-  // api.whatsapp.com/send?text= reliably opens the contact picker with prefilled text on iOS & Android
-  const whatsappHref = `https://api.whatsapp.com/send?text=${encodeURIComponent(whatsappText)}`;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -692,7 +689,7 @@ export default function ShareCardModal({
         await navigator.share({
           files: [file],
           title: 'Stop Impôts NE — Mon comparatif fiscal',
-          text: whatsappText,
+          text: shareCaption,
         });
       } else {
         triggerBlobDownload(blob);
@@ -846,36 +843,35 @@ export default function ShareCardModal({
 
         {/* Actions */}
         <div className="mt-4 space-y-2">
-          {canNativeShareFile && (
-            <button
-              type="button"
-              disabled={isExporting || !qrDataUrl}
-              onClick={handleNativeShareImage}
-              className="w-full cursor-pointer rounded-lg bg-ne-flag-green px-4 py-2.5 text-center font-display text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {isExporting ? "Préparation de l'image…" : '📲 Partager l’image (Story, WhatsApp, Photos…)'}
-            </button>
-          )}
-
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {canNativeShareFile ? (
+            <>
+              <button
+                type="button"
+                disabled={isExporting || !qrDataUrl}
+                onClick={handleNativeShareImage}
+                className="w-full cursor-pointer rounded-lg bg-ne-flag-green px-3 py-2.5 text-center font-display text-xs font-semibold whitespace-nowrap text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 sm:px-4 sm:text-sm"
+              >
+                {isExporting ? "Préparation de l'image…" : '📲 Partager (WhatsApp, Story, Photos)'}
+              </button>
+              <button
+                type="button"
+                disabled={isExporting || !qrDataUrl}
+                onClick={handleDownloadPng}
+                className="w-full cursor-pointer rounded-lg border border-ne-border bg-ne-bg px-4 py-2 text-center font-display text-xs font-semibold text-ne-muted transition-colors hover:border-ne-text hover:text-ne-text disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
+              >
+                {isExporting ? "Création de l'image…" : !qrDataUrl ? 'Préparation…' : "Télécharger l'image (.png)"}
+              </button>
+            </>
+          ) : (
             <button
               type="button"
               disabled={isExporting || !qrDataUrl}
               onClick={handleDownloadPng}
-              className="cursor-pointer rounded-lg bg-ne-paper-red px-4 py-2.5 text-center font-display text-sm font-semibold text-ne-text transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+              className="w-full cursor-pointer rounded-lg bg-ne-flag-green px-4 py-2.5 text-center font-display text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isExporting ? "Création de l'image…" : !qrDataUrl ? 'Préparation…' : "Télécharger l'image"}
             </button>
-
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-lg border border-ne-flag-green bg-ne-flag-green/20 px-4 py-2.5 text-center font-display text-sm font-semibold text-ne-text transition-colors hover:bg-ne-flag-green/30"
-            >
-              Envoyer le lien WhatsApp
-            </a>
-          </div>
+          )}
         </div>
 
         {exportError && (
