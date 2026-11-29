@@ -1004,7 +1004,7 @@ test('T1-F8-04: Advanced Pilier 3a / Fortune options collapsed by default and ex
   }
 });
 
-test('T1-F8-05: Default / route initializes Neuchâtel, Célibataire, 130000 CHF', async (t) => {
+test('T1-F8-05: Default / route initializes Neuchâtel, Célibataire, 100000 CHF', async (t) => {
   const home = await fetchRoute(baseUrl, '/');
   assert.match(home.body, /Neuch[âa]tel/i);
 
@@ -1024,7 +1024,7 @@ test('T1-F8-05: Default / route initializes Neuchâtel, Célibataire, 130000 CHF
         return { commune: sel?.value, income: Number(range?.value) };
       });
       assert.equal(state.commune, 'neuchatel');
-      assert.equal(state.income, 130000);
+      assert.equal(state.income, 100000);
     } finally {
       await session.close();
     }
@@ -1274,7 +1274,7 @@ test('T1-F10-02: Unchecking "Masquer mon salaire exact" reveals exact income in 
       return { after: dialog.innerText, checkedAfter: maskCb?.checked ?? null };
     });
     assert.equal(res.checkedAfter, false);
-    assert.match(res.after.replace(/['\u2019\s\u00a0\u202f]/g, ''), /130000/);
+    assert.match(res.after.replace(/['\u2019\s\u00a0\u202f]/g, ''), /100000/);
   } finally {
     await session.close();
   }
@@ -1513,7 +1513,7 @@ test('T1-F11-04: Comparer displays 26 cantons with podium medals, Top 5 / Bottom
   }
   const session = await browserDriver.newSession();
   try {
-    // 1. Default 130k single Neuchâtel: ranks 26th/26 cantons -> collapsed Top 5 + Bottom 5, 🥇🥈🥉 medals, and 🤡 Easter egg
+    // 1. Default 100k single Neuchâtel: ranks in bottom 3 of 26 cantons -> collapsed Top 5 + Bottom 5, 🥇🥈🥉 medals, and 🤡 Easter egg
     await session.goto(baseUrl);
     await domSelectTab(session, /comparer/i);
     const defaultCheck = await session.evaluate(() => {
@@ -1676,7 +1676,7 @@ test('T1-F12-03: Receipt displayed sum Part cantonale + Part communale + IFD ===
   const tax = engines.calculateTaxComparison({
     communeSlug: 'neuchatel',
     profile: 'celibataire',
-    grossIncome: 130000,
+    grossIncome: 100000,
     referenceId: 'morat_fr',
     includeLivingCosts: false,
   });
@@ -1738,7 +1738,7 @@ test('T1-F12-05: Changing commune updates Part communale & Total while keeping P
     const neTax = engines.calculateTaxComparison({
       communeSlug: 'neuchatel',
       profile: 'celibataire',
-      grossIncome: 130000,
+      grossIncome: 100000,
       referenceId: 'morat_fr',
       includeLivingCosts: false,
     });
@@ -1746,7 +1746,7 @@ test('T1-F12-05: Changing commune updates Part communale & Total while keeping P
     const cdfTax = engines.calculateTaxComparison({
       communeSlug: 'la-chaux-de-fonds',
       profile: 'celibataire',
-      grossIncome: 130000,
+      grossIncome: 100000,
       referenceId: 'morat_fr',
       includeLivingCosts: false,
     });
@@ -1959,7 +1959,7 @@ test('T1-F15-01: Carte suisse tab colors all 26 SVG cantons (0 greyed-out), rend
 
     assert.equal(info.cantonPaths, 26, `Expected 26 Swiss canton SVG paths, got ${info.cantonPaths}`);
     assert.equal(info.labels, 26, `Expected 26 canton labels on SVG map, got ${info.labels}`);
-    assert.ok(!info.fills.includes('#19202A'), 'Zero cantons may be greyed out on Carte suisse');
+    assert.ok(!info.fills.includes('#19202A') && !info.fills.includes('#2A3442'), 'Zero cantons may be greyed out or slate on Carte suisse');
     assert.ok(!info.fills.includes('#845A35') && !info.fills.includes('#2B6E63'), 'Legacy muddy brown/swamp colors must be absent');
     assert.ok(!/hors panel/i.test(info.text), 'Carte suisse must not show "hors panel"');
     assert.match(info.text, /sur 26 cantons/i);
@@ -1968,18 +1968,19 @@ test('T1-F15-01: Carte suisse tab colors all 26 SVG cantons (0 greyed-out), rend
     assert.match(info.text, /Morat/i);
     assert.match(info.text, /Bienne/i);
 
-    // Verify NE dynamically changes fill color when rank improves (e.g. 50k family -> shifts out of #E13B3B red into green/slate)
-    await session.goto(`${baseUrl}/?c=neuchatel&p=famille_2_enfants&r=50000#carte`);
+    // Verify NE dynamically changes fill color when rank improves (default 100k single = #C8282E dark red -> 50k family + living costs shifts to lighter coral/green)
+    await session.goto(`${baseUrl}/?c=milvignes&p=famille_2_enfants&r=50000#carte`);
     await session.waitFor(140);
+    await domSetLivingCostsToggle(session, true);
     const neFill50k = await session.evaluate(() => {
       const svg = document.querySelector('#panel-detail svg[role="img"]');
       const paths = Array.from(svg?.querySelectorAll('g:first-of-type > path') || []);
-      const nePath = paths.find((p) => /Neuch[âa]tel/i.test(p.querySelector('title')?.textContent || ''));
+      const nePath = paths.find((p) => /Milvignes|Neuch[âa]tel/i.test(p.querySelector('title')?.textContent || ''));
       return (nePath?.getAttribute('fill') || '').toUpperCase();
     });
     assert.ok(
-      ['#15803D', '#1F9D55', '#2A3442'].includes(neFill50k),
-      `Expected NE at 50k family to dynamically shift out of red into green/slate, got ${neFill50k}`,
+      ['#15803D', '#34A866', '#D96B6B'].includes(neFill50k),
+      `Expected NE at 50k family with living costs to dynamically shift out of #C8282E dark red, got ${neFill50k}`,
     );
     assert.equal(session.getRequests().filter((r) => r.isExternal).length, 0, 'External request leaked on Carte suisse');
   } finally {
