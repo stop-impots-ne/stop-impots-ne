@@ -193,7 +193,7 @@ export default function SwissMapTab({
   );
   const neCantonShape = useMemo(() => SWISS_MAP.cantons.find((c) => c.code === 'NE') ?? null, []);
 
-  const inspectedCode = hoveredCode ?? (activeRefRow && activeRefRow.canton !== 'CH' ? activeRefRow.canton : 'FR');
+  const inspectedCode = hoveredCode ?? (activeRefRow && activeRefRow.canton !== 'CH' ? activeRefRow.canton : 'ZH');
   const inspectedCantonShape =
     SWISS_MAP.cantons.find((c) => c.code === inspectedCode) ?? neCantonShape;
   const inspectedMetric = cantonMetrics.get(inspectedCode);

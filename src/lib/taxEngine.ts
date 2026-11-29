@@ -366,7 +366,7 @@ export function calculateTaxComparison(input: TaxComparisonInput): TaxComparison
 
   const referenceId: ReferenceId = REFERENCE_IDS.includes(input.referenceId as ReferenceId)
     ? (input.referenceId as ReferenceId)
-    : 'morat_fr';
+    : 'zurich_zh';
 
   const includeLivingCosts = Boolean(input.includeLivingCosts);
 

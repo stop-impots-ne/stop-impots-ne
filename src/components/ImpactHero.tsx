@@ -65,7 +65,7 @@ export default function ImpactHero({
   formatCHF,
   formatPct,
 }: ImpactHeroProps) {
-  const selectedRefLabel = REFERENCE_META[referenceId]?.label ?? 'Morat / Murten (FR)';
+  const selectedRefLabel = REFERENCE_META[referenceId]?.label ?? 'Zurich (ZH)';
   const gap = taxResult.annualGap;
   const tenYearGap = taxResult.tenYearGap;
   const gapScopeNote = taxResult.includeLivingCosts ? ' (loyer & LAMal inclus)' : '';

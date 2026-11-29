@@ -16,7 +16,7 @@ const CALENDAR_MONTHS = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Ao
 
 export default function CalendarTab({ taxResult }: CalendarTabProps) {
   const freedom = useMemo(() => calculateTaxFreedom(taxResult), [taxResult]);
-  const refLabel = REFERENCE_META[taxResult.referenceId]?.label ?? 'Morat / Murten (FR)';
+  const refLabel = REFERENCE_META[taxResult.referenceId]?.label ?? 'Zurich (ZH)';
 
   return (
     <div className="space-y-6">

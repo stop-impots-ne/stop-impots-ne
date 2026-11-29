@@ -534,7 +534,7 @@ export default function ShareCardModal({
     ? `https://stop-impots-ne.ch/?c=${taxResult.communeSlug}&p=${taxResult.profile}`
     : `https://stop-impots-ne.ch/?c=${taxResult.communeSlug}&p=${taxResult.profile}&r=${taxResult.grossIncome}`;
 
-  const referenceLabel = REFERENCE_META[taxResult.referenceId]?.label ?? 'Morat / Murten (FR)';
+  const referenceLabel = REFERENCE_META[taxResult.referenceId]?.label ?? 'Zurich (ZH)';
 
   const shareCaption = maskSalary
     ? taxResult.annualGap > 0

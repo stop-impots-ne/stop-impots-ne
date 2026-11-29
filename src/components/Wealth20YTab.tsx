@@ -30,7 +30,7 @@ export default function Wealth20YTab({ taxResult, formatCHF }: Wealth20YTabProps
     [taxResult],
   );
 
-  const refLabel = REFERENCE_META[taxResult.referenceId]?.label ?? 'Morat / Murten (FR)';
+  const refLabel = REFERENCE_META[taxResult.referenceId]?.label ?? 'Zurich (ZH)';
 
   return (
     <div className="space-y-4">
