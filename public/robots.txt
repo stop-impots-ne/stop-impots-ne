@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://stop-impots-ne.ch/sitemap.xml
