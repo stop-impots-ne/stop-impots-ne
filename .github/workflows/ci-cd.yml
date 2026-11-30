@@ -1,4 +1,4 @@
-name: CI/CD — Build, E2E, GHCR & Azure Deploy
+name: CI/CD — Build, E2E, GHCR & Azure Static Web Apps
 
 on:
   push:
@@ -50,17 +50,14 @@ jobs:
       - name: Run full 4-tier E2E suite (177 tests, nLPD security gate)
         run: node tests/e2e/run-e2e.mjs --tier=all --strict-browser
 
-  deploy:
-    name: Push GHCR & Update Azure
+  publish-image:
+    name: Push GHCR image
     needs: verify
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
-      id-token: write
-    env:
-      AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
 
     steps:
       - name: Checkout repository
@@ -101,23 +98,58 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
+  deploy-static-site:
+    name: Deploy Azure Static Web Apps
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.AZURE_STATIC_WEB_APP_NAME != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site
+        run: npm run build
+
       - name: Log in to Azure (OIDC)
-        if: vars.AZURE_CONTAINER_APP_NAME != '' && env.AZURE_CLIENT_ID != ''
         uses: azure/login@v3
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-      - name: Update Azure Container App from GHCR image
-        if: vars.AZURE_CONTAINER_APP_NAME != '' && env.AZURE_CLIENT_ID != ''
+      - name: Fetch Static Web Apps deployment token
         env:
-          IMAGE_NAME: ${{ steps.img.outputs.name }}
-          CA_NAME: ${{ vars.AZURE_CONTAINER_APP_NAME }}
-          RG_NAME: ${{ vars.AZURE_RESOURCE_GROUP }}
+          SWA_NAME: ${{ vars.AZURE_STATIC_WEB_APP_NAME }}
+          SWA_RG: ${{ vars.AZURE_RESOURCE_GROUP }}
         run: |
-          IMAGE_TAG="${IMAGE_NAME}:sha-${GITHUB_SHA::7}"
-          az containerapp update \
-            --name "${CA_NAME}" \
-            --resource-group "${RG_NAME}" \
-            --image "${IMAGE_TAG}"
+          TOKEN="$(az staticwebapp secrets list --name "${SWA_NAME}" --resource-group "${SWA_RG}" --query properties.apiKey --output tsv)"
+          if [ -z "${TOKEN}" ]; then
+            echo "Empty Static Web Apps deployment token" >&2
+            exit 1
+          fi
+          echo "::add-mask::${TOKEN}"
+          echo "SWA_DEPLOYMENT_TOKEN=${TOKEN}" >> "$GITHUB_ENV"
+
+      - name: Deploy dist/ to Azure Static Web Apps
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ env.SWA_DEPLOYMENT_TOKEN }}
+          action: upload
+          app_location: dist
+          config_file_location: dist
+          skip_app_build: true
+          skip_api_build: true
+          production_branch: main

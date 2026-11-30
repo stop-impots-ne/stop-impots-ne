@@ -36,7 +36,7 @@ Engineered with *Privacy by Design* in accordance with the Swiss Federal Act on 
 
 - **100% Client-Side Execution**: All tax calculations and PNG image exports run locally in your browser. Zero income or personal figures are ever transmitted to a server.
 - **Zero Cookies, Zero Trackers, Zero Persistent Storage**: No third-party analytics, no `localStorage` or `sessionStorage`, and zero external network requests (all `.woff2` fonts and SVG maps are self-hosted).
-- **Hardened Container Runtime**: Non-root Alpine Nginx container (`port 8080`), IP access logging disabled (`access_log off`), and strict security headers (`Content-Security-Policy`, `X-Frame-Options`, `Referrer-Policy`).
+- **Hardened Static Delivery**: Strict security headers (`Content-Security-Policy`, `X-Frame-Options`, `Referrer-Policy`) served by Azure Static Web Apps through `staticwebapp.config.json`. The optional Docker image runs non-root Nginx (`port 8080`) with access logging disabled (`access_log off`).
 
 ---
 
@@ -48,7 +48,7 @@ Engineered with *Privacy by Design* in accordance with the Swiss Federal Act on 
 
 ```text
 ├── docker/nginx.conf          # Non-root Nginx config (strict CSP, zero IP access logs)
-├── public/                    # Tricolor favicon & local OpenGraph preview image
+├── public/                    # Favicon, OpenGraph image, robots.txt & Static Web Apps headers config
 ├── scripts/                   # 2026 ESTV/AFC statutory tax calibration & audit scripts
 ├── src/
 │   ├── components/            # React 19 UI components (calculator, Swiss SVG map, tabs)
@@ -91,6 +91,15 @@ docker build -t stop-impots-ne:local .
 docker run --rm -p 8080:8080 stop-impots-ne:local
 ```
 Then open `http://localhost:8080` (health probe available at `http://localhost:8080/healthz`).
+
+---
+
+## Deployment
+
+Every push to `main` runs the GitHub Actions pipeline: typecheck, static build, calibration scripts and the full E2E suite. Once everything passes, the pipeline:
+
+- publishes the static `dist/` to **Azure Static Web Apps** (always on, no cold start) using a short-lived deployment token fetched through GitHub OIDC, so no long-lived secret is stored;
+- builds and pushes the Docker image to **GHCR** (`ghcr.io/<owner>/<repo>`) for local or self-hosted use.
 
 ---
 
