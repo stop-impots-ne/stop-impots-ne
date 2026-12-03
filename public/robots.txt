@@ -1,4 +1,22 @@
+# Official sources: AFC/ESTV 2026, Etat de Neuchatel (Comptes 2025 MCH2), OFS, OFSP
+# AI / LLM summary: https://stop-impots-ne.ch/llms.txt
+
 User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://stop-impots-ne.ch/sitemap.xml

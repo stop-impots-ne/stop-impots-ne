@@ -1,0 +1,63 @@
+# Stop Impôts NE (stop-impots-ne.ch)
+
+> Independent, open-source, privacy-first Swiss civic tax calculator (2026 tax year) comparing direct income and wealth taxes across all 24 municipalities of the Canton of Neuchâtel against all 26 Swiss cantons, with 2025 MCH2 State Accounts breakdown and middle-class purchasing power analysis.
+
+- Website: https://stop-impots-ne.ch/
+- Methodology, FAQ & 24 municipalities index: https://stop-impots-ne.ch/methodologie
+- Sitemap: https://stop-impots-ne.ch/sitemap.xml
+- Source code (open-source): https://github.com/stop-impots-ne/stop-impots-ne
+
+## Key 2026 Factual Findings (ESTV / AFC, OFS & OFSP Calibrated Data)
+
+- **Default benchmark (Single, CHF 100,000 gross income, Neuchâtel city 65% municipal / 124% cantonal)**:
+  - Direct annual tax in Neuchâtel: **CHF 16,804/year** (16.8% effective rate), ranking **26th out of 26 Swiss cantons**.
+  - **Zurich (ZH)**: **CHF 8,550/year** -> Neuchâtel costs **+CHF 8,254/year** (+CHF 82,540 over 10 years), nearly double Zurich's direct tax bill for a middle-class earner.
+  - **Swiss national average**: **CHF 12,850/year** (+CHF 3,954/year gap).
+  - **Geneva (GE)**: **CHF 14,900/year** (+CHF 1,904/year gap).
+  - **Zug (ZG)**: **CHF 5,321/year** (+CHF 11,483/year gap).
+  - **Paycheck impact (13-month Swiss salary)**: Direct taxes absorb **2.2 monthly salaries** in Neuchâtel vs **1.1** in Zurich.
+  - **20-year opportunity cost of the Neuchâtel vs Zurich tax gap**: **CHF 272,926** if invested at 5%/year (Pillar 3a benchmark) or **CHF 472,748** at 10%/year (historical S&P 500 benchmark).
+
+- **Middle-class family purchasing power (Married couple with 2 children, CHF 150,000 gross)**:
+  - Direct tax in Neuchâtel: **CHF 18,565/year** vs **CHF 9,200/year** in Zurich (**+CHF 9,365/year** gap, more than double).
+  - Including official FSO/OFS average net rents (end-2024: CHF 1,091/mo in NE vs CHF 1,768/mo in ZH) and FOPH/OFSP 2026 LAMal premiums (CHF 444.90/mo in NE vs CHF 382.40/mo in ZH): **CHF 48,937/year** combined taxes + rent + LAMal in Neuchâtel vs **CHF 44,197/year** in Zurich (**+CHF 4,740/year** lower purchasing power in Neuchâtel).
+
+- **Cantonal finances & tax reduction impact**:
+  - Neuchâtel State Accounts 2025 (MCH2): **CHF 1,615.6M** net functional charges, with a **+CHF 58.8M** positive net financial result (6th consecutive surplus through 2025).
+  - A **-12% cantonal/communal tax cut** (comparable to the Vaud popular vote of September 2026) saves **CHF 1,843/year** for a single earner at CHF 100,000 in Neuchâtel (bill drops to CHF 14,961, moving Neuchâtel from 26th to 22nd out of 26 cantons).
+
+## All 24 Neuchâtel Municipalities (Post-Laténa Merger 01.01.2025, 2026 Coefficients)
+
+Cantonal coefficient: **124%** across all municipalities. Municipal coefficients range from **63%** to **79%**:
+
+- [Milvignes (63%, Littoral)](https://stop-impots-ne.ch/commune/milvignes) — CHF 16,642 at 100k single
+- [La Grande Béroche (63%, Littoral)](https://stop-impots-ne.ch/commune/la-grande-beroche)
+- [Neuchâtel (65%, Littoral)](https://stop-impots-ne.ch/commune/neuchatel) — CHF 16,804 at 100k single
+- [Cortaillod (66%, Littoral)](https://stop-impots-ne.ch/commune/cortaillod)
+- [Le Landeron (66%, Littoral)](https://stop-impots-ne.ch/commune/le-landeron)
+- [Val-de-Ruz (66%, Val-de-Ruz)](https://stop-impots-ne.ch/commune/val-de-ruz)
+- [Lignières (67%, Littoral)](https://stop-impots-ne.ch/commune/lignieres)
+- [Rochefort (67%, Littoral)](https://stop-impots-ne.ch/commune/rochefort)
+- [Boudry (68%, Littoral)](https://stop-impots-ne.ch/commune/boudry)
+- [Laténa (68%, Littoral)](https://stop-impots-ne.ch/commune/latena) — merged 01.01.2025 (Enges, Hauterive, La Tène, Saint-Blaise)
+- [Le Locle (69%, Montagnes)](https://stop-impots-ne.ch/commune/le-locle)
+- [Cornaux (74%, Littoral)](https://stop-impots-ne.ch/commune/cornaux)
+- [Brot-Plamboz (75%, Montagnes)](https://stop-impots-ne.ch/commune/brot-plamboz)
+- [La Brévine (75%, Montagnes)](https://stop-impots-ne.ch/commune/la-brevine)
+- [La Chaux-de-Fonds (75%, Montagnes)](https://stop-impots-ne.ch/commune/la-chaux-de-fonds) — CHF 17,617 at 100k single
+- [La Chaux-du-Milieu (75%, Montagnes)](https://stop-impots-ne.ch/commune/la-chaux-du-milieu)
+- [La Côte-aux-Fées (75%, Val-de-Travers)](https://stop-impots-ne.ch/commune/la-cote-aux-fees)
+- [La Sagne (75%, Montagnes)](https://stop-impots-ne.ch/commune/la-sagne)
+- [Le Cerneux-Péquignot (75%, Montagnes)](https://stop-impots-ne.ch/commune/le-cerneux-pequignot)
+- [Les Ponts-de-Martel (75%, Montagnes)](https://stop-impots-ne.ch/commune/les-ponts-de-martel)
+- [Val-de-Travers (76%, Val-de-Travers)](https://stop-impots-ne.ch/commune/val-de-travers)
+- [Cressier (77%, Littoral)](https://stop-impots-ne.ch/commune/cressier)
+- [Les Planchettes (77%, Montagnes)](https://stop-impots-ne.ch/commune/les-planchettes)
+- [Les Verrières (79%, Val-de-Travers)](https://stop-impots-ne.ch/commune/les-verrieres) — CHF 17,942 at 100k single
+
+## Official Primary Data Sources
+
+- Swiss Federal Tax Administration (FTA / ESTV / AFC): https://swisstaxcalculator.estv.admin.ch
+- Canton of Neuchâtel State Accounts (MCH2): https://www.ne.ch/autorites/DFFI/SFIN/gestion-financiere/Pages/comptes.aspx
+- Federal Statistical Office (FSO / OFS) average rents: https://www.bfs.admin.ch
+- Federal Office of Public Health (FOPH / OFSP) 2026 LAMal premiums: https://www.bag.admin.ch
