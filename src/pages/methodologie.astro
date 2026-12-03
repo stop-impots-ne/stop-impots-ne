@@ -1,11 +1,70 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import communesRaw from '../data/communes-ne.json';
+import type { CommuneEntry } from '../lib/taxEngine';
+
+const communes = [...(communesRaw as CommuneEntry[])].sort((a, b) => a.coeff - b.coeff || a.name.localeCompare(b.name, 'fr-CH'));
+
+const faqItems = [
+  {
+    q: 'Quel est l’écart d’impôts entre Neuchâtel et Zurich pour la classe moyenne en 2026 ?',
+    a: "Selon les barèmes calibrés 2026 (AFC/ESTV), une personne seule gagnant 100'000 CHF brut paie 16'804 CHF/an d'impôt direct à Neuchâtel (16,8 % du salaire brut, 26e canton sur 26) contre 8'550 CHF/an à Zurich — soit +8'254 CHF/an (+82'540 CHF sur 10 ans), près du double. Pour une famille avec 2 enfants à 150'000 CHF brut, l'impôt direct atteint 18'565 CHF/an à Neuchâtel contre 9'200 CHF/an à Zurich (+9'365 CHF/an).",
+  },
+  {
+    q: 'Les loyers plus bas à Neuchâtel compensent-ils vraiment la fiscalité face aux cantons alémaniques ?',
+    a: "Pas dès les revenus moyens. D'après les loyers nets moyens OFS (fin 2024 : 1'091 CHF/mois à Neuchâtel vs 1'768 CHF à Zurich) et les primes moyennes LAMal 2026 OFSP (444,90 CHF/mois à Neuchâtel vs 382,40 CHF à Zurich), le total cumulé impôts + loyer + LAMal d'un célibataire à 100'000 CHF atteint 36'760 CHF/an à Neuchâtel contre 35'182 CHF/an à Zurich (+1'578 CHF/an). Pour une famille à 150'000 CHF, l'écart net de pouvoir d'achat grimpe à +4'740 CHF/an en défaveur de Neuchâtel.",
+  },
+  {
+    q: 'Quel est l’impact sur l’épargne et le patrimoine à long terme ?',
+    a: "À 100'000 CHF brut, la fiscalité directe absorbe 2,2 salaires mensuels (sur 13 salaires) à Neuchâtel contre 1,1 à Zurich. Placé sur 20 ans dans un 3e pilier à 5 %/an, le surcoût fiscal annuel Neuchâtel vs Zurich (+8'254 CHF/an) représente un capital potentiel de 272'926 CHF (et 472'748 CHF à 10 %/an).",
+  },
+  {
+    q: 'Que changerait une baisse d’impôts cantonale et communale de 12 % (modèle vaudois 2026) ?',
+    a: "Les Comptes 2025 de l'État de Neuchâtel dégagent un résultat financier net positif de +58,8 M CHF. Une baisse linéaire de 12 % sur le barème cantonal et communal (comparable à la baisse votée dans le canton de Vaud en septembre 2026) économiserait 1'843 CHF/an à un célibataire gagnant 100'000 CHF à Neuchâtel, ramenant la facture de 16'804 CHF à 14'961 CHF et faisant remonter Neuchâtel du 26e au 22e rang sur 26 cantons.",
+  },
+  {
+    q: 'Quelle commune neuchâteloise a les impôts les plus bas et les plus élevés en 2026 ?',
+    a: "Toutes les 24 communes partagent le coefficient cantonal de 124 %. Les coefficients communaux varient de 63 % à Milvignes et La Grande Béroche (16'642 CHF à 100'000 CHF célibataire) jusqu'à 75 % à La Chaux-de-Fonds (17'617 CHF) et 79 % aux Verrières (17'942 CHF).",
+  },
+];
+
+const methodologieJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'Barèmes fiscaux 2026 — 24 communes de Neuchâtel & 26 cantons suisses',
+    description:
+      'Données fiscales calibrées AFC/ESTV 2026 pour les 24 communes post-Laténa du canton de Neuchâtel, comparatif intercantonal des 26 cantons, loyers OFS, primes LAMal OFSP 2026 et ventilation MCH2 des Comptes 2025.',
+    url: 'https://stop-impots-ne.ch/methodologie',
+    license: 'https://opensource.org/licenses/MIT',
+    creator: {
+      '@type': 'Organization',
+      name: 'Stop Impôts NE',
+      url: 'https://stop-impots-ne.ch',
+    },
+    temporalCoverage: '2025/2026',
+    spatialCoverage: 'Canton of Neuchâtel, Switzerland',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  },
+];
 ---
 
 <BaseLayout
-  title="Méthodologie & sources officielles — Stop Impôts NE (stop-impots-ne.ch)"
-  description="Sources officielles (AFC/ESTV, État de Neuchâtel, OFS, OFSP), hypothèses de calcul 2026, répartition MCH2 Comptes 2025 et conformité nLPD."
+  title="Méthodologie, FAQ fiscale 2026 & sources officielles — Stop Impôts NE"
+  description="Sources officielles (AFC/ESTV, État de Neuchâtel, OFS, OFSP), écarts chiffrés face aux cantons alémaniques pour la classe moyenne, FAQ 2026 et index des 24 communes neuchâteloises."
   canonicalPath="/methodologie"
+  extraJsonLd={methodologieJsonLd}
 >
   <article class="mx-auto max-w-4xl space-y-8 px-4 py-6 sm:px-6 sm:py-10">
     <header class="space-y-3 border-b border-ne-border pb-6">
@@ -132,6 +191,101 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <strong class="text-ne-text">Polices et export PNG locaux :</strong> les polices sont embarquées localement (<code class="font-mono text-xs text-ne-text">@fontsource</code>) et les cartes PNG ainsi que les QR codes sont générés directement dans le navigateur sans requête externe, conformément à la <strong class="text-ne-text">nLPD</strong>.
         </li>
       </ul>
+    </section>
+
+    <section class="space-y-4 rounded-xl border border-ne-border bg-ne-surface p-5">
+      <div>
+        <p class="horology-label">Pouvoir d&apos;achat &amp; repères statistiques 2026</p>
+        <h2 class="mt-1 font-display text-xl font-semibold text-ne-text">
+          4. Questions fréquentes &amp; comparaison intercantonale
+        </h2>
+      </div>
+
+      <div class="overflow-x-auto rounded-lg border border-ne-border bg-ne-bg/60">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="border-b border-ne-border bg-ne-surface text-[11px] uppercase tracking-wider text-ne-muted">
+            <tr>
+              <th class="px-3 py-2.5">Profil 2026</th>
+              <th class="px-3 py-2.5 text-right">Neuchâtel (65 %)</th>
+              <th class="px-3 py-2.5 text-right">Zurich (ZH)</th>
+              <th class="px-3 py-2.5 text-right">Zoug (ZG)</th>
+              <th class="px-3 py-2.5 text-right">Écart NE vs ZH</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-ne-border font-mono tabular-nums">
+            <tr>
+              <td class="px-3 py-2.5 font-sans text-ne-text">Célibataire · 100&apos;000 CHF (impôts seuls)</td>
+              <td class="px-3 py-2.5 text-right font-semibold text-ne-red">16&apos;804 CHF</td>
+              <td class="px-3 py-2.5 text-right text-ne-green">8&apos;550 CHF</td>
+              <td class="px-3 py-2.5 text-right text-ne-green">5&apos;321 CHF</td>
+              <td class="px-3 py-2.5 text-right font-semibold text-ne-red">+8&apos;254 CHF/an</td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-sans text-ne-text">Célibataire · 100&apos;000 CHF (avec loyer OFS + LAMal)</td>
+              <td class="px-3 py-2.5 text-right font-semibold text-ne-red">36&apos;760 CHF</td>
+              <td class="px-3 py-2.5 text-right text-ne-green">35&apos;182 CHF</td>
+              <td class="px-3 py-2.5 text-right text-ne-green">33&apos;533 CHF</td>
+              <td class="px-3 py-2.5 text-right font-semibold text-ne-red">+1&apos;578 CHF/an</td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-sans text-ne-text">Famille 2 enfants · 150&apos;000 CHF (impôts seuls)</td>
+              <td class="px-3 py-2.5 text-right font-semibold text-ne-red">18&apos;565 CHF</td>
+              <td class="px-3 py-2.5 text-right text-ne-green">9&apos;200 CHF</td>
+              <td class="px-3 py-2.5 text-right text-ne-green">3&apos;750 CHF</td>
+              <td class="px-3 py-2.5 text-right font-semibold text-ne-red">+9&apos;365 CHF/an</td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2.5 font-sans text-ne-text">Famille 2 enfants · 150&apos;000 CHF (avec loyer OFS + LAMal)</td>
+              <td class="px-3 py-2.5 text-right font-semibold text-ne-red">48&apos;937 CHF</td>
+              <td class="px-3 py-2.5 text-right text-ne-green">44&apos;197 CHF</td>
+              <td class="px-3 py-2.5 text-right text-ne-muted">—</td>
+              <td class="px-3 py-2.5 text-right font-semibold text-ne-red">+4&apos;740 CHF/an</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="space-y-3 pt-1">
+        {faqItems.map((item) => (
+          <details class="rounded-lg border border-ne-border bg-ne-bg/50 px-4 py-3" open>
+            <summary class="cursor-pointer font-display text-sm font-semibold text-ne-text">
+              {item.q}
+            </summary>
+            <p class="mt-2 text-xs leading-relaxed text-ne-muted sm:text-sm">
+              {item.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="space-y-4 rounded-xl border border-ne-border bg-ne-surface p-5">
+      <div>
+        <p class="horology-label">Calculateurs locaux (24 communes post-Laténa 01.01.2025)</p>
+        <h2 class="mt-1 font-display text-xl font-semibold text-ne-text">
+          5. Les 24 communes neuchâteloises : coefficients 2026
+        </h2>
+        <p class="mt-1 text-xs text-ne-muted">
+          Coefficient cantonal unique de <strong class="font-mono text-ne-text">124 %</strong> complété par le coefficient communal ci-dessous :
+        </p>
+      </div>
+
+      <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {communes.map((c) => (
+          <a
+            href={`/commune/${c.slug}`}
+            class="flex items-center justify-between rounded-lg border border-ne-border bg-ne-bg/60 px-3 py-2 text-xs transition-colors hover:border-ne-flag-green"
+          >
+            <span class="min-w-0 truncate font-medium text-ne-text">
+              {c.name}
+              <span class="ml-1.5 text-[11px] text-ne-muted">({c.region})</span>
+            </span>
+            <span class="ml-2 shrink-0 font-mono font-semibold text-ne-green tabular-nums">
+              {c.coeff} %
+            </span>
+          </a>
+        ))}
+      </div>
     </section>
   </article>
 </BaseLayout>

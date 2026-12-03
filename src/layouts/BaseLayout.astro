@@ -5,12 +5,40 @@ interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
+  extraJsonLd?: Record<string, unknown>[];
 }
 
-const { title, description, canonicalPath = '/' } = Astro.props;
+const { title, description, canonicalPath = '/', extraJsonLd = [] } = Astro.props;
 const siteBase = Astro.site ?? new URL('https://stop-impots-ne.ch');
 const canonicalUrl = new URL(canonicalPath, siteBase).toString();
 const ogImageUrl = new URL('/og-default.png', siteBase).toString();
+
+const baseJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Stop Impôts NE',
+    url: canonicalUrl,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'All',
+    inLanguage: 'fr-CH',
+    isAccessibleForFree: true,
+    description,
+    creator: {
+      '@type': 'Organization',
+      name: 'Stop Impôts NE',
+      url: 'https://stop-impots-ne.ch',
+      sameAs: 'https://github.com/stop-impots-ne/stop-impots-ne',
+    },
+    citation: [
+      'https://swisstaxcalculator.estv.admin.ch',
+      'https://www.ne.ch/autorites/DFFI/SFIN/gestion-financiere/Pages/comptes.aspx',
+      'https://www.bfs.admin.ch',
+      'https://www.bag.admin.ch',
+    ],
+  },
+  ...extraJsonLd,
+];
 ---
 
 <!doctype html>
@@ -35,6 +63,7 @@ const ogImageUrl = new URL('/og-default.png', siteBase).toString();
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify(baseJsonLd)} />
   </head>
   <body class="flex min-h-screen flex-col overflow-x-hidden bg-ne-bg font-sans text-ne-text antialiased">
     <div class="ne-tricolor-stripe shrink-0" aria-hidden="true"></div>
