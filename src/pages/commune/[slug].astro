@@ -18,7 +18,7 @@ interface Props {
 
 const { commune } = Astro.props;
 const isLatena = commune.slug === 'latena';
-const title = `Stop Impôts NE — Impôts à ${commune.name} (${commune.coeff} %) | stop-impots-ne.ch`;
+const title = `Impôts à ${commune.name} (${commune.coeff} %) — Stop Impôts NE`;
 const description = isLatena
   ? `Calculateur fiscal 2026 pour Laténa (NE, commune fusionnée au 01.01.2025, coefficient communal ${commune.coeff} %, ${commune.region}) : impôt direct, comparaison intercantonale et ticket MCH2.`
   : `Calculateur fiscal 2026 pour ${commune.name} (NE, coefficient communal ${commune.coeff} %, ${commune.region}) : charge fiscale estimée, comparaison intercantonale et répartition MCH2.`;
