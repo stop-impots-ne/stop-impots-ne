@@ -4,6 +4,29 @@ import livingCostsRaw from '../data/living-costs-2026.json';
 
 export type TaxProfile = 'celibataire' | 'marie' | 'famille_2_enfants';
 
+export type LppAgeBracket = 'under_25' | '25_34' | '35_44' | '45_54' | '55_65';
+
+export interface LppAgeOption {
+  id: LppAgeBracket;
+  label: string;
+  rateLabel: string;
+  employeeRate: number;
+}
+
+// Statutory minimum LPP employee savings contribution rates (~50% of coordinated salary credits)
+export const LPP_AGE_OPTIONS: ReadonlyArray<LppAgeOption> = [
+  { id: 'under_25', label: '< 25 ans', rateLabel: '0 %', employeeRate: 0 },
+  { id: '25_34', label: '25–34 ans', rateLabel: '3,5 %', employeeRate: 0.035 },
+  { id: '35_44', label: '35–44 ans', rateLabel: '5,0 %', employeeRate: 0.05 },
+  { id: '45_54', label: '45–54 ans', rateLabel: '7,25 %', employeeRate: 0.0725 },
+  { id: '55_65', label: '55–65 ans', rateLabel: '9,0 %', employeeRate: 0.09 },
+];
+
+export const DEFAULT_LPP_AGE_BRACKET: LppAgeBracket = '45_54';
+const LPP_RATE_BY_BRACKET = new Map<LppAgeBracket, number>(
+  LPP_AGE_OPTIONS.map((opt) => [opt.id, opt.employeeRate]),
+);
+
 export type ReferenceId =
   | 'delemont_ju'
   | 'lausanne_vd'
@@ -51,6 +74,8 @@ export interface TaxComparisonInput {
   grossIncome: number;
   pilier3a?: number;
   wealth?: number;
+  ageBracket?: LppAgeBracket;
+  extraDeductions?: number;
   referenceId?: string;
   includeLivingCosts?: boolean;
 }
@@ -82,6 +107,8 @@ export interface TaxComparisonResult {
   grossIncome: number;
   pilier3a: number;
   wealth: number;
+  ageBracket: LppAgeBracket;
+  extraDeductions: number;
   referenceId: ReferenceId;
   includeLivingCosts: boolean;
   partCantonale: number;
@@ -317,16 +344,42 @@ function interpolateReference(
   effectiveGross: number,
   refId: ReferenceId,
 ): { icc: number; ifd: number } {
-  const clamped = Math.min(250000, Math.max(40000, effectiveGross));
-  for (let i = 0; i < points.length; i++) {
-    if (clamped <= points[i].grossIncome) {
-      if (i === 0) {
-        const ref = points[0].references[refId];
-        return { icc: ref.icc, ifd: ref.ifd };
-      }
+  const firstPt = points[0];
+  if (effectiveGross <= firstPt.grossIncome) {
+    // Smooth proportional ramp toward zero below the 40k grid anchor when large deductions apply
+    const scale = Math.max(0, (effectiveGross - 12000) / (firstPt.grossIncome - 12000));
+    const firstRef = firstPt.references[refId];
+    return {
+      icc: firstRef.icc * scale,
+      ifd: firstRef.ifd * scale,
+    };
+  }
+
+  const lastIdx = points.length - 1;
+  const lastPt = points[lastIdx];
+  if (effectiveGross >= lastPt.grossIncome) {
+    if (effectiveGross === lastPt.grossIncome || lastIdx < 1) {
+      const ref = lastPt.references[refId];
+      return { icc: ref.icc, ifd: ref.ifd };
+    }
+    const prevPt = points[lastIdx - 1];
+    const span = lastPt.grossIncome - prevPt.grossIncome;
+    const prevRef = prevPt.references[refId];
+    const lastRef = lastPt.references[refId];
+    const iccSlope = (lastRef.icc - prevRef.icc) / span;
+    const ifdSlope = (lastRef.ifd - prevRef.ifd) / span;
+    const extra = Math.min(30000, effectiveGross - lastPt.grossIncome);
+    return {
+      icc: lastRef.icc + extra * iccSlope,
+      ifd: lastRef.ifd + extra * ifdSlope,
+    };
+  }
+
+  for (let i = 1; i < points.length; i++) {
+    if (effectiveGross <= points[i].grossIncome) {
       const lo = points[i - 1];
       const hi = points[i];
-      const t = (clamped - lo.grossIncome) / (hi.grossIncome - lo.grossIncome);
+      const t = (effectiveGross - lo.grossIncome) / (hi.grossIncome - lo.grossIncome);
       const loRef = lo.references[refId];
       const hiRef = hi.references[refId];
       return {
@@ -335,7 +388,7 @@ function interpolateReference(
       };
     }
   }
-  const last = points[points.length - 1].references[refId];
+  const last = lastPt.references[refId];
   return { icc: last.icc, ifd: last.ifd };
 }
 
@@ -364,6 +417,17 @@ export function calculateTaxComparison(input: TaxComparisonInput): TaxComparison
   const rawWealth = input.wealth === undefined ? 0 : Number(input.wealth);
   const wealth = Number.isFinite(rawWealth) ? Math.max(0, rawWealth) : 0;
 
+  const ageBracket: LppAgeBracket =
+    typeof input.ageBracket === 'string' && LPP_RATE_BY_BRACKET.has(input.ageBracket as LppAgeBracket)
+      ? (input.ageBracket as LppAgeBracket)
+      : DEFAULT_LPP_AGE_BRACKET;
+  const lppRate = LPP_RATE_BY_BRACKET.get(ageBracket) ?? 0.0725;
+
+  const rawExtraDed = input.extraDeductions === undefined ? 0 : Number(input.extraDeductions);
+  const extraDeductions = Number.isFinite(rawExtraDed)
+    ? Math.min(150000, Math.max(0, rawExtraDed))
+    : 0;
+
   const referenceId: ReferenceId = REFERENCE_IDS.includes(input.referenceId as ReferenceId)
     ? (input.referenceId as ReferenceId)
     : 'zurich_zh';
@@ -372,7 +436,10 @@ export function calculateTaxComparison(input: TaxComparisonInput): TaxComparison
 
   // Statutory NE 2026 income & wealth calculation
   const avsAc = grossIncome * 0.053 + Math.min(grossIncome, 148200) * 0.011;
-  const lpp = Math.max(0, grossIncome - 26460) * 0.0725;
+  const coordinatedSalary = Math.max(0, grossIncome - 26460);
+  const lppBaseline = coordinatedSalary * 0.0725;
+  const lpp = coordinatedSalary * lppRate;
+  const lppDelta = lpp - lppBaseline;
   const netSalary = grossIncome - avsAc - lpp;
 
   const isMarried = profile !== 'celibataire';
@@ -385,7 +452,7 @@ export function calculateTaxComparison(input: TaxComparisonInput): TaxComparison
   const neChildDed = children * 6700;
   const neTaxableIncome = Math.max(
     0,
-    netSalary - proPct - transportMeals - neInsurance - neChildDed - pilier3a,
+    netSalary - proPct - transportMeals - neInsurance - neChildDed - pilier3a - extraDeductions,
   );
 
   const neBaseIncome = isMarried
@@ -404,7 +471,7 @@ export function calculateTaxComparison(input: TaxComparisonInput): TaxComparison
   const ifdChildDed = children * 6800;
   const ifdTaxableIncome = Math.max(
     0,
-    netSalary - proPct - transportMeals - ifdInsurance - ifdMarriedDed - ifdChildDed - pilier3a,
+    netSalary - proPct - transportMeals - ifdInsurance - ifdMarriedDed - ifdChildDed - pilier3a - extraDeductions,
   );
   const ifd = Math.round(computeIfd2026(ifdTaxableIncome, isMarried, children));
   const total = icc + ifd;
@@ -436,7 +503,7 @@ export function calculateTaxComparison(input: TaxComparisonInput): TaxComparison
   ];
 
   const profilePoints = taxGrid.profiles[profile].points;
-  const effectiveGrossForRefs = Math.max(40000, grossIncome - pilier3a);
+  const effectiveGrossForRefs = Math.max(0, grossIncome - pilier3a - extraDeductions - lppDelta);
 
   for (const refId of REFERENCE_IDS) {
     const meta = taxGrid.referenceMeta[refId];
@@ -495,6 +562,8 @@ export function calculateTaxComparison(input: TaxComparisonInput): TaxComparison
     grossIncome,
     pilier3a,
     wealth,
+    ageBracket,
+    extraDeductions,
     referenceId,
     includeLivingCosts,
     partCantonale,

@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import type { CommuneEntry, TaxProfile } from '../lib/taxEngine';
+import {
+  LPP_AGE_OPTIONS,
+  type CommuneEntry,
+  type LppAgeBracket,
+  type TaxProfile,
+} from '../lib/taxEngine';
 
 interface CalculatorControlsProps {
   communes: CommuneEntry[];
@@ -13,6 +18,10 @@ interface CalculatorControlsProps {
   onPilier3aChange: (val: number) => void;
   wealth: number;
   onWealthChange: (val: number) => void;
+  ageBracket: LppAgeBracket;
+  onAgeBracketChange: (val: LppAgeBracket) => void;
+  extraDeductions: number;
+  onExtraDeductionsChange: (val: number) => void;
 }
 
 const PROFILE_OPTIONS: { id: TaxProfile; label: string }[] = [
@@ -51,14 +60,22 @@ export default function CalculatorControls({
   onPilier3aChange,
   wealth,
   onWealthChange,
+  ageBracket,
+  onAgeBracketChange,
+  extraDeductions,
+  onExtraDeductionsChange,
 }: CalculatorControlsProps) {
   const [draftIncome, setDraftIncome] = useState<string>(() => formatSwissIntInput(grossIncome));
   const [advOpen, setAdvOpen] = useState<boolean>(false);
   const [draft3a, setDraft3a] = useState<string>(pilier3a > 0 ? String(pilier3a) : '0');
   const [draftWealth, setDraftWealth] = useState<string>(wealth > 0 ? String(wealth) : '0');
+  const [draftExtraDed, setDraftExtraDed] = useState<string>(
+    extraDeductions > 0 ? String(extraDeductions) : '0',
+  );
   const isIncomeFocusedRef = useRef<boolean>(false);
   const is3aFocusedRef = useRef<boolean>(false);
   const isWealthFocusedRef = useRef<boolean>(false);
+  const isExtraDedFocusedRef = useRef<boolean>(false);
 
   useEffect(() => {
     if (!isIncomeFocusedRef.current) {
@@ -77,6 +94,12 @@ export default function CalculatorControls({
       setDraftWealth(String(wealth));
     }
   }, [wealth]);
+
+  useEffect(() => {
+    if (!isExtraDedFocusedRef.current) {
+      setDraftExtraDed(String(extraDeductions));
+    }
+  }, [extraDeductions]);
 
   const handleIncomeDraftChange = (raw: string) => {
     setDraftIncome(raw);
@@ -139,6 +162,25 @@ export default function CalculatorControls({
     const clamped = Number.isFinite(parsed) ? Math.max(0, Math.round(parsed)) : 0;
     onWealthChange(clamped);
     setDraftWealth(String(clamped));
+  };
+
+  const handleExtraDedChange = (raw: string) => {
+    setDraftExtraDed(raw);
+    if (raw.trim() === '') {
+      onExtraDeductionsChange(0);
+      return;
+    }
+    const parsed = Number(raw);
+    if (Number.isFinite(parsed)) {
+      onExtraDeductionsChange(Math.min(150000, Math.max(0, Math.round(parsed))));
+    }
+  };
+
+  const handleExtraDedBlur = () => {
+    const parsed = Number(draftExtraDed);
+    const clamped = Number.isFinite(parsed) ? Math.min(150000, Math.max(0, Math.round(parsed))) : 0;
+    onExtraDeductionsChange(clamped);
+    setDraftExtraDed(String(clamped));
   };
 
   return (
@@ -260,14 +302,14 @@ export default function CalculatorControls({
             onClick={() => setAdvOpen((prev) => !prev)}
             className="flex w-full cursor-pointer items-center justify-between py-1 text-left text-xs font-medium text-ne-muted transition-colors hover:text-ne-text"
           >
-            <span>Options avancées (3e pilier &amp; fortune)</span>
+            <span>Options avancées (LPP, 3e pilier, déductions, fortune)</span>
             <span className="font-mono text-ne-green">{advOpen ? '−' : '+'}</span>
           </button>
 
           {advOpen && (
             <div id="advanced-options-panel" className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="flex min-w-0 flex-col justify-between gap-1">
-                <label htmlFor="pilier3a-input" className="block text-xs text-ne-muted">
+              <div className="flex min-w-0 flex-col gap-1">
+                <label htmlFor="pilier3a-input" className="block truncate text-xs text-ne-muted">
                   Pilier 3a (max 7&apos;258 CHF)
                 </label>
                 <input
@@ -290,9 +332,9 @@ export default function CalculatorControls({
                 />
               </div>
 
-              <div className="flex min-w-0 flex-col justify-between gap-1">
-                <label htmlFor="fortune-input" className="block text-xs text-ne-muted">
-                  Fortune nette (franchise 50&apos;000 CHF)
+              <div className="flex min-w-0 flex-col gap-1">
+                <label htmlFor="fortune-input" className="block truncate text-xs text-ne-muted">
+                  Fortune (dès 50&apos;000 CHF)
                 </label>
                 <input
                   id="fortune-input"
@@ -312,6 +354,53 @@ export default function CalculatorControls({
                   className="h-9 w-full rounded-lg border border-ne-border bg-ne-bg px-2.5 font-mono text-sm text-ne-text tabular-nums focus:border-ne-flag-green focus:outline-none"
                 />
               </div>
+
+              <div className="flex min-w-0 flex-col gap-1">
+                <label htmlFor="age-bracket-select" className="block truncate text-xs text-ne-muted">
+                  Tranche d&apos;âge (LPP)
+                </label>
+                <select
+                  id="age-bracket-select"
+                  aria-label="Tranche d'âge (LPP)"
+                  value={ageBracket}
+                  onChange={(e) => onAgeBracketChange(e.target.value as LppAgeBracket)}
+                  className="h-9 w-full min-w-0 truncate rounded-lg border border-ne-border bg-ne-bg px-2.5 text-xs font-medium text-ne-text focus:border-ne-flag-green focus:outline-none"
+                >
+                  {LPP_AGE_OPTIONS.map((opt) => (
+                    <option key={opt.id} value={opt.id}>
+                      {opt.label} ({opt.rateLabel})
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="flex min-w-0 flex-col gap-1">
+                <label htmlFor="extra-deductions-input" className="block truncate text-xs text-ne-muted">
+                  Autres déductions (CHF)
+                </label>
+                <input
+                  id="extra-deductions-input"
+                  type="number"
+                  min={0}
+                  max={150000}
+                  step={500}
+                  aria-label="Autres déductions (CHF)"
+                  value={draftExtraDed}
+                  onFocus={() => {
+                    isExtraDedFocusedRef.current = true;
+                  }}
+                  onChange={(e) => handleExtraDedChange(e.target.value)}
+                  onBlur={() => {
+                    isExtraDedFocusedRef.current = false;
+                    handleExtraDedBlur();
+                  }}
+                  className="h-9 w-full rounded-lg border border-ne-border bg-ne-bg px-2.5 font-mono text-sm text-ne-text tabular-nums focus:border-ne-flag-green focus:outline-none"
+                />
+              </div>
+
+              <p className="text-[10px] leading-snug text-ne-muted sm:col-span-2">
+                Autres déductions : trajet effectif, garde d&apos;enfants, rachat 2e pilier, intérêts, dons.
+              </p>
             </div>
           )}
         </div>

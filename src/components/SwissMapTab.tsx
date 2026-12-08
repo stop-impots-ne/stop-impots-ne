@@ -96,17 +96,41 @@ const BORDER_NEIGHBORS_20MIN: readonly BorderNeighborSpec[] = [
 ];
 
 /**
- * Pure 4-tier green-to-red fiscal color scale across all 26 cantons (zero grey tier):
- * - 1st..7th: deep forest green (#15803D — lowest taxes in Switzerland)
- * - 8th..13th: clear sage green (#34A866 — below-median Swiss tax burden)
- * - 14th..19th: soft coral red (#D96B6B — above-median Swiss tax burden)
- * - 20th..26th: vivid crimson red (#C8282E — highest tax cantons in Switzerland)
+ * Continuous diverging choropleth gradient across all 26 cantons, interpolated linearly
+ * between the lowest and highest comparable annual bills (teal -> mint -> warm cream -> amber -> brick -> crimson).
  */
-function getRankChoroplethFill(rank: number): string {
-  if (rank >= 20) return '#C8282E';
-  if (rank >= 14) return '#D96B6B';
-  if (rank >= 8) return '#34A866';
-  return '#15803D';
+const MAP_GRADIENT_STOPS: ReadonlyArray<{ t: number; rgb: [number, number, number] }> = [
+  { t: 0.0, rgb: [13, 124, 102] },   // #0D7C66 deep emerald teal (lowest)
+  { t: 0.2, rgb: [109, 194, 150] },  // #6DC296 soft mint green
+  { t: 0.4, rgb: [242, 226, 164] },  // #F2E2A4 warm cream yellow
+  { t: 0.6, rgb: [237, 155, 74] },   // #ED9B4A warm amber orange
+  { t: 0.8, rgb: [209, 72, 40] },    // #D14828 terracotta red
+  { t: 1.0, rgb: [143, 22, 22] },    // #8F1616 deep crimson (highest)
+];
+
+function toHexByte(n: number): string {
+  return Math.max(0, Math.min(255, Math.round(n)))
+    .toString(16)
+    .padStart(2, '0')
+    .toUpperCase();
+}
+
+function getContinuousChoroplethFill(value: number, minVal: number, maxVal: number): string {
+  const span = maxVal - minVal;
+  const ratio = span > 0 ? Math.max(0, Math.min(1, (value - minVal) / span)) : 0.5;
+
+  for (let i = 1; i < MAP_GRADIENT_STOPS.length; i++) {
+    const lo = MAP_GRADIENT_STOPS[i - 1];
+    const hi = MAP_GRADIENT_STOPS[i];
+    if (ratio <= hi.t || i === MAP_GRADIENT_STOPS.length - 1) {
+      const localT = hi.t > lo.t ? (ratio - lo.t) / (hi.t - lo.t) : 0;
+      const r = lo.rgb[0] + localT * (hi.rgb[0] - lo.rgb[0]);
+      const g = lo.rgb[1] + localT * (hi.rgb[1] - lo.rgb[1]);
+      const b = lo.rgb[2] + localT * (hi.rgb[2] - lo.rgb[2]);
+      return `#${toHexByte(r)}${toHexByte(g)}${toHexByte(b)}`;
+    }
+  }
+  return '#8F1616';
 }
 
 const COMPACT_LABEL_CODES = new Set(['AI', 'AR', 'BS', 'BL', 'OW', 'NW', 'ZG', 'SH', 'GE', 'GL']);
@@ -140,6 +164,10 @@ export default function SwissMapTab({
   const neRow = rowById.get('ne') ?? taxResult.cantonComparisons[taxResult.cantonComparisons.length - 1];
   const activeRefRow = rowById.get(taxResult.referenceId);
   const neCantonRank = cantonRankByCode.get('NE') ?? totalCantons;
+  const minCantonRow = taxResult.cantonComparisons[0];
+  const maxCantonRow = taxResult.cantonComparisons[taxResult.cantonComparisons.length - 1];
+  const minCantonVal = minCantonRow?.comparableTotal ?? 0;
+  const maxCantonVal = maxCantonRow?.comparableTotal ?? 0;
 
   // Map all 26 cantons to their official cantonal capital (1 canton = 1 official capital)
   const cantonMetrics = useMemo(() => {
@@ -235,23 +263,23 @@ export default function SwissMapTab({
               </span>
             </h3>
           </div>
-          <div className="flex flex-wrap items-center gap-2.5 text-[11px] text-ne-muted">
-            <span className="inline-flex items-center gap-1">
-              <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#15803D]" />
-              <span>Très bas (1er–7e)</span>
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#34A866]" />
-              <span>Modéré-bas (8e–13e)</span>
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#D96B6B]" />
-              <span>Modéré-élevé (14e–19e)</span>
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#C8282E]" />
-              <span>Élevé (20e–26e)</span>
-            </span>
+          <div className="flex flex-wrap items-center gap-3 text-[11px] text-ne-muted">
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-ne-green tabular-nums">
+                {minCantonRow ? `${minCantonRow.canton} ${formatCHF(minCantonVal)}` : 'Plus bas'}
+              </span>
+              <span
+                aria-hidden="true"
+                className="inline-block h-2.5 w-24 rounded-full border border-ne-border/70 sm:w-32"
+                style={{
+                  background:
+                    'linear-gradient(to right, #0D7C66 0%, #6DC296 20%, #F2E2A4 40%, #ED9B4A 60%, #D14828 80%, #8F1616 100%)',
+                }}
+              />
+              <span className="font-mono text-ne-red tabular-nums">
+                {maxCantonRow ? `${maxCantonRow.canton} ${formatCHF(maxCantonVal)}` : 'Plus élevé'}
+              </span>
+            </div>
             <span className="inline-flex items-center gap-1">
               <span className="inline-block h-2.5 w-2.5 rounded-sm border-2 border-[#F4F6F8] bg-transparent" />
               <span>Comparé</span>
@@ -266,12 +294,12 @@ export default function SwissMapTab({
             aria-label="Carte fiscale interactive des 26 cantons suisses"
             className="h-auto w-full select-none"
           >
-            {/* Layer 1: All 26 cantons colored by national rank (1st..26th) */}
+            {/* Layer 1: All 26 cantons colored along the continuous CHF gradient */}
             <g>
               {SWISS_MAP.cantons.map((canton) => {
                 const metric = cantonMetrics.get(canton.code);
-                const rank = metric?.cantonRank ?? 13;
-                const fill = getRankChoroplethFill(rank);
+                const val = metric?.capitalRow.comparableTotal ?? minCantonVal;
+                const fill = getContinuousChoroplethFill(val, minCantonVal, maxCantonVal);
                 const isHovered = hoveredCode === canton.code;
                 const isClickable = Boolean(metric && !metric.isNe && metric.capitalRefId);
 
@@ -401,7 +429,7 @@ export default function SwissMapTab({
                         : {
                             paintOrder: 'stroke',
                             stroke: '#0B0E11',
-                            strokeWidth: 2.8,
+                            strokeWidth: 3.1,
                             strokeLinejoin: 'round',
                           }
                     }

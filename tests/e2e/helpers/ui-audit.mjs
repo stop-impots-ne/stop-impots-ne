@@ -364,7 +364,10 @@ export async function domSetIncome(session, income) {
   return ok;
 }
 
-export async function domToggleAdvancedAndSet(session, { pilier3a, wealth } = {}) {
+export async function domToggleAdvancedAndSet(
+  session,
+  { pilier3a, wealth, ageBracket, extraDeductions } = {},
+) {
   await session.evaluate(() => {
     const btns = Array.from(document.querySelectorAll('button, summary'));
     const advBtn = btns.find((el) => /3e?\s*pilier|pilier\s*3a|options?\s*avanc|fortune/i.test(el.textContent || ''));
@@ -377,7 +380,7 @@ export async function domToggleAdvancedAndSet(session, { pilier3a, wealth } = {}
   });
   await session.waitFor(120);
 
-  const ok = await session.evaluate((p3a, wlth) => {
+  const ok = await session.evaluate((p3a, wlth, ageBr, extraDed) => {
     const inputs = Array.from(document.querySelectorAll('input[type="number"], input[type="text"]'))
       .filter((inp) => {
         const aria = inp.getAttribute('aria-label') || '';
@@ -438,8 +441,22 @@ export async function domToggleAdvancedAndSet(session, { pilier3a, wealth } = {}
       const wInput = findInputFor(/fortune/i);
       if (setVal(wInput, wlth)) touched = true;
     }
+    if (extraDed != null) {
+      const dInput = findInputFor(/autres?\s*d[ée]ductions?|d[ée]ductions?\s*suppl/i);
+      if (setVal(dInput, extraDed)) touched = true;
+    }
+    if (ageBr != null) {
+      const ageSel = document.getElementById('age-bracket-select');
+      if (ageSel) {
+        const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value')?.set;
+        if (setter) setter.call(ageSel, String(ageBr));
+        else ageSel.value = String(ageBr);
+        ageSel.dispatchEvent(new Event('change', { bubbles: true }));
+        touched = true;
+      }
+    }
     return touched;
-  }, pilier3a, wealth);
+  }, pilier3a, wealth, ageBracket, extraDeductions);
 
   await session.waitFor(140);
   return ok;
