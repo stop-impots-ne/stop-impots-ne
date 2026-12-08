@@ -648,6 +648,87 @@ test('T1-F4-06: Fortune > 50000 CHF increases ICC without altering IFD', () => {
   assert.ok(rich.total > base.total);
 });
 
+test('T1-F4-07: LPP age bracket and extra deductions adjust NE & comparison cantons consistently in engine + browser', async (t) => {
+  const defaultRes = engines.calculateTaxComparison({
+    communeSlug: 'neuchatel',
+    profile: 'celibataire',
+    grossIncome: 130000,
+    referenceId: 'zurich_zh',
+    includeLivingCosts: false,
+  });
+  const youngerRes = engines.calculateTaxComparison({
+    communeSlug: 'neuchatel',
+    profile: 'celibataire',
+    grossIncome: 130000,
+    ageBracket: '25_34',
+    referenceId: 'zurich_zh',
+    includeLivingCosts: false,
+  });
+  const seniorRes = engines.calculateTaxComparison({
+    communeSlug: 'neuchatel',
+    profile: 'celibataire',
+    grossIncome: 130000,
+    ageBracket: '55_65',
+    referenceId: 'zurich_zh',
+    includeLivingCosts: false,
+  });
+  assert.ok(youngerRes.total > defaultRes.total, 'Lower LPP rate (25-34) must increase taxable income and tax');
+  assert.ok(seniorRes.total < defaultRes.total, 'Higher LPP rate (55-65) must lower taxable income and tax');
+
+  const withExtraDed = engines.calculateTaxComparison({
+    communeSlug: 'neuchatel',
+    profile: 'celibataire',
+    grossIncome: 130000,
+    extraDeductions: 10000,
+    referenceId: 'zurich_zh',
+    includeLivingCosts: false,
+  });
+  assert.ok(withExtraDed.total < defaultRes.total, 'Extra deductions must reduce NE total tax');
+  const zhDefault = defaultRes.comparisons.find((r) => r.id === 'zurich_zh').taxTotal;
+  const zhDed = withExtraDed.comparisons.find((r) => r.id === 'zurich_zh').taxTotal;
+  assert.ok(zhDed < zhDefault, 'Extra deductions must also reduce reference canton tax consistently');
+
+  if (!browserDriver) {
+    t.skip('No headless browser available in WSL');
+    return;
+  }
+  const session = await browserDriver.newSession();
+  try {
+    await session.goto(baseUrl);
+    await session.waitFor(100);
+    const readAnnualTax = async () => {
+      const txt = await session.evaluate(() => document.body.innerText);
+      const m = txt.match(/IMP[ÔO]T ANNUEL ESTIM[ÉE][\s\S]{0,60}?(\d[\d'\u2019\s]*\d)\s*CHF/i);
+      return m ? parseSwissInt(m[1]) : null;
+    };
+    const beforeTotal = await readAnnualTax();
+    const updated = await domToggleAdvancedAndSet(session, {
+      ageBracket: '55_65',
+      extraDeductions: 5000,
+    });
+    assert.ok(updated, 'Could not update age bracket & extra deductions in advanced options UI');
+    const align = await session.evaluate(() => {
+      const r1 = document.getElementById('pilier3a-input')?.getBoundingClientRect();
+      const r2 = document.getElementById('fortune-input')?.getBoundingClientRect();
+      const r3 = document.getElementById('age-bracket-select')?.getBoundingClientRect();
+      const r4 = document.getElementById('extra-deductions-input')?.getBoundingClientRect();
+      if (!r1 || !r2 || !r3 || !r4) return null;
+      return {
+        row1Diff: Math.abs(r1.top - r2.top),
+        row2Diff: Math.abs(r3.top - r4.top),
+      };
+    });
+    assert.ok(align && align.row1Diff <= 1 && align.row2Diff <= 1, `Advanced fields misaligned: ${JSON.stringify(align)}`);
+    const afterTotal = await readAnnualTax();
+    assert.ok(
+      afterTotal !== null && beforeTotal !== null && afterTotal < beforeTotal,
+      `Expected tax total to drop after senior LPP + 5000 CHF deduction, got ${beforeTotal} -> ${afterTotal}`,
+    );
+  } finally {
+    await session.close();
+  }
+});
+
 // ============================================================================
 // F5 — Single-Vintage MCH2 Budget (5 tests)
 // ============================================================================
@@ -1971,7 +2052,12 @@ test('T1-F15-01: Carte suisse tab colors all 26 SVG cantons (0 greyed-out), rend
     assert.match(info.text, /Morat/i);
     assert.match(info.text, /Bienne/i);
 
-    // Verify NE dynamically changes fill color when rank improves (default 100k single = #C8282E dark red -> 50k family + living costs shifts to lighter coral/green)
+    const uniqueFills = new Set(info.fills);
+    assert.ok(uniqueFills.size >= 12, `Expected smooth multi-tone gradient (>=12 fills), got ${uniqueFills.size}`);
+    assert.ok(info.fills.includes('#0D7C66'), 'Lowest canton must anchor at deep emerald teal #0D7C66');
+    assert.ok(info.fills.includes('#8F1616'), 'Highest canton at default 100k must anchor at deep crimson #8F1616');
+
+    // Verify NE dynamically shifts out of deep crimson #8F1616 when relative cost drops (50k family + living costs)
     await session.goto(`${baseUrl}/?c=milvignes&p=famille_2_enfants&r=50000#carte`);
     await session.waitFor(140);
     await domSetLivingCostsToggle(session, true);
@@ -1982,8 +2068,8 @@ test('T1-F15-01: Carte suisse tab colors all 26 SVG cantons (0 greyed-out), rend
       return (nePath?.getAttribute('fill') || '').toUpperCase();
     });
     assert.ok(
-      ['#15803D', '#34A866', '#D96B6B'].includes(neFill50k),
-      `Expected NE at 50k family with living costs to dynamically shift out of #C8282E dark red, got ${neFill50k}`,
+      /^#[0-9A-F]{6}$/.test(neFill50k) && neFill50k !== '#8F1616',
+      `Expected NE at 50k family with living costs to dynamically shift out of #8F1616 deep crimson, got ${neFill50k}`,
     );
     assert.equal(session.getRequests().filter((r) => r.isExternal).length, 0, 'External request leaked on Carte suisse');
   } finally {

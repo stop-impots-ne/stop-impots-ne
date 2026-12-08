@@ -4,7 +4,9 @@ import { pickEquivalents } from '../lib/equivalentsEngine';
 import { calculateReceipt } from '../lib/receiptEngine';
 import {
   calculateTaxComparison,
+  DEFAULT_LPP_AGE_BRACKET,
   type CommuneEntry,
+  type LppAgeBracket,
   type ReferenceId,
   type TaxProfile,
 } from '../lib/taxEngine';
@@ -57,6 +59,8 @@ export default function TaxApp({ initialCommuneSlug = 'neuchatel' }: TaxAppProps
   const [grossIncome, setGrossIncome] = useState<number>(100000);
   const [pilier3a, setPilier3a] = useState<number>(0);
   const [wealth, setWealth] = useState<number>(0);
+  const [ageBracket, setAgeBracket] = useState<LppAgeBracket>(DEFAULT_LPP_AGE_BRACKET);
+  const [extraDeductions, setExtraDeductions] = useState<number>(0);
   const [referenceId, setReferenceId] = useState<ReferenceId>('zurich_zh');
   const [includeLivingCosts, setIncludeLivingCosts] = useState<boolean>(false);
   const [activeTab, setActiveTab] = useState<DetailTabId>('comparer');
@@ -168,10 +172,12 @@ export default function TaxApp({ initialCommuneSlug = 'neuchatel' }: TaxAppProps
         grossIncome,
         pilier3a,
         wealth,
+        ageBracket,
+        extraDeductions,
         referenceId,
         includeLivingCosts,
       }),
-    [communeSlug, profile, grossIncome, pilier3a, wealth, referenceId, includeLivingCosts],
+    [communeSlug, profile, grossIncome, pilier3a, wealth, ageBracket, extraDeductions, referenceId, includeLivingCosts],
   );
 
   const receiptResult = useMemo(
@@ -227,6 +233,10 @@ export default function TaxApp({ initialCommuneSlug = 'neuchatel' }: TaxAppProps
             onPilier3aChange={setPilier3a}
             wealth={wealth}
             onWealthChange={setWealth}
+            ageBracket={ageBracket}
+            onAgeBracketChange={setAgeBracket}
+            extraDeductions={extraDeductions}
+            onExtraDeductionsChange={setExtraDeductions}
           />
         </div>
 
